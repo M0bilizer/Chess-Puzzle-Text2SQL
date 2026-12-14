@@ -4,7 +4,6 @@ import { playwright } from '@vitest/browser-playwright';
 import * as path from 'node:path';
 import Icons from 'unplugin-icons/vite';
 import { defineConfig, loadEnv } from 'vite';
-import runtimeEnv from 'vite-plugin-runtime-env';
 
 export default defineConfig(({ mode }) => {
 	const env = loadEnv(mode, process.cwd(), '');
@@ -14,8 +13,7 @@ export default defineConfig(({ mode }) => {
 			svelte(),
 			Icons({
 				compiler: 'svelte'
-			}),
-			runtimeEnv()
+			})
 		],
 		resolve: {
 			alias: {

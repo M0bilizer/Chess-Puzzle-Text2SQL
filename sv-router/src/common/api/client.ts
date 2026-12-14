@@ -1,7 +1,8 @@
+import { env } from '@/env';
 import { puzzleSchema } from '@/features/puzzle/puzzle.schema';
 import { createFetch, createSchema } from '@better-fetch/fetch';
 
-const baseURL = import.meta.env.VITE_API_URL;
+const baseURL = env.VITE_API_URL;
 
 /**
  * Every feature registers its contract here, so all endpoints used by the

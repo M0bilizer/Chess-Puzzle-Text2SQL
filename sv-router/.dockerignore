@@ -1,8 +1,0 @@
-dist
-e2e
-node_modules
-
-.env
-.env.*
-.gitignore
-README.md

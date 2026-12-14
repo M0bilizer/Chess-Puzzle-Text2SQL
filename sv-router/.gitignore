@@ -24,3 +24,6 @@ dist-ssr
 *.sln
 *.sw?
 .zed
+
+# Environment variables (use .env.example as template)
+.env

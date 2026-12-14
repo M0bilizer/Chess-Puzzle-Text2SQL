@@ -1,4 +1,5 @@
 import NotFound from '@/+NotFound.svelte';
+import { env } from '@/env';
 import { puzzleRoutes } from '@/features/puzzle/routes';
 import { createRouter } from 'sv-router';
 
@@ -13,6 +14,6 @@ export const { p, navigate, route } = createRouter(
 		'*': NotFound
 	},
 	{
-		base: import.meta.env.VITE_BASE_PATH || ''
+		base: env.VITE_BASE_PATH || ''
 	}
 );
