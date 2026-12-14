@@ -2,10 +2,9 @@
 	import SimplePage from '@/common/components/SimplePage.svelte';
 	import { preferencesState } from '@/features/settings/preferences-state';
 	import { navigate, route } from '@/router';
-	import { resource, watch } from 'runed';
+	import { watch } from 'runed';
 	import { Chessground } from 'svelte5-chessground';
 
-	import { getPuzzle } from '../api/puzzle.api';
 	import Chessboard from '../components/Chessboard.svelte';
 	import CurrentCollectionView from '../components/CurrentCollectionView.svelte';
 	import JumpRow from '../components/JumpRow.svelte';
@@ -18,6 +17,7 @@
 	import { BoardStore } from '../store/board-store.svelte';
 	import { currentCollection } from '../store/current-collection.svelte';
 	import { GameStore } from '../store/game-store.svelte';
+	import { usePuzzle } from '../use-puzzle';
 	import { playSound } from '../utils';
 
 	let currentCollectionViewEl: CurrentCollectionView | undefined = $state();
@@ -31,15 +31,9 @@
 	let hintSquare = $state<string | null>(null);
 
 	let { id } = $derived(route.getParams('/puzzle/:id'));
-	const puzzleResource = resource(
-		() => id,
-		async (id) => {
-			const result = await getPuzzle(id);
-			return result.getOrThrow();
-		}
-	);
-
-	let puzzle = $derived(puzzleResource.current);
+	const puzzleQuery = usePuzzle(() => id);
+	const puzzle = $derived(puzzleQuery.data);
+	const puzzleError = $derived(puzzleQuery.error);
 	watch(
 		() => puzzle,
 		(newPuzzle) => {
@@ -217,11 +211,11 @@
 	</aside>
 
 	<section class="aspect-square md:max-h-[700px]">
-		{#if puzzleResource.error}
+		{#if puzzleError}
 			<div class="rounded-lg border-2 border-dotted border-error-100-900 aspect-square"></div>
-		{:else if puzzleResource.loading}
+		{:else if !puzzle}
 			<Chessground fen="8/8/8/8/8/8/8/8" class="animate-pulse" />
-		{:else if puzzleResource.current && game && board}
+		{:else if puzzle && game && board}
 			<Chessboard
 				bind:this={chessboard}
 				{board}
@@ -235,11 +229,11 @@
 	</section>
 
 	<aside class="hidden md:block flex-col w-full max-h-[700px]">
-		{#if puzzleResource.error}
+		{#if puzzleError}
 			<div class="flex flex-1 rounded-lg border-2 border-dotted border-error-100-900"></div>
-		{:else if puzzleResource.loading}
+		{:else if !puzzle}
 			<div class="placeholder h-full"></div>
-		{:else if puzzleResource.current && game !== null}
+		{:else if puzzle && game !== null}
 			<MoveTable
 				currentIndex={game.currentIndex}
 				latestIndex={game.latestIndex}
@@ -272,17 +266,17 @@
 	<!-- Second row -->
 	<aside class="hidden lg:flex"></aside>
 	<section class="hidden md:flex">
-		{#if puzzleResource.error}
+		{#if puzzleError}
 			<div class="flex flex-1 rounded-lg border-2 border-dotted border-error-100-900"></div>
-		{:else if puzzleResource.loading}
+		{:else if !puzzle}
 			<div class="flex-1 placeholder h-[77px]"></div>
-		{:else if puzzleResource.current && game && puzzle !== undefined}
+		{:else if puzzle && game}
 			<PuzzleDescription open={openDescription} {puzzle} class="hidden md:block" />
 		{/if}
 	</section>
 
 	<aside class="flex flex-col gap-y-2 md:hidden w-full">
-		{#if puzzleResource.current && game && puzzle !== undefined}
+		{#if puzzle && game}
 			<JumpRow
 				{onReset}
 				{onBack}

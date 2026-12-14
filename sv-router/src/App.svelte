@@ -1,6 +1,9 @@
 <script lang="ts">
 	import '@/router';
+	import { QueryClient, QueryClientProvider } from '@tanstack/svelte-query';
 	import { Router } from 'sv-router';
+
+	const queryClient = new QueryClient();
 
 	const mode = localStorage.getItem('mode');
 	document.documentElement.setAttribute('data-mode', mode === 'dark' || !mode ? 'dark' : 'light');
@@ -10,4 +13,6 @@
 	<title>Chess Puzzle Search</title>
 </svelte:head>
 
-<Router />
+<QueryClientProvider client={queryClient}>
+	<Router />
+</QueryClientProvider>

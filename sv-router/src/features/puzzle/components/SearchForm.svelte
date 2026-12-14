@@ -9,12 +9,7 @@
 		class?: string;
 	};
 
-	let {
-		query = $bindable(),
-		onSubmit,
-		loading = $bindable(),
-		class: className = ''
-	}: Props = $props();
+	let { query = $bindable(), onSubmit, loading, class: className = '' }: Props = $props();
 
 	function handleSubmit(event: SubmitEvent) {
 		event.preventDefault();
