@@ -8,8 +8,8 @@
 	let {
 		movesPlayed,
 		playerColor,
-		currentIndex = $bindable(),
-		latestIndex = $bindable(),
+		currentIndex,
+		latestIndex,
 		onJumpToIndex,
 		class: className
 	}: {

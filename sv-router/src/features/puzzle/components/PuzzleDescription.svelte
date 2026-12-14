@@ -4,7 +4,7 @@
 	import TablerCaretUpDownFilled from '~icons/tabler/caret-up-down-filled';
 	import TablerTextCaption from '~icons/tabler/text-caption';
 
-	import type { Puzzle } from '../type.svelte';
+	import type { Puzzle } from '../core/types';
 	import CopyFenButton from './CopyFenButton.svelte';
 	import OpenInLichess from './OpenInLichess.svelte';
 	import OpeningBadges from './OpeningBadges.svelte';

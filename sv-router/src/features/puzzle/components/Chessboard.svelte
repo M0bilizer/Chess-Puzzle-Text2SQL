@@ -1,107 +1,84 @@
 <script lang="ts">
-	import { type Preferences } from '@/features/settings/preferences-state';
-	import { Chess, Move, SQUARES, type Square } from 'chess.js';
-	import { watch } from 'runed';
 	import { onMount } from 'svelte';
 	import { type Api, Chessground, type Key } from 'svelte5-chessground';
 	import 'svelte5-chessground/style.css';
-	import { SvelteMap } from 'svelte/reactivity';
 
-	import { playSound } from '../utils';
+	import type { MoveInput } from '../core/puzzle-game';
+	import type { BoardStore } from '../store/board-store.svelte';
 	import PromotionDialog from './PromotionDialog.svelte';
 
 	type Props = {
-		fen: string;
-		settings: Preferences;
+		board: BoardStore;
 		orientation?: 'white' | 'black';
-		onMove?: (move: Move) => Promise<void>;
 		interactive?: boolean;
+		animationSpeed?: number;
+		hintSquare?: string | null;
+		/** Called when the user drops a piece. Return whether the move was accepted; the board reverts otherwise. */
+		onMove?: (move: MoveInput) => boolean | Promise<boolean>;
 	};
 
 	let {
-		fen = $bindable(),
-		settings = $bindable(),
+		board,
 		orientation = 'white',
-		onMove,
-		interactive = $bindable(true)
+		interactive = true,
+		animationSpeed = 200,
+		hintSquare = null,
+		onMove
 	}: Props = $props();
 
 	let cgApi: Api | undefined = $state();
-	// Internal chess instance for move validation and dests calculation
-	let chess = new Chess(fen);
-	// we're manipulating lastMove in setBoard which is pretty much how my own api work
-	let lastMove = $state<[Key, Key] | undefined>(undefined);
-	// cgApi has selectedSquare but for some reason, the getters isn't working
-	// Used for the toggleSquare method
-	let selectedSquare = $state<Key | null>(null);
-	// For Promotion Dialog
+	let containerElement = $state<HTMLElement | null>(null);
+
+	// Promotion dialog state
 	let showPromotion = $state(false);
 	let promotionSquare = $state<string | null>(null);
 	let resolvePromotion: ((piece: string | null) => void) | null = null;
-	let containerElement = $state<HTMLElement | null>(null);
 
-	function toDests(chess: Chess): Map<Square, Square[]> {
-		const dests = new SvelteMap();
-		SQUARES.forEach((s) => {
-			const ms = chess.moves({ square: s, verbose: true });
-			if (ms.length)
-				dests.set(
-					s,
-					ms.map((m) => m.to)
-				);
-		});
-		return dests as Map<Square, Square[]>;
-	}
-
-	// sync the internal state with the cgApi (in other word, the UI)
-	function refreshBoard() {
-		if (!cgApi) return;
-
-		const color = chess.turn() === 'w' ? 'white' : 'black';
+	// core -> view: push the authoritative snapshot into chessground
+	$effect(() => {
+		const s = board.snapshot;
+		if (!s || !cgApi) return;
 		cgApi.set({
-			fen: chess.fen(),
+			fen: s.fen,
 			orientation,
-			turnColor: color,
-			check: chess.inCheck() ? (chess.turn() === 'w' ? 'white' : 'black') : undefined,
+			turnColor: s.turnColor,
+			check: s.check,
 			movable: {
-				color: color,
-				dests: toDests(chess)
+				color: s.turnColor,
+				dests: s.dests as Map<Key, Key[]>
 			},
-			lastMove: lastMove,
+			lastMove: s.lastMove as [Key, Key] | undefined,
+			viewOnly: !interactive,
 			animation: {
 				enabled: true,
-				duration: settings.animationSpeed
+				duration: animationSpeed
 			}
+		});
+	});
+
+	// hint selection
+	$effect(() => {
+		if (!cgApi) return;
+		cgApi.selectSquare(hintSquare ? (hintSquare as Key) : null);
+	});
+
+	// Re-apply the authoritative snapshot. Reverts the optimistic move when the move was rejected.
+	function syncFromStore() {
+		const s = board.snapshot;
+		if (!s || !cgApi) return;
+		cgApi.set({
+			fen: s.fen,
+			turnColor: s.turnColor,
+			check: s.check,
+			movable: {
+				color: s.turnColor,
+				dests: s.dests as Map<Key, Key[]>
+			},
+			lastMove: s.lastMove as [Key, Key] | undefined
 		});
 	}
 
-	// When parent update fen, update the chess instance and refresh the board
-	watch(
-		() => fen,
-		(newFen) => {
-			if (chess.fen() !== newFen) {
-				chess.load(newFen);
-				refreshBoard();
-			}
-		}
-	);
-
-	// This sync the chessboard's props with the cgApi
-	watch([() => orientation, () => interactive], ([newOrientation, newInteractive]) => {
-		if (cgApi) {
-			cgApi.set({ orientation: newOrientation, viewOnly: !newInteractive });
-		}
-	});
-
-	function isPawnPromotion(from: string, to: string): boolean {
-		const piece = chess.get(from as Square);
-		if (!piece || piece.type !== 'p') return false;
-
-		const row = to[1];
-		return (piece.color === 'w' && row === '8') || (piece.color === 'b' && row === '1');
-	}
-
-	async function waitForPromotion(): Promise<string | null> {
+	function waitForPromotion(): Promise<string | null> {
 		return new Promise((resolve) => {
 			resolvePromotion = resolve;
 		});
@@ -124,82 +101,43 @@
 		showPromotion = false;
 		promotionSquare = null;
 		cgApi?.cancelMove();
+		syncFromStore();
 	}
 
-	// This is a event handler
-	async function handleMove(orig: Key, dest: Key) {
+	// view -> core: a user dropped a piece on a destination
+	async function handleUserMove(orig: Key, dest: Key) {
 		let promotion: string | undefined = undefined;
-		if (isPawnPromotion(orig, dest)) {
+		if (board.isPromotion(orig, dest)) {
 			promotionSquare = dest;
 			showPromotion = true;
 			const result = await waitForPromotion();
-			if (result === null) {
-				cgApi?.set({ fen: chess.fen() });
-				refreshBoard();
-				return;
-			}
+			if (result === null) return; // handlePromotionCancel already reverted
 			promotion = result;
-			cgApi?.playPremove();
 		}
 
-		const move = chess.move({ from: orig, to: dest, promotion });
-		if (move) {
-			fen = chess.fen();
-			lastMove = [orig, dest];
-			refreshBoard();
-			if (!settings.muted) playSound(!!move.captured);
-			await onMove?.(move);
-		}
+		await onMove?.({ from: orig, to: dest, promotion });
 		cgApi?.playPremove();
+		syncFromStore();
 	}
 
 	onMount(() => {
-		refreshBoard();
 		// these are settings that shouldn't be modified
 		cgApi?.set({
 			movable: {
 				free: false,
 				events: {
-					after: handleMove
+					after: handleUserMove
 				}
 			}
 		});
 	});
 
-	export function getElement(): HTMLElement | null {
-		return containerElement;
-	}
-
-	// Validate then make move. For puzzle gameplay.
-	export function makeMove(from: string, to: string, promotion?: string) {
-		const move = chess.move({ from, to, promotion });
-		if (!move) return false;
-
-		// Update UI with animation
-		fen = chess.fen();
-		lastMove = [move.from, move.to];
-		refreshBoard();
-		if (!settings.muted) playSound(!!move.captured);
-	}
-
-	// Directly load a position without validation. For resets, history jumps, changing puzzles.
-	export function setBoard(state: {
-		fen: string;
-		lastMove: [Key, Key] | undefined;
-		sound: { play: false } | { play: true; capture: boolean };
-	}) {
-		const { fen: fenFromState, lastMove: lastMoveFromState, sound: soundFromState } = state;
-		fen = fenFromState;
-		chess.load(fen);
-		lastMove = lastMoveFromState;
-		if (soundFromState.play === true && !settings.muted) playSound(soundFromState.capture);
-		refreshBoard();
-	}
-
+	// The one view service the page needs: a promise that resolves when no animation is running.
 	export function waitForAnimations(): Promise<void> {
 		return new Promise<void>((resolve) => {
 			if (!containerElement) {
-				return Promise.resolve();
+				resolve();
+				return;
 			}
 			const hasAnimation = containerElement.querySelector('.anim');
 			if (!hasAnimation) {
@@ -220,16 +158,6 @@
 				attributeFilter: ['class']
 			});
 		});
-	}
-
-	export function toggleSquare(key: Key) {
-		if (selectedSquare === key) {
-			cgApi?.selectSquare(null);
-			selectedSquare = null;
-		} else {
-			cgApi?.selectSquare(key);
-			selectedSquare = key;
-		}
 	}
 </script>
 

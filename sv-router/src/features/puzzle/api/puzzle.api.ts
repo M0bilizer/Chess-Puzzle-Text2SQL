@@ -3,7 +3,7 @@ import { api, puzzleDb, searchDb } from '@/main';
 import { get, set, setMany } from 'idb-keyval';
 import { AsyncResult, Result } from 'typescript-result';
 
-import type { Puzzle } from '../type.svelte';
+import type { Puzzle } from '../core/types';
 
 export function searchPuzzle(search: string): AsyncResult<Puzzle[], IOError> {
 	return Result.fromAsync(async () => {

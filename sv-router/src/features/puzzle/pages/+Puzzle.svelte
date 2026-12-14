@@ -2,10 +2,8 @@
 	import SimplePage from '@/common/components/SimplePage.svelte';
 	import { preferencesState } from '@/features/settings/preferences-state';
 	import { navigate, route } from '@/router';
-	import type { Move } from 'chess.js';
 	import { resource, watch } from 'runed';
 	import { Chessground } from 'svelte5-chessground';
-	import { Result } from 'typescript-result';
 
 	import { getPuzzle } from '../api/puzzle.api';
 	import Chessboard from '../components/Chessboard.svelte';
@@ -16,8 +14,10 @@
 	import MoveFeedback from '../components/MoveFeedback.svelte';
 	import MoveTable from '../components/MoveTable.svelte';
 	import PuzzleDescription from '../components/PuzzleDescription.svelte';
+	import type { MoveInput } from '../core/puzzle-game';
+	import { BoardStore } from '../store/board-store.svelte';
 	import { currentCollection } from '../store/current-collection.svelte';
-	import { PuzzleGame } from '../type.svelte';
+	import { GameStore } from '../store/game-store.svelte';
 	import { playSound } from '../utils';
 
 	let currentCollectionViewEl: CurrentCollectionView | undefined = $state();
@@ -26,6 +26,9 @@
 	let openMobileCollectionView = $state(false);
 
 	let chessboard = $state<Chessboard | null>(null);
+	let game = $state<GameStore | null>(null);
+	let board = $state<BoardStore | null>(null);
+	let hintSquare = $state<string | null>(null);
 
 	let { id } = $derived(route.getParams('/puzzle/:id'));
 	const puzzleResource = resource(
@@ -37,14 +40,15 @@
 	);
 
 	let puzzle = $derived(puzzleResource.current);
-	let game = $derived<PuzzleGame | null>(null);
 	watch(
 		() => puzzle,
 		(newPuzzle) => {
 			if (newPuzzle != null) {
-				game = new PuzzleGame(newPuzzle);
+				game = new GameStore(newPuzzle);
+				board = new BoardStore(newPuzzle.fen);
+				hintSquare = null;
 				new Promise((resolve) => setTimeout(resolve, 100)).then(() => {
-					if (game) startGame();
+					if (game && board) startGame();
 				});
 			}
 		}
@@ -60,11 +64,9 @@
 		}
 	);
 
-	let isComplete = $derived(game ? game.latestIndex >= game.getTotalMoves() : false);
 	let settings = preferencesState.current;
-	let movesPlayed = $derived(game?.movesPlayed ?? { log: [] });
+	let isComplete = $derived(game ? game.isComplete() : false);
 
-	let fen = $derived(game?.getFenAt(0) ?? '');
 	let orientation = $derived.by(() => {
 		if (!game) return 'white' as const;
 		const playerColor = game.getPlayerColor() === 'w' ? 'white' : 'black';
@@ -72,148 +74,104 @@
 		return flip ? (playerColor === 'white' ? 'black' : 'white') : playerColor;
 	}) as 'white' | 'black';
 
-	async function onMove(move: Move) {
-		if (!chessboard || !game) return;
-		const isCorrect = game.makeMove(game.currentIndex, move);
-
-		if (!isCorrect) {
-			if (settings.waitForAnimation) {
-				await chessboard.waitForAnimations();
-				await new Promise((resolve) => setTimeout(resolve, 33));
-			}
-			const prevMove = Result.wrap((idx) => game.getCorrectMoveAt(idx))(
-				game.currentIndex - 2
-			).getOrElse(() => undefined);
-			chessboard.setBoard({
-				fen: game.fenAt(game.currentIndex - 1),
-				lastMove: prevMove ? [prevMove.from, prevMove.to] : undefined,
-				sound: { play: false }
-			});
-			game.currentIndex--;
-			if (settings.waitForAnimation) {
-				await chessboard.waitForAnimations();
-			}
-			return;
-		}
-		if (settings.waitForAnimation) {
-			await chessboard.waitForAnimations();
-		}
-		if (!isComplete) {
-			await new Promise((resolve) => setTimeout(resolve, settings.computerMoveDelay));
-			const computerMove = game.getCorrectMoveAt(game.currentIndex);
-			game.makeMove(game.currentIndex, computerMove, true);
-			chessboard.makeMove(computerMove.from, computerMove.to);
-			if (settings.waitForAnimation) {
-				await chessboard.waitForAnimations();
-			}
-			return;
-		} else {
-			onComplete();
-		}
-	}
-
-	async function startGame() {
-		if (!game || !chessboard) return;
-		if (settings.waitForAnimation) {
-			await chessboard?.waitForAnimations();
-			await new Promise((resolve) => setTimeout(resolve, 33));
-		}
-		const computerMove = game.getCorrectMoveAt(game.currentIndex);
-		game.makeMove(game.currentIndex, computerMove, true);
-
-		chessboard?.setBoard({
-			fen: game.getFenAt(game.currentIndex),
-			lastMove: [computerMove.from, computerMove.to],
-			sound: { play: true, capture: computerMove.captured !== undefined }
-		});
-	}
-
-	const onHint = () => {
-		if (!game || !chessboard) return;
-		const move = game.getCorrectMoveAt(game.currentIndex);
-		chessboard?.toggleSquare(move.from);
-	};
-
-	const onSolution = async () => {
-		if (!game || !chessboard) return;
-		const move = game.getCorrectMoveAt(game.currentIndex);
-		chessboard?.makeMove(move.from, move.to);
-		if (settings.waitForAnimation) await chessboard?.waitForAnimations();
-		onMove(move);
-	};
-
-	const onJumpToIndex = (index: number) => {
-		if (!game || !chessboard) return;
-		game.currentIndex = index;
-		const prevMove = Result.wrap((idx) => game.getCorrectMoveAt(idx))(index - 1).getOrElse(
-			() => undefined
-		);
-		chessboard?.setBoard({
-			fen: game.getFenAt(index),
-			lastMove: prevMove ? [prevMove.from, prevMove.to] : undefined,
-			sound: { play: false }
-		});
-	};
-
 	const interactive = $derived(game?.currentIndex === game?.latestIndex);
 	const canGoBack = $derived((game?.currentIndex ?? 0) > 0);
 	const canGoForward = $derived((game?.currentIndex ?? 0) < (game?.latestIndex ?? 0));
 
-	const onReset = () => {
-		if (!game || !chessboard) return;
-		game.currentIndex = 0;
-		chessboard?.setBoard({
-			fen: game.getFenAt(0),
-			lastMove: undefined,
-			sound: { play: false }
-		});
+	function playSoundIf(isCapture: boolean) {
+		if (!settings.muted) playSound(isCapture);
+	}
+
+	async function waitAnimations() {
+		if (!settings.waitForAnimation || !chessboard) return;
+		await chessboard.waitForAnimations();
+		await new Promise((resolve) => setTimeout(resolve, 33));
+	}
+
+	async function onMove(move: MoveInput): Promise<boolean> {
+		if (!game || !board) return false;
+		const isCorrect = game.tryMove(move);
+
+		if (!isCorrect) {
+			// the board was never touched; the view reverts the optimistic move when we return false
+			await waitAnimations();
+			return false;
+		}
+
+		const applied = board.move(move.from, move.to, move.promotion);
+		playSoundIf(!!applied?.captured);
+
+		if (game.isComplete()) {
+			onComplete();
+			return true;
+		}
+
+		await waitAnimations();
+		await new Promise((resolve) => setTimeout(resolve, settings.computerMoveDelay));
+		const computerMove = game.getCorrectMoveAt(game.currentIndex);
+		game.tryMove(
+			{ from: computerMove.from, to: computerMove.to, promotion: computerMove.promotion },
+			true
+		);
+		const appliedReply = board.move(computerMove.from, computerMove.to, computerMove.promotion);
+		playSoundIf(!!appliedReply?.captured);
+		await waitAnimations();
+		return true;
+	}
+
+	async function startGame() {
+		if (!game || !board) return;
+		await waitAnimations();
+		const computerMove = game.getCorrectMoveAt(game.currentIndex);
+		game.tryMove(
+			{ from: computerMove.from, to: computerMove.to, promotion: computerMove.promotion },
+			true
+		);
+		board.load(game.getFenAt(game.currentIndex), game.lastMoveAt(game.currentIndex));
+		playSoundIf(computerMove.captured !== undefined);
+	}
+
+	const onHint = () => {
+		if (!game) return;
+		const move = game.getCorrectMoveAt(game.currentIndex);
+		hintSquare = hintSquare === move.from ? null : move.from;
 	};
 
+	const onSolution = async () => {
+		if (!game) return;
+		const move = game.getCorrectMoveAt(game.currentIndex);
+		await onMove({ from: move.from, to: move.to, promotion: move.promotion });
+	};
+
+	function showPositionAt(index: number, sound: { play: boolean; capture: boolean }) {
+		if (!game || !board) return;
+		game.jumpTo(index);
+		board.load(game.getFenAt(game.currentIndex), game.lastMoveAt(game.currentIndex));
+		if (sound.play) playSoundIf(sound.capture);
+	}
+
+	const onJumpToIndex = (index: number) => showPositionAt(index, { play: false, capture: false });
+
+	const onReset = () => showPositionAt(0, { play: false, capture: false });
+
 	const onBack = () => {
-		if (!game || !chessboard || !canGoBack) return;
-		game.currentIndex--;
-		const prevMove = Result.wrap((idx) => game.getCorrectMoveAt(idx))(
-			game.currentIndex - 1
-		).getOrElse(() => undefined);
-		chessboard?.setBoard({
-			fen: game.getFenAt(game.currentIndex),
-			lastMove: prevMove ? [prevMove.from, prevMove.to] : undefined,
-			sound: { play: false }
-		});
+		if (!game || !canGoBack) return;
+		showPositionAt(game.currentIndex - 1, { play: false, capture: false });
 	};
 
 	const onForward = () => {
-		if (!game || !chessboard || !canGoForward) return;
+		if (!game || !canGoForward) return;
 		const move = game.getCorrectMoveAt(game.currentIndex);
-		if (!settings.muted) playSound(move.captured !== undefined);
-		game.currentIndex++;
-		const prevMove = Result.wrap((idx) => game.getCorrectMoveAt(idx))(
-			game.currentIndex - 1
-		).getOrElse(() => undefined);
-		chessboard?.setBoard({
-			fen: game.getFenAt(game.currentIndex),
-			lastMove: prevMove ? [prevMove.from, prevMove.to] : undefined,
-			sound: { play: true, capture: move.captured !== undefined }
-		});
+		showPositionAt(game.currentIndex + 1, { play: true, capture: move.captured !== undefined });
 	};
 
 	const onEnd = () => {
-		if (!game || !chessboard) return;
-		game.currentIndex = game.latestIndex;
-		const prevMove = Result.wrap((idx) => game.getCorrectMoveAt(idx))(
-			game.currentIndex - 1
-		).getOrElse(() => undefined);
-		chessboard?.setBoard({
-			fen: game.getFenAt(game.currentIndex),
-			lastMove: prevMove ? [prevMove.from, prevMove.to] : undefined,
-			sound: { play: false }
-		});
+		if (!game) return;
+		showPositionAt(game.latestIndex, { play: false, capture: false });
 	};
 
 	let playerMoveResult = $derived.by(() => {
-		const lastPlayerMove = movesPlayed.log
-			.map((it) => it.snapshot)
-			.findLast((it) => !it?.isComputer);
+		const lastPlayerMove = game?.movesPlayed.findLast((it) => !it.isComputer);
 		if (!lastPlayerMove) return undefined;
 		return (lastPlayerMove.isCorrect ? 'correct' : 'wrong') as 'correct' | 'wrong';
 	});
@@ -263,14 +221,15 @@
 			<div class="rounded-lg border-2 border-dotted border-error-100-900 aspect-square"></div>
 		{:else if puzzleResource.loading}
 			<Chessground fen="8/8/8/8/8/8/8/8" class="animate-pulse" />
-		{:else if puzzleResource.current && game}
+		{:else if puzzleResource.current && game && board}
 			<Chessboard
 				bind:this={chessboard}
-				bind:fen
+				{board}
 				{onMove}
 				{orientation}
-				bind:settings={preferencesState.current}
 				{interactive}
+				animationSpeed={settings.animationSpeed}
+				{hintSquare}
 			/>
 		{/if}
 	</section>
@@ -282,9 +241,9 @@
 			<div class="placeholder h-full"></div>
 		{:else if puzzleResource.current && game !== null}
 			<MoveTable
-				bind:currentIndex={game.currentIndex}
-				bind:latestIndex={game.latestIndex}
-				movesPlayed={movesPlayed.log.map((it) => it.snapshot)}
+				currentIndex={game.currentIndex}
+				latestIndex={game.latestIndex}
+				movesPlayed={game.movesPlayed}
 				playerColor={game.getPlayerColor()}
 				{onJumpToIndex}
 				class="hidden md:block"

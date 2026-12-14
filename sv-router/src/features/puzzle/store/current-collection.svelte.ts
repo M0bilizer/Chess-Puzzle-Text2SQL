@@ -1,5 +1,5 @@
-import type { Puzzle } from '../type.svelte';
-import { getPlayerColor } from '../utils';
+import type { Puzzle } from '../core/types';
+import { getPlayerColor } from '../core/utils';
 import { collections } from './collections.svelte';
 
 export type Collection = {
