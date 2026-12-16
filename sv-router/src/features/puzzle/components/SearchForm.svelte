@@ -6,7 +6,7 @@ import { valibot } from 'sveltekit-superforms/adapters/valibot';
 import { superForm } from 'sveltekit-superforms/client';
 import TablerSearch from '~icons/tabler/search';
 
-import { searchQuery } from '../api/schema';
+import { searchQuery } from '../puzzle.schema';
 
 type Props = {
 	onSubmit: (search: string) => void;

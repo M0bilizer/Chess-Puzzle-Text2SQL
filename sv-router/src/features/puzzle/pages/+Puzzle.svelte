@@ -1,191 +1,191 @@
 <script lang="ts">
-	import SimplePage from '@/common/components/SimplePage.svelte';
-	import { preferencesState } from '@/features/settings/preferences-state';
-	import { navigate, route } from '@/router';
-	import { watch } from 'runed';
-	import { Chessground } from 'svelte5-chessground';
+import SimplePage from '@/common/components/SimplePage.svelte';
+import { preferencesState } from '@/features/settings/preferences-state';
+import { navigate, route } from '@/router';
+import { watch } from 'runed';
+import { Chessground } from 'svelte5-chessground';
 
-	import Chessboard from '../components/Chessboard.svelte';
-	import CurrentCollectionView from '../components/CurrentCollectionView.svelte';
-	import JumpRow from '../components/JumpRow.svelte';
-	import MobileCurrentCollectionView from '../components/MobileCurrentCollectionView.svelte';
-	import MobilePuzzleDescription from '../components/MobilePuzzleDescription.svelte';
-	import MoveFeedback from '../components/MoveFeedback.svelte';
-	import MoveTable from '../components/MoveTable.svelte';
-	import PuzzleDescription from '../components/PuzzleDescription.svelte';
-	import type { MoveInput } from '../core/puzzle-game';
-	import { BoardStore } from '../store/board-store.svelte';
-	import { currentCollection } from '../store/current-collection.svelte';
-	import { GameStore } from '../store/game-store.svelte';
-	import { usePuzzle } from '../use-puzzle';
-	import { playSound } from '../utils';
+import Chessboard from '../components/Chessboard.svelte';
+import CurrentCollectionView from '../components/CurrentCollectionView.svelte';
+import JumpRow from '../components/JumpRow.svelte';
+import MobileCurrentCollectionView from '../components/MobileCurrentCollectionView.svelte';
+import MobilePuzzleDescription from '../components/MobilePuzzleDescription.svelte';
+import MoveFeedback from '../components/MoveFeedback.svelte';
+import MoveTable from '../components/MoveTable.svelte';
+import PuzzleDescription from '../components/PuzzleDescription.svelte';
+import type { MoveInput } from '../core/puzzle-game';
+import { BoardStore } from '../store/board-store.svelte';
+import { currentCollection } from '../store/current-collection.svelte';
+import { GameStore } from '../store/game-store.svelte';
+import { usePuzzle } from '../use-puzzle';
+import { playSound } from '../utils';
 
-	let currentCollectionViewEl: CurrentCollectionView | undefined = $state();
-	let mobileCollectionViewEl: MobileCurrentCollectionView | undefined = $state();
-	let openDescription = $state(false);
-	let openMobileCollectionView = $state(false);
+let currentCollectionViewEl: CurrentCollectionView | undefined = $state();
+let mobileCollectionViewEl: MobileCurrentCollectionView | undefined = $state();
+let openDescription = $state(false);
+let openMobileCollectionView = $state(false);
 
-	let chessboard = $state<Chessboard | null>(null);
-	let game = $state<GameStore | null>(null);
-	let board = $state<BoardStore | null>(null);
-	let hintSquare = $state<string | null>(null);
+let chessboard = $state<Chessboard | null>(null);
+let game = $state<GameStore | null>(null);
+let board = $state<BoardStore | null>(null);
+let hintSquare = $state<string | null>(null);
 
-	let { id } = $derived(route.getParams('/puzzle/:id'));
-	const puzzleQuery = usePuzzle(() => id);
-	const puzzle = $derived(puzzleQuery.data);
-	const puzzleError = $derived(puzzleQuery.error);
-	watch(
-		() => puzzle,
-		(newPuzzle) => {
-			if (newPuzzle != null) {
-				game = new GameStore(newPuzzle);
-				board = new BoardStore(newPuzzle.fen);
-				hintSquare = null;
-				new Promise((resolve) => setTimeout(resolve, 100)).then(() => {
-					if (game && board) startGame();
-				});
-			}
+let { id } = $derived(route.getParams('/puzzle/:id'));
+const puzzleQuery = usePuzzle(() => id);
+const puzzle = $derived(puzzleQuery.data);
+const puzzleError = $derived(puzzleQuery.error);
+watch(
+	() => puzzle,
+	(newPuzzle) => {
+		if (newPuzzle != null) {
+			game = new GameStore(newPuzzle);
+			board = new BoardStore(newPuzzle.fen);
+			hintSquare = null;
+			new Promise((resolve) => setTimeout(resolve, 100)).then(() => {
+				if (game && board) startGame();
+			});
 		}
-	);
+	}
+);
 
-	watch(
-		() => id,
-		(prevId, newId) => {
-			if (prevId !== newId) {
-				mobileCollectionViewEl?.scrollToCurrent();
-				currentCollectionViewEl?.scrollToCurrent();
-			}
+watch(
+	() => id,
+	(prevId, newId) => {
+		if (prevId !== newId) {
+			mobileCollectionViewEl?.scrollToCurrent();
+			currentCollectionViewEl?.scrollToCurrent();
 		}
-	);
+	}
+);
 
-	let settings = preferencesState.current;
-	let isComplete = $derived(game ? game.isComplete() : false);
+let settings = preferencesState.current;
+let isComplete = $derived(game ? game.isComplete() : false);
 
-	let orientation = $derived.by(() => {
-		if (!game) return 'white' as const;
-		const playerColor = game.getPlayerColor() === 'w' ? 'white' : 'black';
-		const flip = preferencesState.current.flipOrientation;
-		return flip ? (playerColor === 'white' ? 'black' : 'white') : playerColor;
-	}) as 'white' | 'black';
+let orientation = $derived.by(() => {
+	if (!game) return 'white' as const;
+	const playerColor = game.getPlayerColor() === 'w' ? 'white' : 'black';
+	const flip = preferencesState.current.flipOrientation;
+	return flip ? (playerColor === 'white' ? 'black' : 'white') : playerColor;
+}) as 'white' | 'black';
 
-	const interactive = $derived(game?.currentIndex === game?.latestIndex);
-	const canGoBack = $derived((game?.currentIndex ?? 0) > 0);
-	const canGoForward = $derived((game?.currentIndex ?? 0) < (game?.latestIndex ?? 0));
+const interactive = $derived(game?.currentIndex === game?.latestIndex);
+const canGoBack = $derived((game?.currentIndex ?? 0) > 0);
+const canGoForward = $derived((game?.currentIndex ?? 0) < (game?.latestIndex ?? 0));
 
-	function playSoundIf(isCapture: boolean) {
-		if (!settings.muted) playSound(isCapture);
+function playSoundIf(isCapture: boolean) {
+	if (!settings.muted) playSound(isCapture);
+}
+
+async function waitAnimations() {
+	if (!settings.waitForAnimation || !chessboard) return;
+	await chessboard.waitForAnimations();
+	await new Promise((resolve) => setTimeout(resolve, 33));
+}
+
+async function onMove(move: MoveInput): Promise<boolean> {
+	if (!game || !board) return false;
+	const isCorrect = game.tryMove(move);
+
+	if (!isCorrect) {
+		// the board was never touched; the view reverts the optimistic move when we return false
+		await waitAnimations();
+		return false;
 	}
 
-	async function waitAnimations() {
-		if (!settings.waitForAnimation || !chessboard) return;
-		await chessboard.waitForAnimations();
-		await new Promise((resolve) => setTimeout(resolve, 33));
-	}
+	const applied = board.move(move.from, move.to, move.promotion);
+	playSoundIf(!!applied?.captured);
 
-	async function onMove(move: MoveInput): Promise<boolean> {
-		if (!game || !board) return false;
-		const isCorrect = game.tryMove(move);
-
-		if (!isCorrect) {
-			// the board was never touched; the view reverts the optimistic move when we return false
-			await waitAnimations();
-			return false;
-		}
-
-		const applied = board.move(move.from, move.to, move.promotion);
-		playSoundIf(!!applied?.captured);
-
-		if (game.isComplete()) {
-			onComplete();
-			return true;
-		}
-
-		await waitAnimations();
-		await new Promise((resolve) => setTimeout(resolve, settings.computerMoveDelay));
-		const computerMove = game.getCorrectMoveAt(game.currentIndex);
-		game.tryMove(
-			{ from: computerMove.from, to: computerMove.to, promotion: computerMove.promotion },
-			true
-		);
-		const appliedReply = board.move(computerMove.from, computerMove.to, computerMove.promotion);
-		playSoundIf(!!appliedReply?.captured);
-		await waitAnimations();
+	if (game.isComplete()) {
+		onComplete();
 		return true;
 	}
 
-	async function startGame() {
-		if (!game || !board) return;
-		await waitAnimations();
-		const computerMove = game.getCorrectMoveAt(game.currentIndex);
-		game.tryMove(
-			{ from: computerMove.from, to: computerMove.to, promotion: computerMove.promotion },
-			true
-		);
-		board.load(game.getFenAt(game.currentIndex), game.lastMoveAt(game.currentIndex));
-		playSoundIf(computerMove.captured !== undefined);
-	}
+	await waitAnimations();
+	await new Promise((resolve) => setTimeout(resolve, settings.computerMoveDelay));
+	const computerMove = game.getCorrectMoveAt(game.currentIndex);
+	game.tryMove(
+		{ from: computerMove.from, to: computerMove.to, promotion: computerMove.promotion },
+		true
+	);
+	const appliedReply = board.move(computerMove.from, computerMove.to, computerMove.promotion);
+	playSoundIf(!!appliedReply?.captured);
+	await waitAnimations();
+	return true;
+}
 
-	const onHint = () => {
-		if (!game) return;
-		const move = game.getCorrectMoveAt(game.currentIndex);
-		hintSquare = hintSquare === move.from ? null : move.from;
-	};
+async function startGame() {
+	if (!game || !board) return;
+	await waitAnimations();
+	const computerMove = game.getCorrectMoveAt(game.currentIndex);
+	game.tryMove(
+		{ from: computerMove.from, to: computerMove.to, promotion: computerMove.promotion },
+		true
+	);
+	board.load(game.getFenAt(game.currentIndex), game.lastMoveAt(game.currentIndex));
+	playSoundIf(computerMove.captured !== undefined);
+}
 
-	const onSolution = async () => {
-		if (!game) return;
-		const move = game.getCorrectMoveAt(game.currentIndex);
-		await onMove({ from: move.from, to: move.to, promotion: move.promotion });
-	};
+const onHint = () => {
+	if (!game) return;
+	const move = game.getCorrectMoveAt(game.currentIndex);
+	hintSquare = hintSquare === move.from ? null : move.from;
+};
 
-	function showPositionAt(index: number, sound: { play: boolean; capture: boolean }) {
-		if (!game || !board) return;
-		game.jumpTo(index);
-		board.load(game.getFenAt(game.currentIndex), game.lastMoveAt(game.currentIndex));
-		if (sound.play) playSoundIf(sound.capture);
-	}
+const onSolution = async () => {
+	if (!game) return;
+	const move = game.getCorrectMoveAt(game.currentIndex);
+	await onMove({ from: move.from, to: move.to, promotion: move.promotion });
+};
 
-	const onJumpToIndex = (index: number) => showPositionAt(index, { play: false, capture: false });
+function showPositionAt(index: number, sound: { play: boolean; capture: boolean }) {
+	if (!game || !board) return;
+	game.jumpTo(index);
+	board.load(game.getFenAt(game.currentIndex), game.lastMoveAt(game.currentIndex));
+	if (sound.play) playSoundIf(sound.capture);
+}
 
-	const onReset = () => showPositionAt(0, { play: false, capture: false });
+const onJumpToIndex = (index: number) => showPositionAt(index, { play: false, capture: false });
 
-	const onBack = () => {
-		if (!game || !canGoBack) return;
-		showPositionAt(game.currentIndex - 1, { play: false, capture: false });
-	};
+const onReset = () => showPositionAt(0, { play: false, capture: false });
 
-	const onForward = () => {
-		if (!game || !canGoForward) return;
-		const move = game.getCorrectMoveAt(game.currentIndex);
-		showPositionAt(game.currentIndex + 1, { play: true, capture: move.captured !== undefined });
-	};
+const onBack = () => {
+	if (!game || !canGoBack) return;
+	showPositionAt(game.currentIndex - 1, { play: false, capture: false });
+};
 
-	const onEnd = () => {
-		if (!game) return;
-		showPositionAt(game.latestIndex, { play: false, capture: false });
-	};
+const onForward = () => {
+	if (!game || !canGoForward) return;
+	const move = game.getCorrectMoveAt(game.currentIndex);
+	showPositionAt(game.currentIndex + 1, { play: true, capture: move.captured !== undefined });
+};
 
-	let playerMoveResult = $derived.by(() => {
-		const lastPlayerMove = game?.movesPlayed.findLast((it) => !it.isComputer);
-		if (!lastPlayerMove) return undefined;
-		return (lastPlayerMove.isCorrect ? 'correct' : 'wrong') as 'correct' | 'wrong';
-	});
+const onEnd = () => {
+	if (!game) return;
+	showPositionAt(game.latestIndex, { play: false, capture: false });
+};
 
-	const onComplete = () => {
-		currentCollection.setPuzzleResult(id, true);
-	};
+let playerMoveResult = $derived.by(() => {
+	const lastPlayerMove = game?.movesPlayed.findLast((it) => !it.isComputer);
+	if (!lastPlayerMove) return undefined;
+	return (lastPlayerMove.isCorrect ? 'correct' : 'wrong') as 'correct' | 'wrong';
+});
 
-	const onNext = () => {
-		if (currentCollection) {
-			const result = currentCollection.getFirstUnsolved();
-			if (!result) {
-				console.error('No next puzzle');
-				return;
-			}
-			navigate(`/puzzle/:id`, { params: { id: result.puzzleId } });
+const onComplete = () => {
+	currentCollection.setPuzzleResult(id, true);
+};
+
+const onNext = () => {
+	if (currentCollection) {
+		const result = currentCollection.getFirstUnsolved();
+		if (!result) {
+			console.error('No next puzzle');
+			return;
 		}
-	};
+		navigate(`/puzzle/:id`, { params: { id: result.puzzleId } });
+	}
+};
 
-	const hasNext = $derived(currentCollection.next(id) !== undefined);
+const hasNext = $derived(currentCollection.next(id) !== undefined);
 </script>
 
 <!-- auto-rows-auto so grid cell's size is based on element. Important for the chessboard

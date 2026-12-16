@@ -20,7 +20,10 @@ export default defineConfig(({ mode }) => {
 				'@': path.resolve(import.meta.dirname, './src'),
 				// sveltekit-superforms expects SvelteKit's virtual modules; shim them for sv-router
 				'$app/state': path.resolve(import.meta.dirname, './src/lib/sveltekit/app-state.ts'),
-				'$app/navigation': path.resolve(import.meta.dirname, './src/lib/sveltekit/app-navigation.ts'),
+				'$app/navigation': path.resolve(
+					import.meta.dirname,
+					'./src/lib/sveltekit/app-navigation.ts'
+				),
 				'$app/forms': path.resolve(import.meta.dirname, './src/lib/sveltekit/app-forms.ts')
 			}
 		},
