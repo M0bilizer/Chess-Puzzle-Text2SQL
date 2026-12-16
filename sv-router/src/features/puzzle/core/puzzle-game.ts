@@ -54,7 +54,7 @@ export class PuzzleGame {
 
 	private listeners = new Set<() => void>();
 
-	constructor(private puzzle: Puzzle) {
+	constructor(puzzle: Puzzle) {
 		this.engine = new PuzzleEngine(puzzle);
 		this.fens = this.computeAllFens(puzzle, this.engine);
 		this.playerColor = getPlayerColor(puzzle.fen);
