@@ -20,7 +20,7 @@
 			<label for={name} class="typo-subheadline">{title}</label>
 			<DefaultButton onclick={() => (value = defaultValue)} disabled={value === defaultValue} />
 		</div>
-		<p>{helptext}</p>
+		<p class="typo-footnote">{helptext}</p>
 	</div>
 
 	<!-- Right column -->

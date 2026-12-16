@@ -21,7 +21,7 @@
 <ContentPage class="space-y-6">
 	<header class="space-y-4">
 		<h1 class="text-left typo-large-title">Settings</h1>
-		<p>Adjust your preferences</p>
+		<p class="typo-body">Adjust your preferences</p>
 	</header>
 	<hr class="hr border-surface-200-800" />
 	<fieldset class="space-y-12 p-4">
