@@ -10,7 +10,7 @@ import TablerMenu2 from '~icons/tabler/menu-2';
 import TablerX from '~icons/tabler/x';
 </script>
 
-<header class="mb-2 block h-[57px] content-center p-2 md:hidden">
+<header class="mb-2 block h-[57px] content-center bg-card p-2 md:hidden">
 	<nav class="grid grid-cols-[auto_1fr_auto] *:flex *:items-center">
 		<div>
 			<a href={p('/')} class="flex flex-row items-center" data-preload>

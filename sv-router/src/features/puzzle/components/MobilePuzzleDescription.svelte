@@ -1,7 +1,5 @@
 <script lang="ts">
 import * as Accordion from '@/components/ui/accordion';
-import TablerChevronDown from '~icons/tabler/chevron-down';
-import TablerChevronUp from '~icons/tabler/chevron-up';
 import TablerTextCaption from '~icons/tabler/text-caption';
 
 import type { Puzzle } from '../core/types';
@@ -34,12 +32,8 @@ let value = $state(open ? ['1'] : []);
 			<div class="flex items-center gap-1">
 				<TablerTextCaption />
 				<span>Puzzle Information</span>
-			</div>
-			<span class="group">
-				<TablerChevronUp class="hidden size-5 group-data-[state=open]:block" />
-				<TablerChevronDown class="block size-5 group-data-[state=open]:hidden" />
-			</span></Accordion.Trigger>
-		<Accordion.Content class="mb-2 gap-4 divide-y divide-border rounded-lg bg-card p-2">
+			</div></Accordion.Trigger>
+		<Accordion.Content class="mt-2 mb-2 gap-4 divide-y divide-border rounded-lg bg-card p-2">
 			<section class="space-x-2">
 				<small class="opacity-50">
 					Rating: {puzzle.rating}

@@ -1,12 +1,13 @@
 <script lang="ts">
 import Chessica from '@/assets/Chessica.svelte';
 import LightSwitch from '@/common/components/LightSwitch.svelte';
-import { Button } from '@/components/ui/button';
+import Link from '@/common/components/Link.svelte';
+import { buttonVariants } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { p } from '@/router';
 </script>
 
-<header class="mb-2 hidden h-[77px] content-center md:block">
+<header class="mb-2 hidden h-[77px] content-center bg-card px-4 md:block md:px-8">
 	<nav class="grid grid-cols-[auto_1fr_auto] *:flex *:items-center">
 		<div>
 			<a href={p('/')} class="flex flex-row items-center" data-preload>
@@ -16,8 +17,8 @@ import { p } from '@/router';
 		</div>
 		<div></div>
 		<div class="gap-2">
-			<Button href={p('/about')} variant="ghost" class="hover:underline">About</Button>
-			<Button href={p('/settings')} variant="ghost" class="hover:underline">Settings</Button>
+			<Link href={p('/about')} class={buttonVariants({ variant: 'subtle' })}>About</Link>
+			<Link href={p('/settings')} class={buttonVariants({ variant: 'subtle' })}>Settings</Link>
 			<Separator orientation="vertical" class="h-8" />
 			<LightSwitch />
 		</div>

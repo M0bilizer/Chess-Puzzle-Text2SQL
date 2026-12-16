@@ -1,7 +1,5 @@
 <script lang="ts">
 import * as Accordion from '@/components/ui/accordion';
-import TablerCaretUpDown from '~icons/tabler/caret-up-down';
-import TablerCaretUpDownFilled from '~icons/tabler/caret-up-down-filled';
 import TablerTextCaption from '~icons/tabler/text-caption';
 
 import type { Puzzle } from '../core/types';
@@ -30,19 +28,15 @@ let value = $state(open ? ['1'] : []);
 	<Accordion.Item value="1">
 		<h3>
 			<Accordion.Trigger
-				class="flex items-center justify-between rounded-md p-1 hover:bg-accent data-[state=open]:bg-card"
+				class="flex items-center justify-between rounded-md bg-card p-1 hover:bg-accent"
 			>
 				<div class="flex items-center gap-1">
 					<TablerTextCaption />
 					<span>Puzzle Information</span>
 				</div>
-				<span class="group">
-					<TablerCaretUpDownFilled class="hidden size-5 group-data-[state=open]:block" />
-					<TablerCaretUpDown class="block size-5 group-data-[state=open]:hidden" />
-				</span>
 			</Accordion.Trigger>
 		</h3>
-		<Accordion.Content class="mb-2 gap-4 divide-y divide-border rounded-lg bg-card p-2">
+		<Accordion.Content class="mt-2 mb-2 gap-4 divide-y divide-border rounded-lg bg-card p-2">
 			<section class="space-x-2">
 				<small class="opacity-50">
 					Rating: {puzzle.rating}

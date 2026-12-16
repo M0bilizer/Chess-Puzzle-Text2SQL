@@ -25,7 +25,7 @@ async function handleShare() {
 
 {#if navigator.canShare && navigator.canShare({ title, text, url })}
 	<!-- Use native share on mobile -->
-	<Button onclick={handleShare} variant="outline" class={`gap-2 active:scale-95 ${className}`}>
+	<Button onclick={handleShare} variant="subtle" class={`gap-2 active:scale-95 ${className}`}>
 		<TablerShare />
 		Share
 	</Button>
@@ -33,7 +33,7 @@ async function handleShare() {
 	<!-- Fallback to clipboard on desktop -->
 	<Clipboard value={url}>
 		{#snippet children({ copied, copy })}
-			<Button onclick={copy} variant="outline" class={`gap-2 active:scale-95 ${className}`}>
+			<Button onclick={copy} variant="subtle" class={`gap-2 active:scale-95 ${className}`}>
 				{#if copied}
 					<TablerCheck />
 					Link copied!

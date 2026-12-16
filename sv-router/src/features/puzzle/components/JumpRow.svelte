@@ -29,20 +29,20 @@ let {
 }: Props = $props();
 </script>
 
-<section class="flex w-full justify-around">
-	<Button variant="ghost" size="icon" onclick={onReset} disabled={!canGoBack}>
+<section class="flex w-full items-center justify-around">
+	<Button variant="subtle" size="icon" onclick={onReset} disabled={!canGoBack}>
 		<TablerChevronLeftPipe />
 	</Button>
 	<Button
-		variant="ghost"
+		variant="subtle"
 		size="icon"
 		onclick={onBack}
 		disabled={!canGoBack}
 	><TablerChevronLeft /></Button>
-	<Button variant="ghost" size="icon" onclick={onForward} disabled={!canGoForward}>
+	<Button variant="subtle" size="icon" onclick={onForward} disabled={!canGoForward}>
 		<TablerChevronRight />
 	</Button>
-	<Button variant="ghost" size="icon" onclick={onEnd} disabled={!canGoForward}>
+	<Button variant="subtle" size="icon" onclick={onEnd} disabled={!canGoForward}>
 		<TablerChevronRightPipe />
 	</Button>
 	<QuickSettings bind:preferences />

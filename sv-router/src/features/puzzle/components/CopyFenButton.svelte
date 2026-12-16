@@ -13,7 +13,7 @@ let { fen, class: className }: Props = $props();
 
 <Clipboard value={fen}>
 	{#snippet children({ copied, copy })}
-		<Button onclick={copy} variant="outline" class={`gap-2 active:scale-95 ${className}`}>
+		<Button onclick={copy} variant="subtle" class={`gap-2 active:scale-95 ${className}`}>
 			{#if copied}
 				<TablerCheck />
 				Fen copied!

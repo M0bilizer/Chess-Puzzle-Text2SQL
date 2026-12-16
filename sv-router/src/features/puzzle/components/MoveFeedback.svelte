@@ -81,8 +81,8 @@ let {
 	{/if}
 	{#if !isComplete}
 		<div class="flex w-full justify-around">
-			<Button variant="outline" size="sm" onclick={onHint}>Hint</Button>
-			<Button variant="outline" size="sm" onclick={onSolution}>Solution</Button>
+			<Button variant="subtle" size="sm" onclick={onHint}>Hint</Button>
+			<Button variant="subtle" size="sm" onclick={onSolution}>Solution</Button>
 		</div>
 	{/if}
 </section>

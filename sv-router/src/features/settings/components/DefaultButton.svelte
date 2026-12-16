@@ -17,7 +17,10 @@ let { onclick, disabled }: Props = $props();
 				<ArrowBackUpIcon />
 			</Button>
 		</Tooltip.Trigger>
-		<Tooltip.Content class="rounded-md border bg-popover p-2 text-popover-foreground shadow-md">
+		<Tooltip.Content
+			arrowClasses="hidden"
+			class="rounded-md border bg-popover p-2 text-popover-foreground shadow-md"
+		>
 			<span>Reset to default</span>
 		</Tooltip.Content>
 	</Tooltip.Root>

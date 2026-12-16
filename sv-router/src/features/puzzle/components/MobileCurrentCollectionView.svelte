@@ -3,7 +3,6 @@ import Link from '@/common/components/Link.svelte';
 import TooltipButton from '@/common/components/TooltipButton.svelte';
 import { ordinalSuffix } from '@/common/utils';
 import * as Accordion from '@/components/ui/accordion';
-import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { p } from '@/router';
 import SvelteVirtualList from '@humanspeak/svelte-virtual-list';
@@ -25,7 +24,7 @@ type Props = {
 
 let { class: className, open = $bindable(), currentId }: Props = $props();
 
-let value = $state(open ? ['1'] : []);
+let value = $state(open ? '1' : '');
 
 let listRef: SvelteVirtualList | undefined = $state();
 let solved = $derived(currentCollection.puzzles.filter((p) => p.result).length);
@@ -44,9 +43,9 @@ let next = $derived(currentCollection.next(currentId)?.puzzleId);
 
 <section class={className}>
 	<Accordion.Root
-		type="multiple"
+		type="single"
 		bind:value
-		onValueChange={(v) => (open = v.length > 0)}
+		onValueChange={(v) => (open = v !== '')}
 		class="rounded-t-2xl bg-card"
 	>
 		<Accordion.Item value="1" class="gap-0">
@@ -81,7 +80,7 @@ let next = $derived(currentCollection.next(currentId)?.puzzleId);
 					</TooltipButton>
 
 					<Accordion.Trigger
-						class="group inline-flex size-12 items-center justify-center rounded-md transition-colors hover:bg-muted"
+						class="group inline-flex size-12 items-center justify-center rounded-md transition-colors hover:bg-muted [&_[data-slot=accordion-trigger-icon]]:hidden!"
 						aria-label="Toggle puzzle list"
 					>
 						<ArrowBarToUp class="hidden size-6 group-data-[state=open]:block" />

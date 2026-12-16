@@ -1,5 +1,6 @@
 <script lang="ts">
-import { Button } from '@/components/ui/button';
+import Link from '@/common/components/Link.svelte';
+import { buttonVariants } from '@/components/ui/button';
 import TablerExternalLink from '~icons/tabler/external-link';
 
 type Props = {
@@ -9,12 +10,11 @@ type Props = {
 const { gameUrl, class: className }: Props = $props();
 </script>
 
-<Button
+<Link
 	href={gameUrl}
 	target="_blank"
-	variant="outline"
-	class={`gap-2 hover:underline ${className}`}
+	class={buttonVariants({ variant: 'subtle', class: `gap-2 ${className}` })}
 >
 	Open in lichess
 	<TablerExternalLink />
-</Button>
+</Link>

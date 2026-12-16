@@ -205,7 +205,7 @@ const hasNext = $derived(currentCollection.next(id) !== undefined);
 		<MobileCurrentCollectionView
 			bind:this={mobileCollectionViewEl}
 			currentId={id}
-			open={openMobileCollectionView}
+			bind:open={openMobileCollectionView}
 			class="block lg:hidden"
 		/>
 	</aside>
