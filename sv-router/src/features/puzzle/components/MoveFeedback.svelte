@@ -1,34 +1,32 @@
 <script lang="ts">
-	import TablerCheck from '~icons/tabler/check';
-	import TablerChessKing from '~icons/tabler/chess-king';
-	import TablerChessKingFilled from '~icons/tabler/chess-king-filled';
-	import TablerPlay from '~icons/tabler/play';
-	import TablerTrophy from '~icons/tabler/trophy';
-	import TablerX from '~icons/tabler/x';
+import TablerCheck from '~icons/tabler/check';
+import TablerChessKing from '~icons/tabler/chess-king';
+import TablerChessKingFilled from '~icons/tabler/chess-king-filled';
+import TablerPlay from '~icons/tabler/play';
+import TablerTrophy from '~icons/tabler/trophy';
+import TablerX from '~icons/tabler/x';
 
-	type Props = {
-		playerColor: 'w' | 'b';
-		isComplete: boolean;
-		moveResult?: 'correct' | 'wrong';
-		onHint: () => void;
-		onSolution: () => void;
-		hasNext: boolean;
-		onNext: () => void;
-	};
-	let {
-		playerColor,
-		isComplete,
-		moveResult = undefined,
-		onHint,
-		onSolution,
-		hasNext,
-		onNext
-	}: Props = $props();
+type Props = {
+	playerColor: 'w' | 'b';
+	isComplete: boolean;
+	moveResult?: 'correct' | 'wrong';
+	onHint: () => void;
+	onSolution: () => void;
+	hasNext: boolean;
+	onNext: () => void;
+};
+let {
+	playerColor,
+	isComplete,
+	moveResult = undefined,
+	onHint,
+	onSolution,
+	hasNext,
+	onNext
+}: Props = $props();
 </script>
 
-<section
-	class="flex h-[140px] w-full flex-col items-center justify-center gap-4 rounded-b-lg preset-filled-surface-100-900"
->
+<section class="flex h-[140px] w-full flex-col items-center justify-center gap-4 rounded-b-lg preset-filled-surface-100-900">
 	{#if isComplete}
 		{#if hasNext}
 			<button onclick={onNext} class="btn h-[100px] w-full rounded-none preset-tonal-primary">
@@ -78,21 +76,21 @@
 	{/if}
 	{#if !isComplete}
 		<div class="flex w-full justify-around">
-			<button class="btn-small btn" onclick={onHint}> Hint </button>
-			<button class="btn-small btn" onclick={onSolution}> Solution </button>
+			<button class="btn-small btn" onclick={onHint}>Hint</button>
+			<button class="btn-small btn" onclick={onSolution}>Solution</button>
 		</div>
 	{/if}
 </section>
 
 <style>
-	.feedback {
-		display: flex;
-		align-items: center;
-		gap: 1rem;
-	}
+.feedback {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
 
-	.instruction {
-		display: flex;
-		flex-direction: column;
-	}
+.instruction {
+	display: flex;
+	flex-direction: column;
+}
 </style>

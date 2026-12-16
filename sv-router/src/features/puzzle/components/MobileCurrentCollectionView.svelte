@@ -1,43 +1,43 @@
 <script lang="ts">
-	import Link from '@/common/components/Link.svelte';
-	import TooltipButton from '@/common/components/TooltipButton.svelte';
-	import { ordinalSuffix } from '@/common/utils';
-	import { p } from '@/router';
-	import SvelteVirtualList from '@humanspeak/svelte-virtual-list';
-	import { Accordion, Progress } from '@skeletonlabs/skeleton-svelte';
-	import { Chessground } from 'svelte5-chessground';
-	import ArrowBarDown from '~icons/tabler/arrow-bar-down';
-	import ArrowBarToUp from '~icons/tabler/arrow-bar-to-up';
-	import TablerCheck from '~icons/tabler/check';
-	import ChevronLeft from '~icons/tabler/chevron-left';
-	import ChevronRight from '~icons/tabler/chevron-right';
-	import TablerPlay from '~icons/tabler/play';
+import Link from '@/common/components/Link.svelte';
+import TooltipButton from '@/common/components/TooltipButton.svelte';
+import { ordinalSuffix } from '@/common/utils';
+import { p } from '@/router';
+import SvelteVirtualList from '@humanspeak/svelte-virtual-list';
+import { Accordion, Progress } from '@skeletonlabs/skeleton-svelte';
+import { Chessground } from 'svelte5-chessground';
+import ArrowBarDown from '~icons/tabler/arrow-bar-down';
+import ArrowBarToUp from '~icons/tabler/arrow-bar-to-up';
+import TablerCheck from '~icons/tabler/check';
+import ChevronLeft from '~icons/tabler/chevron-left';
+import ChevronRight from '~icons/tabler/chevron-right';
+import TablerPlay from '~icons/tabler/play';
 
-	import { currentCollection } from '../store/current-collection.svelte';
+import { currentCollection } from '../store/current-collection.svelte';
 
-	type Props = {
-		currentId: string;
-		open: boolean;
-		class?: string;
-	};
+type Props = {
+	currentId: string;
+	open: boolean;
+	class?: string;
+};
 
-	let { class: className, open = $bindable(), currentId }: Props = $props();
+let { class: className, open = $bindable(), currentId }: Props = $props();
 
-	let value = open ? ['1'] : undefined;
+let value = open ? ['1'] : undefined;
 
-	let listRef: SvelteVirtualList | undefined = $state();
-	let solved = $derived(currentCollection.puzzles.filter((p) => p.result).length);
-	let index = $derived(currentCollection.puzzles.findIndex((p) => p.puzzleId === currentId));
+let listRef: SvelteVirtualList | undefined = $state();
+let solved = $derived(currentCollection.puzzles.filter((p) => p.result).length);
+let index = $derived(currentCollection.puzzles.findIndex((p) => p.puzzleId === currentId));
 
-	export async function scrollToCurrent() {
-		// put an wait so onMount can work properly
-		await new Promise((resolve) => setTimeout(resolve, 1));
-		if (index === -1) return;
-		listRef?.scroll({ index, smoothScroll: true, align: 'center' });
-	}
+export async function scrollToCurrent() {
+	// put an wait so onMount can work properly
+	await new Promise((resolve) => setTimeout(resolve, 1));
+	if (index === -1) return;
+	listRef?.scroll({ index, smoothScroll: true, align: 'center' });
+}
 
-	let prev = $derived(currentCollection.prev(currentId)?.puzzleId);
-	let next = $derived(currentCollection.next(currentId)?.puzzleId);
+let prev = $derived(currentCollection.prev(currentId)?.puzzleId);
+let next = $derived(currentCollection.next(currentId)?.puzzleId);
 </script>
 
 <section class={className}>
@@ -124,8 +124,7 @@
 									class:line-through={result === true}
 									class:text-success-950-50={result === true && !isCurrent}
 									class:group-hover:text-primary-950-50={true}
-									>&nbsp;{Number(index) + 1}.&nbsp;</span
-								>
+								>&nbsp;{Number(index) + 1}.&nbsp;</span>
 								{#if isCurrent}
 									<TablerPlay class="text-primary-950-50" />
 								{:else if result === true}
@@ -150,9 +149,9 @@
 </section>
 
 <style>
-	/* hide the coordinates */
-	.thumbnail :global(.ranks),
-	.thumbnail :global(.files) {
-		visibility: hidden;
-	}
+/* hide the coordinates */
+.thumbnail :global(.ranks),
+.thumbnail :global(.files) {
+	visibility: hidden;
+}
 </style>

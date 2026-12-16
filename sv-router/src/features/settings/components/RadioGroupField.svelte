@@ -1,15 +1,15 @@
 <script lang="ts" generics="T">
-	import DefaultButton from './DefaultButton.svelte';
+import DefaultButton from './DefaultButton.svelte';
 
-	type Props<T> = {
-		title: string;
-		helptext: string;
-		name: string;
-		value: T;
-		options: { label: string; helptext?: string; value: T }[];
-		defaultValue: T;
-	};
-	let { title, helptext, name, value = $bindable(), options, defaultValue }: Props<T> = $props();
+type Props<T> = {
+	title: string;
+	helptext: string;
+	name: string;
+	value: T;
+	options: { label: string; helptext?: string; value: T }[];
+	defaultValue: T;
+};
+let { title, helptext, name, value = $bindable(), options, defaultValue }: Props<T> = $props();
 </script>
 
 <div class="grid w-full grid-cols-1 gap-4 md:grid-cols-[1fr_auto]">

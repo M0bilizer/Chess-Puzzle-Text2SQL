@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { Switch } from '@skeletonlabs/skeleton-svelte';
+import { Switch } from '@skeletonlabs/skeleton-svelte';
 
-	import DefaultButton from './DefaultButton.svelte';
+import DefaultButton from './DefaultButton.svelte';
 
-	type Props = {
-		title: string;
-		helptext: string;
-		name: string;
-		value: boolean;
-		defaultValue: boolean;
-	};
-	let { title, helptext, name, value = $bindable(), defaultValue }: Props = $props();
+type Props = {
+	title: string;
+	helptext: string;
+	name: string;
+	value: boolean;
+	defaultValue: boolean;
+};
+let { title, helptext, name, value = $bindable(), defaultValue }: Props = $props();
 </script>
 
 <div class="grid w-full grid-cols-1 gap-4 md:grid-cols-[1fr_auto]">

@@ -1,8 +1,8 @@
 <script lang="ts">
-	import Chessica from '@/assets/Chessica.svelte';
-	import LightSwitch from '@/common/components/LightSwitch.svelte';
-	import { p } from '@/router';
-	import { AppBar } from '@skeletonlabs/skeleton-svelte';
+import Chessica from '@/assets/Chessica.svelte';
+import LightSwitch from '@/common/components/LightSwitch.svelte';
+import { p } from '@/router';
+import { AppBar } from '@skeletonlabs/skeleton-svelte';
 </script>
 
 <AppBar class="mb-2 h-[77px] hidden md:block content-center">

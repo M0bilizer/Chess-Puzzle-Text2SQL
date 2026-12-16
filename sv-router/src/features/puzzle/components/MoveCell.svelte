@@ -1,38 +1,38 @@
 <script lang="ts">
-	import type { Move } from 'chess.js';
-	import TablerCheck from '~icons/tabler/check';
-	import TablerChess from '~icons/tabler/chess';
-	import TablerChessBishop from '~icons/tabler/chess-bishop';
-	import TablerChessBishopFilled from '~icons/tabler/chess-bishop-filled';
-	import TablerChessFilled from '~icons/tabler/chess-filled';
-	import TablerChessKing from '~icons/tabler/chess-king';
-	import TablerChessKingFilled from '~icons/tabler/chess-king-filled';
-	import TablerChessKnight from '~icons/tabler/chess-knight';
-	import TablerChessKnightFilled from '~icons/tabler/chess-knight-filled';
-	import TablerChessQueen from '~icons/tabler/chess-queen';
-	import TablerChessQueenFilled from '~icons/tabler/chess-queen-filled';
-	import TablerChessRook from '~icons/tabler/chess-rook';
-	import TablerChessRookFilled from '~icons/tabler/chess-rook-filled';
-	import TablerX from '~icons/tabler/x';
+import type { Move } from 'chess.js';
+import TablerCheck from '~icons/tabler/check';
+import TablerChess from '~icons/tabler/chess';
+import TablerChessBishop from '~icons/tabler/chess-bishop';
+import TablerChessBishopFilled from '~icons/tabler/chess-bishop-filled';
+import TablerChessFilled from '~icons/tabler/chess-filled';
+import TablerChessKing from '~icons/tabler/chess-king';
+import TablerChessKingFilled from '~icons/tabler/chess-king-filled';
+import TablerChessKnight from '~icons/tabler/chess-knight';
+import TablerChessKnightFilled from '~icons/tabler/chess-knight-filled';
+import TablerChessQueen from '~icons/tabler/chess-queen';
+import TablerChessQueenFilled from '~icons/tabler/chess-queen-filled';
+import TablerChessRook from '~icons/tabler/chess-rook';
+import TablerChessRookFilled from '~icons/tabler/chess-rook-filled';
+import TablerX from '~icons/tabler/x';
 
-	type Props = {
-		move: Move | null | undefined;
-		isActive?: boolean;
-		isLatest?: boolean;
-		feedback?: 'correct' | 'wrong';
-		onClick?: () => void;
-		disabled?: boolean;
-	};
-	const { move, isActive, isLatest, onClick, feedback, disabled }: Props = $props();
+type Props = {
+	move: Move | null | undefined;
+	isActive?: boolean;
+	isLatest?: boolean;
+	feedback?: 'correct' | 'wrong';
+	onClick?: () => void;
+	disabled?: boolean;
+};
+const { move, isActive, isLatest, onClick, feedback, disabled }: Props = $props();
 
-	const pieceIcons = {
-		p: { outline: TablerChess, filled: TablerChessFilled },
-		b: { outline: TablerChessBishop, filled: TablerChessBishopFilled },
-		n: { outline: TablerChessKnight, filled: TablerChessKnightFilled },
-		r: { outline: TablerChessRook, filled: TablerChessRookFilled },
-		q: { outline: TablerChessQueen, filled: TablerChessQueenFilled },
-		k: { outline: TablerChessKing, filled: TablerChessKingFilled }
-	};
+const pieceIcons = {
+	p: { outline: TablerChess, filled: TablerChessFilled },
+	b: { outline: TablerChessBishop, filled: TablerChessBishopFilled },
+	n: { outline: TablerChessKnight, filled: TablerChessKnightFilled },
+	r: { outline: TablerChessRook, filled: TablerChessRookFilled },
+	q: { outline: TablerChessQueen, filled: TablerChessQueenFilled },
+	k: { outline: TablerChessKing, filled: TablerChessKingFilled }
+};
 </script>
 
 <button

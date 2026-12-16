@@ -1,28 +1,28 @@
 <script lang="ts">
-	import { fade } from 'svelte/transition';
-	import TablerAlertTriangleFilled from 'virtual:icons/tabler/alert-triangle-filled';
+import { fade } from 'svelte/transition';
+import TablerAlertTriangleFilled from 'virtual:icons/tabler/alert-triangle-filled';
 
-	type Props = {
-		error?: string | null;
-		title?: string;
-		dismissible?: boolean;
-		onDismiss?: () => void;
-		class?: string;
-	};
+type Props = {
+	error?: string | null;
+	title?: string;
+	dismissible?: boolean;
+	onDismiss?: () => void;
+	class?: string;
+};
 
-	let {
-		error = null,
-		title = 'Error',
-		dismissible = true,
-		onDismiss,
-		class: className = ''
-	}: Props = $props();
+let {
+	error = null,
+	title = 'Error',
+	dismissible = true,
+	onDismiss,
+	class: className = ''
+}: Props = $props();
 
-	function dismiss() {
-		if (onDismiss) {
-			onDismiss();
-		}
+function dismiss() {
+	if (onDismiss) {
+		onDismiss();
 	}
+}
 </script>
 
 {#if error}
@@ -38,7 +38,7 @@
 			<em class="opacity-60">{error}</em>
 		</div>
 		{#if dismissible}
-			<button onclick={dismiss} class="btn preset-filled-error-500"> Dismiss </button>
+			<button onclick={dismiss} class="btn preset-filled-error-500">Dismiss</button>
 		{/if}
 	</div>
 {/if}

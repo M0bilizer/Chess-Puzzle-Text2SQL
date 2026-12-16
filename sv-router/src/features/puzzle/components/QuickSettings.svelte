@@ -1,17 +1,17 @@
 <script lang="ts">
-	import type { Preferences } from '@/features/settings/preferences-state';
-	import { p } from '@/router';
-	import { Popover, Portal, Switch } from '@skeletonlabs/skeleton-svelte';
-	import TablerMenu2 from '~icons/tabler/menu-2';
+import type { Preferences } from '@/features/settings/preferences-state';
+import { p } from '@/router';
+import { Popover, Portal, Switch } from '@skeletonlabs/skeleton-svelte';
+import TablerMenu2 from '~icons/tabler/menu-2';
 
-	type Props = {
-		preferences: Preferences;
-	};
-	let { preferences = $bindable() }: Props = $props();
+type Props = {
+	preferences: Preferences;
+};
+let { preferences = $bindable() }: Props = $props();
 </script>
 
 <Popover positioning={{ placement: 'top-end' }}>
-	<Popover.Trigger class=" btn-icon data-[state=open]:bg-surface-200-800">
+	<Popover.Trigger class="btn-icon data-[state=open]:bg-surface-200-800">
 		<TablerMenu2 />
 	</Popover.Trigger>
 	<Portal>

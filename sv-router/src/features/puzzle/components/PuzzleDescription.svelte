@@ -1,24 +1,24 @@
 <script lang="ts">
-	import { Accordion } from '@skeletonlabs/skeleton-svelte';
-	import TablerCaretUpDown from '~icons/tabler/caret-up-down';
-	import TablerCaretUpDownFilled from '~icons/tabler/caret-up-down-filled';
-	import TablerTextCaption from '~icons/tabler/text-caption';
+import { Accordion } from '@skeletonlabs/skeleton-svelte';
+import TablerCaretUpDown from '~icons/tabler/caret-up-down';
+import TablerCaretUpDownFilled from '~icons/tabler/caret-up-down-filled';
+import TablerTextCaption from '~icons/tabler/text-caption';
 
-	import type { Puzzle } from '../core/types';
-	import CopyFenButton from './CopyFenButton.svelte';
-	import OpenInLichess from './OpenInLichess.svelte';
-	import OpeningBadges from './OpeningBadges.svelte';
-	import ShareButton from './ShareButton.svelte';
-	import ThemesBadges from './ThemesBadges.svelte';
+import type { Puzzle } from '../core/types';
+import CopyFenButton from './CopyFenButton.svelte';
+import OpeningBadges from './OpeningBadges.svelte';
+import OpenInLichess from './OpenInLichess.svelte';
+import ShareButton from './ShareButton.svelte';
+import ThemesBadges from './ThemesBadges.svelte';
 
-	type Props = {
-		open: boolean;
-		puzzle: Puzzle;
-		class?: string;
-	};
-	let { open = $bindable(), puzzle, class: className }: Props = $props();
+type Props = {
+	open: boolean;
+	puzzle: Puzzle;
+	class?: string;
+};
+let { open = $bindable(), puzzle, class: className }: Props = $props();
 
-	let value = open ? ['1'] : undefined;
+let value = open ? ['1'] : undefined;
 </script>
 
 <Accordion
@@ -39,8 +39,7 @@
 				<Accordion.ItemIndicator class="group">
 					<TablerCaretUpDownFilled class="hidden size-elem-xl group-data-[state=open]:block" />
 					<TablerCaretUpDown class="block size-elem-xl group-data-[state=open]:hidden" />
-				</Accordion.ItemIndicator></Accordion.ItemTrigger
-			>
+				</Accordion.ItemIndicator></Accordion.ItemTrigger>
 		</h3>
 		<Accordion.ItemContent
 			class="mb-2 gap-4 divide-y divide-surface-200-800 preset-filled-surface-100-900 rounded-lg p-2"

@@ -1,4 +1,4 @@
-import { Chess, type Move, SQUARES, type Square } from 'chess.js';
+import { Chess, type Move, type Square, SQUARES } from 'chess.js';
 
 /**
  * Headless chessboard state. Pure TypeScript — no Svelte, no DOM.
@@ -63,11 +63,12 @@ export class Board {
 		const dests = new Map<Square, Square[]>();
 		for (const s of SQUARES) {
 			const ms = this.chess.moves({ square: s, verbose: true });
-			if (ms.length)
+			if (ms.length) {
 				dests.set(
 					s,
 					ms.map((m) => m.to)
 				);
+			}
 		}
 		return {
 			fen: this.chess.fen(),

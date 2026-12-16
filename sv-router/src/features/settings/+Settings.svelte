@@ -1,21 +1,21 @@
 <script lang="ts">
-	import ContentPage from '@/common/components/ContentPage.svelte';
+import ContentPage from '@/common/components/ContentPage.svelte';
 
-	import RadioGroupField from './components/RadioGroupField.svelte';
-	import SwitchField from './components/SwitchField.svelte';
-	import { preferencesState } from './preferences-state';
+import RadioGroupField from './components/RadioGroupField.svelte';
+import SwitchField from './components/SwitchField.svelte';
+import { preferencesState } from './preferences-state';
 
-	const preferences = preferencesState.current;
-	let enableSound = $state(!preferences.muted);
-	let interruptAnimation = $state(!preferences.waitForAnimation);
+const preferences = preferencesState.current;
+let enableSound = $state(!preferences.muted);
+let interruptAnimation = $state(!preferences.waitForAnimation);
 
-	$effect(() => {
-		preferences.muted = !enableSound;
-	});
+$effect(() => {
+	preferences.muted = !enableSound;
+});
 
-	$effect(() => {
-		preferences.waitForAnimation = !interruptAnimation;
-	});
+$effect(() => {
+	preferences.waitForAnimation = !interruptAnimation;
+});
 </script>
 
 <ContentPage class="space-y-6">

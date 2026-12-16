@@ -1,6 +1,6 @@
 <script lang="ts">
-	import ContentPage from '@/common/components/ContentPage.svelte';
-	import TablerArrowUpRight from '~icons/tabler/arrow-up-right';
+import ContentPage from '@/common/components/ContentPage.svelte';
+import TablerArrowUpRight from '~icons/tabler/arrow-up-right';
 </script>
 
 <ContentPage class="space-y-6">
@@ -21,15 +21,16 @@
 	</p>
 	<p class="typo-body">
 		Check out the development journey:
-		<a class="anchor" href="https://github.com/M0bilizer/Chess-Puzzle-Text2SQL"
-			>https://github.com/M0bilizer/Chess-Puzzle-Text2SQL
+		<a
+			class="anchor"
+			href="https://github.com/M0bilizer/Chess-Puzzle-Text2SQL"
+		>https://github.com/M0bilizer/Chess-Puzzle-Text2SQL
 			<TablerArrowUpRight class="inline align-baseline" />
 		</a>
 	</p>
 
 	<p class="text-right typo-body">
-		— <a class="anchor" href="https://github.com/M0bilizer"
-			>M0bilizer
+		— <a class="anchor" href="https://github.com/M0bilizer">M0bilizer
 			<TablerArrowUpRight class="inline align-baseline" />
 		</a>
 	</p>

@@ -1,11 +1,11 @@
 <script lang="ts">
-	import TablerExternalLink from '~icons/tabler/external-link';
+import TablerExternalLink from '~icons/tabler/external-link';
 
-	type Props = {
-		gameUrl: string;
-		class?: string;
-	};
-	const { gameUrl, class: className }: Props = $props();
+type Props = {
+	gameUrl: string;
+	class?: string;
+};
+const { gameUrl, class: className }: Props = $props();
 </script>
 
 <a

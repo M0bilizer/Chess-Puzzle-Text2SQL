@@ -1,7 +1,7 @@
 <script lang="ts">
-	import Header from '@/common/components/Header.svelte';
+import Header from '@/common/components/Header.svelte';
 
-	let { children } = $props();
+let { children } = $props();
 </script>
 
 <Header />

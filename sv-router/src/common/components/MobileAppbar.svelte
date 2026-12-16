@@ -1,11 +1,11 @@
 <script lang="ts">
-	import Chessica from '@/assets/Chessica.svelte';
-	import LightSwitch from '@/common/components/LightSwitch.svelte';
-	import { p } from '@/router';
-	import { AppBar, Dialog, Portal } from '@skeletonlabs/skeleton-svelte';
-	import { isActiveLink } from 'sv-router';
-	import TablerMenu2 from '~icons/tabler/menu-2';
-	import TablerX from '~icons/tabler/x';
+import Chessica from '@/assets/Chessica.svelte';
+import LightSwitch from '@/common/components/LightSwitch.svelte';
+import { p } from '@/router';
+import { AppBar, Dialog, Portal } from '@skeletonlabs/skeleton-svelte';
+import { isActiveLink } from 'sv-router';
+import TablerMenu2 from '~icons/tabler/menu-2';
+import TablerX from '~icons/tabler/x';
 </script>
 
 <AppBar class="mb-2 h-[57px] block md:hidden content-center p-2">

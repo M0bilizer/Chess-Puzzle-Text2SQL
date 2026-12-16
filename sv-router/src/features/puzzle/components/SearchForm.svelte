@@ -1,20 +1,20 @@
 <script lang="ts">
-	import Spinner from '@/common/components/Spinner.svelte';
-	import TablerSearch from '~icons/tabler/search';
+import Spinner from '@/common/components/Spinner.svelte';
+import TablerSearch from '~icons/tabler/search';
 
-	type Props = {
-		query: string;
-		onSubmit: () => void;
-		loading: boolean;
-		class?: string;
-	};
+type Props = {
+	query: string;
+	onSubmit: () => void;
+	loading: boolean;
+	class?: string;
+};
 
-	let { query = $bindable(), onSubmit, loading, class: className = '' }: Props = $props();
+let { query = $bindable(), onSubmit, loading, class: className = '' }: Props = $props();
 
-	function handleSubmit(event: SubmitEvent) {
-		event.preventDefault();
-		onSubmit();
-	}
+function handleSubmit(event: SubmitEvent) {
+	event.preventDefault();
+	onSubmit();
+}
 </script>
 
 <search class={`${className}`}>

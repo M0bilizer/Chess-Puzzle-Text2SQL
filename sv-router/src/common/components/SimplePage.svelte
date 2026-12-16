@@ -1,11 +1,11 @@
 <script lang="ts">
-	import type { Snippet } from 'svelte';
+import type { Snippet } from 'svelte';
 
-	type Props = {
-		children?: Snippet;
-		class?: string;
-	};
-	let { children, class: className }: Props = $props();
+type Props = {
+	children?: Snippet;
+	class?: string;
+};
+let { children, class: className }: Props = $props();
 </script>
 
 <main class={className}>
@@ -13,10 +13,10 @@
 </main>
 
 <style>
-	main {
-		width: auto;
-		min-height: calc(100vh - 85px);
-		overflow: hidden;
-		margin: 0 auto;
-	}
+main {
+	width: auto;
+	min-height: calc(100vh - 85px);
+	overflow: hidden;
+	margin: 0 auto;
+}
 </style>

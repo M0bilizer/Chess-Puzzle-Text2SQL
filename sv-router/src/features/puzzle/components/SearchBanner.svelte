@@ -1,8 +1,8 @@
 <script lang="ts">
-	type Props = {
-		class?: string;
-	};
-	let { class: className = '' }: Props = $props();
+type Props = {
+	class?: string;
+};
+let { class: className = '' }: Props = $props();
 </script>
 
 <header class={`my-6 flex flex-col space-y-4 ${className}`}>

@@ -1,25 +1,25 @@
 <script lang="ts">
-	import Clipboard from '@/common/components/Clipboard.svelte';
-	import TablerCheck from '~icons/tabler/check';
-	import TablerShare from '~icons/tabler/share';
+import Clipboard from '@/common/components/Clipboard.svelte';
+import TablerCheck from '~icons/tabler/check';
+import TablerShare from '~icons/tabler/share';
 
-	type Props = {
-		url?: string;
-		title?: string;
-		text?: string;
-		class?: string;
-	};
-	let { url = window.location.href, title, text, class: className }: Props = $props();
+type Props = {
+	url?: string;
+	title?: string;
+	text?: string;
+	class?: string;
+};
+let { url = window.location.href, title, text, class: className }: Props = $props();
 
-	async function handleShare() {
-		if (navigator.share) {
-			try {
-				await navigator.share({ title, text, url });
-			} catch (_err) {
-				// User cancelled or error
-			}
+async function handleShare() {
+	if (navigator.share) {
+		try {
+			await navigator.share({ title, text, url });
+		} catch (_err) {
+			// User cancelled or error
 		}
 	}
+}
 </script>
 
 {#if navigator.canShare && navigator.canShare({ title, text, url })}

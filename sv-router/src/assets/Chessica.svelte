@@ -1,5 +1,5 @@
 <script lang="ts">
-	let { size = 24, color = 'currentColor' } = $props();
+let { size = 24, color = 'currentColor' } = $props();
 </script>
 
 <svg

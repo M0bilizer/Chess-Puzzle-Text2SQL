@@ -1,29 +1,29 @@
 <script lang="ts">
-	import { p } from '@/router';
-	import SvelteVirtualList from '@humanspeak/svelte-virtual-list';
-	import { Progress } from '@skeletonlabs/skeleton-svelte';
-	import { Chessground } from 'svelte5-chessground';
-	import TablerCheck from '~icons/tabler/check';
-	import TablerPlay from '~icons/tabler/play';
+import { p } from '@/router';
+import SvelteVirtualList from '@humanspeak/svelte-virtual-list';
+import { Progress } from '@skeletonlabs/skeleton-svelte';
+import { Chessground } from 'svelte5-chessground';
+import TablerCheck from '~icons/tabler/check';
+import TablerPlay from '~icons/tabler/play';
 
-	import { currentCollection } from '../store/current-collection.svelte';
+import { currentCollection } from '../store/current-collection.svelte';
 
-	type Props = {
-		currentId: string;
-		class?: string;
-	};
-	let { currentId, class: className }: Props = $props();
+type Props = {
+	currentId: string;
+	class?: string;
+};
+let { currentId, class: className }: Props = $props();
 
-	let listRef: SvelteVirtualList | undefined = $state();
-	export async function scrollToCurrent() {
-		// put an wait so onMount can work properly
-		await new Promise((resolve) => setTimeout(resolve, 1));
-		const index = currentCollection.puzzles.findIndex((p) => p.puzzleId === currentId);
-		if (index === -1) return;
-		listRef?.scroll({ index: index, smoothScroll: true, align: 'top' });
-	}
+let listRef: SvelteVirtualList | undefined = $state();
+export async function scrollToCurrent() {
+	// put an wait so onMount can work properly
+	await new Promise((resolve) => setTimeout(resolve, 1));
+	const index = currentCollection.puzzles.findIndex((p) => p.puzzleId === currentId);
+	if (index === -1) return;
+	listRef?.scroll({ index: index, smoothScroll: true, align: 'top' });
+}
 
-	let solved = $derived(currentCollection.puzzles.filter((p) => p.result).length);
+let solved = $derived(currentCollection.puzzles.filter((p) => p.result).length);
 </script>
 
 {#if currentCollection.isActive}
@@ -61,8 +61,8 @@
 							class="typo-body"
 							class:line-through={result === true}
 							class:text-success-950-50={result === true && !isCurrent}
-							class:group-hover:text-primary-950-50={true}>&nbsp;{index + 1}.&nbsp;</span
-						>
+							class:group-hover:text-primary-950-50={true}
+						>&nbsp;{index + 1}.&nbsp;</span>
 						<div class="self-center">
 							{#if isCurrent}
 								<TablerPlay class="text-primary-950-50" />
@@ -94,9 +94,9 @@
 {/if}
 
 <style>
-	/* hide the coordinates */
-	.thumbnail :global(.ranks),
-	.thumbnail :global(.files) {
-		visibility: hidden;
-	}
+/* hide the coordinates */
+.thumbnail :global(.ranks),
+.thumbnail :global(.files) {
+	visibility: hidden;
+}
 </style>

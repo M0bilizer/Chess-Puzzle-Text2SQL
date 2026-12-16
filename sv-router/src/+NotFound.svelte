@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ContentPage from './common/components/ContentPage.svelte';
+import ContentPage from './common/components/ContentPage.svelte';
 </script>
 
 <!-- [TODO]: not found page -->
