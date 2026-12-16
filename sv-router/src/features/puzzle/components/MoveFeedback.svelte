@@ -37,7 +37,7 @@ let {
 				<TablerTrophy class="size-16 text-success-950-50" />
 				<div class="instruction">
 					<strong class="typo-title-2">Success</strong>
-					<em class="mt-1 typo-subheadline">Puzzle completed</em>
+					<em class="typo-subheadline mt-1">Puzzle completed</em>
 				</div>
 			</div>
 		{/if}

@@ -5,7 +5,7 @@ import { p } from '@/router';
 import { AppBar } from '@skeletonlabs/skeleton-svelte';
 </script>
 
-<AppBar class="mb-2 h-[77px] hidden md:block content-center">
+<AppBar class="mb-2 hidden h-[77px] content-center md:block">
 	<AppBar.Toolbar class="grid-cols-[auto_1fr_auto] place-items-stretch *:flex *:items-center">
 		<AppBar.Lead>
 			<a href={p('/')} class="flex flex-row items-center" data-preload>

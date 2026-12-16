@@ -151,7 +151,7 @@ let moveRows = $derived.by(() => {
 			</li>
 
 			{#if row.attempts && row.attempts.length > 0}
-				<div class="flex flex-wrap items-center gap-1 bg-surface-100-900 typo-caption-2 p-1 border-y border-surface-200-800">
+				<div class="typo-caption-2 flex flex-wrap items-center gap-1 border-y border-surface-200-800 bg-surface-100-900 p-1">
 					{
 						row.attempts
 						.map((it) => `${index}. ${playerColor === 'b' ? '...' : ''}${it.san}`)

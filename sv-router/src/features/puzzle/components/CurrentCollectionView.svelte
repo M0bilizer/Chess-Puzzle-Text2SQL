@@ -33,8 +33,8 @@ let solved = $derived(currentCollection.puzzles.filter((p) => p.result).length);
 			className
 		]}
 	>
-		<header class="flex flex-col shrink-0 px-2 pb-1">
-			<span class="text-surface-400-600 typo-subheadline">Current collection:</span>
+		<header class="flex shrink-0 flex-col px-2 pb-1">
+			<span class="typo-subheadline text-surface-400-600">Current collection:</span>
 			<h2 class="typo-title-3">
 				{currentCollection.name}
 			</h2>
@@ -56,7 +56,7 @@ let solved = $derived(currentCollection.puzzles.filter((p) => p.result).length);
 						{ 'bg-primary-50-950/75': isCurrent }
 					]}
 				>
-					<div class="min-w-10 grid grid-rows-3 grow items-start justify-items-center">
+					<div class="grid min-w-10 grow grid-rows-3 items-start justify-items-center">
 						<span
 							class="typo-body"
 							class:line-through={result === true}

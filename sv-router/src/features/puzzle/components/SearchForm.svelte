@@ -22,7 +22,7 @@ function handleSubmit(event: SubmitEvent) {
 		<div class="field-group flex w-full">
 			<input
 				id="search"
-				class="input typo-body flex-1 px-6 break-normal disabled:cursor-progress"
+				class="typo-body input flex-1 px-6 break-normal disabled:cursor-progress"
 				type="search"
 				disabled={loading}
 				bind:value={query}

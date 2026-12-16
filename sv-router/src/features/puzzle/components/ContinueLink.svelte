@@ -25,7 +25,7 @@ const onClick = (playlist: Collection) => {
 
 <button
 	onclick={() => onClick(playlist)}
-	class="anchor {className} opacity-50 transition-opacity duration-100 hover:opacity-100"
+	class="{className} anchor opacity-50 transition-opacity duration-100 hover:opacity-100"
 >
 	Continue '{name}' — {current} / {total}
 	<ArrowRightIcon class="inline" />

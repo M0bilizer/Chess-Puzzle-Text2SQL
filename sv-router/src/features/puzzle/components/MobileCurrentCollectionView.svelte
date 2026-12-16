@@ -44,18 +44,18 @@ let next = $derived(currentCollection.next(currentId)?.puzzleId);
 	<Accordion
 		{value}
 		onValueChange={(value) => (open = value !== undefined)}
-		class="preset-filled-surface-100-900 rounded-t-2xl"
+		class="rounded-t-2xl preset-filled-surface-100-900"
 		collapsible
 	>
 		<Accordion.Item value="1" class="gap-0">
-			<header class="flex justify-between items-center p-2">
+			<header class="flex items-center justify-between p-2">
 				<div>
-					<p class="text-surface-400-600 typo-footnote">
+					<p class="typo-footnote text-surface-400-600">
 						Playing the {index + 1}<sup>{ordinalSuffix(index + 1)}</sup> puzzle of this collection:
 					</p>
 					<h2 class="typo-title-3 inline">{currentCollection.name}</h2>
 				</div>
-				<div class="flex flex-row gap-2 items-center">
+				<div class="flex flex-row items-center gap-2">
 					<TooltipButton message={prev ? 'Previous puzzle' : 'No previous puzzle'}>
 						{#snippet button()}
 							<Link
@@ -90,7 +90,7 @@ let next = $derived(currentCollection.next(currentId)?.puzzleId);
 					</Accordion.ItemIndicator>
 				</div>
 			</header>
-			<Accordion.ItemContent class="py-0 px-1">
+			<Accordion.ItemContent class="px-1 py-0">
 				<SvelteVirtualList
 					bind:this={listRef as SvelteVirtualList}
 					orientation="horizontal"
@@ -118,7 +118,7 @@ let next = $derived(currentCollection.next(currentId)?.puzzleId);
 								<Chessground fen={puzzle.fen} orientation={puzzle.orientation} viewOnly={true} />
 							</div>
 
-							<div class="flex flex-row gap-2 items-center">
+							<div class="flex flex-row items-center gap-2">
 								<span
 									class="typo-body"
 									class:line-through={result === true}
@@ -139,7 +139,7 @@ let next = $derived(currentCollection.next(currentId)?.puzzleId);
 	</Accordion>
 	<Progress
 		value={solved}
-		class="grid grid-cols-[auto_1fr] items-center gap-4 py-2 px-1 bg-surface-100-900 rounded-b-none md:rounded-b-lg"
+		class="grid grid-cols-[auto_1fr] items-center gap-4 rounded-b-none bg-surface-100-900 px-1 py-2 md:rounded-b-lg"
 	>
 		<div class="typo-caption-2">{solved}/{currentCollection.totalPuzzles} Completed</div>
 		<Progress.Track>

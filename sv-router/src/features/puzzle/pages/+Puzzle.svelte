@@ -191,17 +191,17 @@
 <!-- auto-rows-auto so grid cell's size is based on element. Important for the chessboard
      content-start so grid cell elements start at the top. -->
 <SimplePage
-	class=" md:space-y-0 grid grid-cols-1 md:grid-cols-[1fr_330px] lg:grid-cols-[auto_1fr_330px] auto-rows-auto content-start md:gap-x-8 md:gap-y-2 md:px-8 max-w-[1400px] mx-auto"
+	class="mx-auto grid max-w-[1400px] auto-rows-auto grid-cols-1 content-start md:grid-cols-[1fr_330px] md:space-y-0 md:gap-x-8 md:gap-y-2 md:px-8 lg:grid-cols-[auto_1fr_330px]"
 >
 	<!-- First row  -->
-	<aside class="space-y-1 shrink-0 max-h-[700px] hidden lg:flex">
+	<aside class="hidden max-h-[700px] shrink-0 space-y-1 lg:flex">
 		<CurrentCollectionView
 			bind:this={currentCollectionViewEl}
 			currentId={id}
 			class="hidden md:flex"
 		/>
 	</aside>
-	<aside class="lg:hidden w-full md:col-span-2 lg:col-span-1">
+	<aside class="w-full md:col-span-2 lg:col-span-1 lg:hidden">
 		<MobileCurrentCollectionView
 			bind:this={mobileCollectionViewEl}
 			currentId={id}
@@ -212,7 +212,7 @@
 
 	<section class="aspect-square md:max-h-[700px]">
 		{#if puzzleError}
-			<div class="rounded-lg border-2 border-dotted border-error-100-900 aspect-square"></div>
+			<div class="aspect-square rounded-lg border-2 border-dotted border-error-100-900"></div>
 		{:else if !puzzle}
 			<Chessground fen="8/8/8/8/8/8/8/8" class="animate-pulse" />
 		{:else if puzzle && game && board}
@@ -228,11 +228,11 @@
 		{/if}
 	</section>
 
-	<aside class="hidden md:block flex-col w-full max-h-[700px]">
+	<aside class="hidden max-h-[700px] w-full flex-col md:block">
 		{#if puzzleError}
 			<div class="flex flex-1 rounded-lg border-2 border-dotted border-error-100-900"></div>
 		{:else if !puzzle}
-			<div class="placeholder h-full"></div>
+			<div class="h-full placeholder"></div>
 		{:else if puzzle && game !== null}
 			<MoveTable
 				currentIndex={game.currentIndex}
@@ -269,13 +269,13 @@
 		{#if puzzleError}
 			<div class="flex flex-1 rounded-lg border-2 border-dotted border-error-100-900"></div>
 		{:else if !puzzle}
-			<div class="flex-1 placeholder h-[77px]"></div>
+			<div class="h-[77px] placeholder flex-1"></div>
 		{:else if puzzle && game}
 			<PuzzleDescription open={openDescription} {puzzle} class="hidden md:block" />
 		{/if}
 	</section>
 
-	<aside class="flex flex-col gap-y-2 md:hidden w-full">
+	<aside class="flex w-full flex-col gap-y-2 md:hidden">
 		{#if puzzle && game}
 			<JumpRow
 				{onReset}
@@ -295,7 +295,7 @@
 				{hasNext}
 				{onNext}
 			/>
-			<MobilePuzzleDescription bind:open={openDescription} {puzzle} class="block mb-1 md:hidden" />
+			<MobilePuzzleDescription bind:open={openDescription} {puzzle} class="mb-1 block md:hidden" />
 		{/if}
 	</aside>
 </SimplePage>

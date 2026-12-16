@@ -5,7 +5,7 @@ import TablerArrowUpRight from '~icons/tabler/arrow-up-right';
 
 <ContentPage class="space-y-6">
 	<header class="space-y-4">
-		<h1 class="text-left typo-large-title">About</h1>
+		<h1 class="typo-large-title text-left">About</h1>
 	</header>
 	<hr class="hr border-surface-200-800" />
 	<p class="typo-body">
@@ -29,7 +29,7 @@ import TablerArrowUpRight from '~icons/tabler/arrow-up-right';
 		</a>
 	</p>
 
-	<p class="text-right typo-body">
+	<p class="typo-body text-right">
 		— <a class="anchor" href="https://github.com/M0bilizer">M0bilizer
 			<TablerArrowUpRight class="inline align-baseline" />
 		</a>

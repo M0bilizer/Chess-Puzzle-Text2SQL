@@ -22,7 +22,10 @@
 		"useTabs": true,
 		"quoteStyle": "alwaysSingle",
 		"trailingCommas": "never",
-		"lineWidth": 100
+		"lineWidth": 100,
+		"module.sortImportDeclarations": "caseInsensitive",
+		"module.sortExportDeclarations": "caseInsensitive",
+		"importDeclaration.sortNamedImports": "caseInsensitive"
 	},
 	"json": {
 		"useTabs": true,

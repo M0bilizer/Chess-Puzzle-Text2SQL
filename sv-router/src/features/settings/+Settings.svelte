@@ -20,7 +20,7 @@ $effect(() => {
 
 <ContentPage class="space-y-6">
 	<header class="space-y-4">
-		<h1 class="text-left typo-large-title">Settings</h1>
+		<h1 class="typo-large-title text-left">Settings</h1>
 		<p class="typo-body">Adjust your preferences</p>
 	</header>
 	<hr class="hr border-surface-200-800" />

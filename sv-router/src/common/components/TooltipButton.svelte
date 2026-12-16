@@ -15,9 +15,9 @@ const { button, message }: Props = $props();
 	</Tooltip.Trigger>
 	<Portal>
 		<Tooltip.Positioner>
-			<Tooltip.Content class="card p-2 preset-filled-surface-200-800">{message}
+			<Tooltip.Content class="card preset-filled-surface-200-800 p-2">{message}
 				<Tooltip.Arrow
-					class="[--arrow-size:--spacing(2)] [--arrow-background:var(--color-surface-200-800)]"
+					class="[--arrow-background:var(--color-surface-200-800)] [--arrow-size:--spacing(2)]"
 				>
 					<Tooltip.ArrowTip />
 				</Tooltip.Arrow>

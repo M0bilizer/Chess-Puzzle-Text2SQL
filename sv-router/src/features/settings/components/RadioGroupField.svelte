@@ -29,7 +29,7 @@ let { title, helptext, name, value = $bindable(), options, defaultValue }: Props
 		aria-labelledby={name}
 	>
 		{#each options as option (option)}
-			<label class="flex items-center gap-1 cursor-pointer">
+			<label class="flex cursor-pointer items-center gap-1">
 				<input
 					type="radio"
 					class="radio cursor-pointer"

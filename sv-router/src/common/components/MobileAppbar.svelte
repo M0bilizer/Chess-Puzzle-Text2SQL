@@ -8,7 +8,7 @@ import TablerMenu2 from '~icons/tabler/menu-2';
 import TablerX from '~icons/tabler/x';
 </script>
 
-<AppBar class="mb-2 h-[57px] block md:hidden content-center p-2">
+<AppBar class="mb-2 block h-[57px] content-center p-2 md:hidden">
 	<AppBar.Toolbar class="grid-cols-[auto_1fr_auto] place-items-stretch *:flex *:items-center">
 		<AppBar.Lead>
 			<a href={p('/')} class="flex flex-row items-center" data-preload>
@@ -21,7 +21,7 @@ import TablerX from '~icons/tabler/x';
 			<LightSwitch />
 			<span class="vr h-8"></span>
 			<Dialog>
-				<Dialog.Trigger class="btn-icon -p-1 m-1"><TablerMenu2 /></Dialog.Trigger>
+				<Dialog.Trigger class="-p-1 m-1 btn-icon"><TablerMenu2 /></Dialog.Trigger>
 				<Portal>
 					<Dialog.Backdrop
 						class={[
@@ -42,19 +42,19 @@ import TablerX from '~icons/tabler/x';
 								'origin-right'
 							]}
 						>
-							<header class="flex justify-between items-center">
+							<header class="flex items-center justify-between">
 								<Dialog.Title class="typo-title-2">Search Puzzle</Dialog.Title>
-								<Dialog.CloseTrigger class="btn-icon m-1 -p-1">
+								<Dialog.CloseTrigger class="-p-1 m-1 btn-icon">
 									<TablerX />
 								</Dialog.CloseTrigger>
 							</header>
 							<hr class="hr" />
-							<ul class="p-2 space-y-2">
+							<ul class="space-y-2 p-2">
 								<li>
 									<a
 										href={p('/')}
 										data-preload
-										class="flex justify-start btn hover:preset-tonal px-2"
+										class="btn flex justify-start px-2 hover:preset-tonal"
 										{@attach isActiveLink({ className: 'preset-tonal' })}
 									>
 										Home
@@ -64,7 +64,7 @@ import TablerX from '~icons/tabler/x';
 									<a
 										href={p('/about')}
 										data-preload
-										class="flex justify-start btn hover:preset-tonal px-2"
+										class="btn flex justify-start px-2 hover:preset-tonal"
 										{@attach isActiveLink({ className: 'preset-tonal' })}
 									>
 										About
@@ -74,7 +74,7 @@ import TablerX from '~icons/tabler/x';
 									<a
 										href={p('/settings')}
 										data-preload
-										class="flex justify-start btn hover:preset-tonal px-2"
+										class="btn flex justify-start px-2 hover:preset-tonal"
 										{@attach isActiveLink({ className: 'preset-tonal' })}
 									>
 										Settings

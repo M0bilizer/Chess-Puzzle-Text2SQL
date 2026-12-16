@@ -8,8 +8,8 @@
 		"preview": "vite preview",
 		"check": "tsc && svelte-check",
 		"knip": "knip",
-		"lint": "eslint . && dprint check",
-		"format": "dprint fmt",
+		"lint": "eslint . && dprint check && node scripts/sort-classes.mjs --check",
+		"format": "dprint fmt && node scripts/sort-classes.mjs",
 		"test:unit": "vitest",
 		"test": "npm run test:unit -- --run && npm run test:e2e",
 		"test:e2e": "playwright test"
@@ -38,6 +38,7 @@
 		"@dprint/typescript": "^0.104.2",
 		"@eslint/compat": "^2.1.1",
 		"@eslint/js": "^10.0.1",
+		"@herb-tools/tailwind-class-sorter": "^0.11.3",
 		"@playwright/test": "^1.63.0",
 		"@skeletonlabs/skeleton": "^5.0.1",
 		"@skeletonlabs/skeleton-svelte": "^5.0.1",

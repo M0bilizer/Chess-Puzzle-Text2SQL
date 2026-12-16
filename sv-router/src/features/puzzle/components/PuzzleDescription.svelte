@@ -30,7 +30,7 @@ let value = open ? ['1'] : undefined;
 	<Accordion.Item value="1">
 		<h3>
 			<Accordion.ItemTrigger
-				class="flex items-center justify-between p-1 data-[state=open]:preset-filled-surface-100-900 hover:preset-filled-surface-200-800 data-[state=open]:hover:preset-filled-surface-200-800"
+				class="flex items-center justify-between p-1 hover:preset-filled-surface-200-800 data-[state=open]:preset-filled-surface-100-900 data-[state=open]:hover:preset-filled-surface-200-800"
 			>
 				<div class="flex items-center gap-1">
 					<TablerTextCaption />
@@ -42,7 +42,7 @@ let value = open ? ['1'] : undefined;
 				</Accordion.ItemIndicator></Accordion.ItemTrigger>
 		</h3>
 		<Accordion.ItemContent
-			class="mb-2 gap-4 divide-y divide-surface-200-800 preset-filled-surface-100-900 rounded-lg p-2"
+			class="mb-2 gap-4 divide-y divide-surface-200-800 rounded-lg preset-filled-surface-100-900 p-2"
 		>
 			<section class="space-x-2">
 				<small class="opacity-50">
