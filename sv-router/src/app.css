@@ -45,100 +45,152 @@ body {
 	}
 }
 
-.preset-typo-display-4,
-.preset-typo-display-3,
-.preset-typo-display-2,
-.preset-typo-display-1,
-.preset-typo-headline,
-.preset-typo-title,
-.preset-typo-subtitle,
-.preset-typo-caption,
-.preset-typo-menu,
-.preset-typo-button {
-	color: var(--typo-heading--color-light);
-	font-family: var(--typo-heading--font-family);
-	font-weight: var(--typo-heading--font-weight);
-	@variant dark {
-		color: var(--typo-heading--color-dark);
+/* Based on Apple's typography, https://developer.apple.com/design/human-interface-guidelines/typography */
+@layer utilities {
+	:root {
+		/* iPhone / iPadOS */
+		--large-title-size: 31px;
+		--large-title-leading: 38px;
+		--title-1-size: 25px;
+		--title-1-leading: 31px;
+		--title-2-size: 19px;
+		--title-2-leading: 24px;
+		--title-3-size: 17px;
+		--title-3-leading: 22px;
+		--headline-size: 14px;
+		--headline-leading: 19px;
+		--body-size: 14px;
+		--body-leading: 19px;
+		--callout-size: 13px;
+		--callout-leading: 18px;
+		--subheadline-size: 13px;
+		--subheadline-leading: 18px;
+		--footnote-size: 12px;
+		--footnote-leading: 16px;
+		--caption-1-size: 11px;
+		--caption-1-leading: 13px;
+		--caption-2-size: 11px;
+		--caption-2-leading: 13px;
 	}
-}
+	@media (min-width: 1024px) {
+		:root {
+			/* macOS */
+			--large-title-size: 26px;
+			--large-title-leading: 32px;
+			--title-1-size: 22px;
+			--title-1-leading: 26px;
+			--title-2-size: 17px;
+			--title-2-leading: 22px;
+			--title-3-size: 15px;
+			--title-3-leading: 20px;
+			--headline-size: 13px;
+			--headline-leading: 16px;
+			--body-size: 13px;
+			--body-leading: 16px;
+			--callout-size: 12px;
+			--callout-leading: 15px;
+			--subheadline-size: 12px;
+			--subheadline-leading: 15px;
+			--footnote-size: 11px;
+			--footnote-leading: 14px;
+			--caption-1-size: 10px;
+			--caption-1-leading: 13px;
+			--caption-2-size: 10px;
+			--caption-2-leading: 13px;
+		}
+	}
+	@media (min-width: 1920px) {
+		:root {
+			/* tvOS — no Large Title / Footnote / Subheadline on tvOS, they fall back */
+			--large-title-size: 76px;
+			--large-title-leading: 96px;
+			--title-1-size: 76px;
+			--title-1-leading: 96px;
+			--title-2-size: 57px;
+			--title-2-leading: 66px;
+			--title-3-size: 48px;
+			--title-3-leading: 56px;
+			--headline-size: 29px;
+			--headline-leading: 36px;
+			--body-size: 29px;
+			--body-leading: 36px;
+			--callout-size: 31px;
+			--callout-leading: 38px;
+			--subheadline-size: 31px;
+			--subheadline-leading: 38px;
+			--footnote-size: 25px;
+			--footnote-leading: 32px;
+			--caption-1-size: 25px;
+			--caption-1-leading: 32px;
+			--caption-2-size: 23px;
+			--caption-2-leading: 30px;
+		}
+	}
 
-/* Body */
-.preset-typo-body-1,
-.preset-typo-body-2,
-.preset-typo-caption,
-.preset-typo-menu,
-.preset-typo-button {
-	color: var(--typo-heading--color-light);
-	@variant dark {
-		color: var(--typo-heading--color-dark);
+	/* Main title of a top-level page */
+	.typo-large-title {
+		font-size: var(--large-title-size);
+		line-height: var(--large-title-leading);
+		font-weight: 700;
 	}
-}
-
-/* Unique Properties */
-.preset-typo-display-4 {
-	font-size: var(--text-7xl);
-	@variant lg {
-		font-size: var(--text-9xl);
+	/* Section Heading — title for major sections or grouped content */
+	.typo-title-1 {
+		font-size: var(--title-1-size);
+		line-height: var(--title-1-leading);
+		font-weight: 700;
 	}
-}
-.preset-typo-display-3 {
-	font-size: var(--text-6xl);
-	@variant lg {
-		font-size: var(--text-8xl);
+	/* Sub-section heading — card titles, dialog titles, secondary page headers */
+	.typo-title-2 {
+		font-size: var(--title-2-size);
+		line-height: var(--title-2-leading);
+		font-weight: 700;
 	}
-}
-.preset-typo-display-2 {
-	font-size: var(--text-5xl);
-	@variant lg {
-		font-size: var(--text-7xl);
+	/* Small heading — list group headers, form section labels */
+	.typo-title-3 {
+		font-size: var(--title-3-size);
+		line-height: var(--title-3-leading);
+		font-weight: 600;
 	}
-}
-.preset-typo-display-1 {
-	font-size: var(--text-4xl);
-	@variant lg {
-		font-size: var(--text-6xl);
+	/* Bold body — emphasized text, inline headers */
+	.typo-headline {
+		font-size: var(--headline-size);
+		line-height: var(--headline-leading);
+		font-weight: 600;
 	}
-}
-.preset-typo-headline {
-	font-size: var(--text-2xl);
-	@variant lg {
-		font-size: var(--text-4xl);
+	/* Primary reading text — paragraph, descriptions, default content */
+	.typo-body {
+		font-size: var(--body-size);
+		line-height: var(--body-leading);
+		font-weight: 400;
 	}
-}
-.preset-typo-title {
-	font-size: var(--text-xl);
-	@variant lg {
-		font-size: var(--text-3xl);
+	/* Interactive elements — buttons */
+	.typo-callout {
+		font-size: var(--callout-size);
+		line-height: var(--callout-leading);
+		font-weight: 400;
 	}
-}
-.preset-typo-subtitle {
-	font-size: var(--text-base);
-	font-family: var(--typo-heading--font-family);
-	color: var(--color-surface-700-300);
-	@variant lg {
-		font-size: var(--text-xl);
+	/* Subheadline — headers for callout */
+	.typo-subheadline {
+		font-size: var(--subheadline-size);
+		line-height: var(--subheadline-leading);
+		font-weight: 400;
 	}
-}
-.preset-typo-body-1 {
-	font-size: var(--text-xl);
-	@variant lg {
-		font-size: var(--text-3xl);
+	/* Secondary text — metadata, timestamps, hints next to primary content */
+	.typo-footnote {
+		font-size: var(--footnote-size);
+		line-height: var(--footnote-leading);
+		font-weight: 400;
 	}
-}
-.preset-typo-body-2 {
-	font-size: var(--text-lg);
-	@variant lg {
-		font-size: var(--text-xl);
+	/* Caption 1 — annotates content or standalone fine print: image captions, badges, table cells */
+	.typo-caption-1 {
+		font-size: var(--caption-1-size);
+		line-height: var(--caption-1-leading);
+		font-weight: 400;
 	}
-}
-.preset-typo-caption {
-	font-size: var(--text-sm);
-	color: var(--color-surface-700-300);
-}
-.preset-typo-menu {
-	font-weight: bold;
-}
-.preset-typo-button {
-	font-weight: bold;
+	/* Caption 2 — annotates the row itself: per-row metadata, timestamps */
+	.typo-caption-2 {
+		font-size: var(--caption-2-size);
+		line-height: var(--caption-2-leading);
+		font-weight: 400;
+	}
 }

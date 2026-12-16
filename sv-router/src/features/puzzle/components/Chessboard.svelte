@@ -177,7 +177,8 @@
 	/* Make the coordinate bigger */
 	#board :global(.ranks),
 	#board :global(.files) {
-		font-size: 16px;
+		font-size: var(--headline-size);
+		line-height: var(--headline-leading);
 		font-weight: 600;
 	}
 

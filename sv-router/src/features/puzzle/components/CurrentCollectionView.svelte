@@ -34,8 +34,8 @@
 		]}
 	>
 		<header class="flex flex-col shrink-0 px-2 pb-1">
-			<span class="text-surface-400-600 text-xs">Current collection:</span>
-			<h2 class="preset-typo-subtitle">
+			<span class="text-surface-400-600 typo-subheadline">Current collection:</span>
+			<h2 class="typo-title-3">
 				{currentCollection.name}
 			</h2>
 		</header>
@@ -58,7 +58,7 @@
 				>
 					<div class="min-w-10 grid grid-rows-3 grow items-start justify-items-center">
 						<span
-							class="text-sm"
+							class="typo-body"
 							class:line-through={result === true}
 							class:text-success-950-50={result === true && !isCurrent}
 							class:group-hover:text-primary-950-50={true}>&nbsp;{index + 1}.&nbsp;</span

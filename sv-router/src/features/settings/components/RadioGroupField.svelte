@@ -16,7 +16,7 @@
 	<!-- Left column -->
 	<div class="flex flex-col gap-1">
 		<div class="flex items-center">
-			<label for={name} class="preset-typo-subtitle">{title}</label>
+			<label for={name} class="typo-subheadline">{title}</label>
 			<DefaultButton onclick={() => (value = defaultValue)} disabled={value === defaultValue} />
 		</div>
 		<p>{helptext}</p>

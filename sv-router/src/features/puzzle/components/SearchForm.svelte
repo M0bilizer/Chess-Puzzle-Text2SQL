@@ -22,7 +22,7 @@
 		<div class="field-group flex w-full">
 			<input
 				id="search"
-				class="input flex-1 px-6 text-xl break-normal disabled:cursor-progress"
+				class="input typo-body flex-1 px-6 break-normal disabled:cursor-progress"
 				type="search"
 				disabled={loading}
 				bind:value={query}
@@ -37,7 +37,7 @@
 				{:else}
 					<TablerSearch class="size-4" />
 				{/if}
-				<span class="text-xl">{loading ? 'Searching...' : 'Search'}</span>
+				<span class="typo-callout">{loading ? 'Searching...' : 'Search'}</span>
 			</button>
 		</div>
 	</form>

@@ -113,7 +113,7 @@
 </script>
 
 <section class={[className, 'divide-y-1 divide-surface-200-800']}>
-	<header class="move-row *:text-sm *:bg-surface-100-900 *:text-surface-400-600">
+	<header class="move-row *:typo-body *:bg-surface-100-900 *:text-surface-400-600">
 		<div class="rounded-tl-lg">Move</div>
 		<div>
 			White {#if playerColor === 'w'}(you){/if}
@@ -152,7 +152,7 @@
 
 			{#if row.attempts && row.attempts.length > 0}
 				<div
-					class="flex flex-wrap items-center gap-1 bg-surface-100-900 text-xs p-1 border-y border-surface-200-800"
+					class="flex flex-wrap items-center gap-1 bg-surface-100-900 typo-caption-2 p-1 border-y border-surface-200-800"
 				>
 					{row.attempts
 						.map((it) => `${index}. ${playerColor === 'b' ? '...' : ''}${it.san}`)

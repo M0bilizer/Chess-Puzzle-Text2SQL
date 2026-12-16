@@ -5,7 +5,7 @@
 
 <ContentPage class="space-y-6">
 	<header class="space-y-4">
-		<h1 class="text-left h1">About</h1>
+		<h1 class="text-left typo-large-title">About</h1>
 	</header>
 	<hr class="hr border-surface-200-800" />
 	<p>

@@ -50,10 +50,10 @@
 		<Accordion.Item value="1" class="gap-0">
 			<header class="flex justify-between items-center p-2">
 				<div>
-					<p class="text-surface-400-600 text-xs">
+					<p class="text-surface-400-600 typo-footnote">
 						Playing the {index + 1}<sup>{ordinalSuffix(index + 1)}</sup> puzzle of this collection:
 					</p>
-					<h2 class="preset-typo-subtitle inline">{currentCollection.name}</h2>
+					<h2 class="typo-title-3 inline">{currentCollection.name}</h2>
 				</div>
 				<div class="flex flex-row gap-2 items-center">
 					<TooltipButton message={prev ? 'Previous puzzle' : 'No previous puzzle'}>
@@ -120,7 +120,7 @@
 
 							<div class="flex flex-row gap-2 items-center">
 								<span
-									class="text-sm"
+									class="typo-body"
 									class:line-through={result === true}
 									class:text-success-950-50={result === true && !isCurrent}
 									class:group-hover:text-primary-950-50={true}
@@ -142,7 +142,7 @@
 		value={solved}
 		class="grid grid-cols-[auto_1fr] items-center gap-4 py-2 px-1 bg-surface-100-900 rounded-b-none md:rounded-b-lg"
 	>
-		<div class="text-xs">{solved}/{currentCollection.totalPuzzles} Completed</div>
+		<div class="typo-caption-2">{solved}/{currentCollection.totalPuzzles} Completed</div>
 		<Progress.Track>
 			<Progress.Range />
 		</Progress.Track>

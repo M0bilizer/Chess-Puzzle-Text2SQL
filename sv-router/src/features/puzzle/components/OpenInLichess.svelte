@@ -11,7 +11,7 @@
 <a
 	href={gameUrl}
 	target="_blank"
-	class={`btn anchor gap-2 hover:underline [&.btn-xs]:text-xs ${className}`}
+	class={`btn anchor gap-2 hover:underline [&.btn-xs]:typo-caption-1 ${className}`}
 >
 	Open in lichess
 	<TablerExternalLink />

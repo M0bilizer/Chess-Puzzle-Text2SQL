@@ -10,7 +10,7 @@
 		<AppBar.Lead>
 			<a href={p('/')} class="flex flex-row items-center" data-preload>
 				<Chessica size={36} color="var(--color-surface-700-300)" />
-				<span class="preset-typo-subtitle inline">AskChessica</span>
+				<span class="typo-title-3 inline">AskChessica</span>
 			</a>
 		</AppBar.Lead>
 		<AppBar.Headline></AppBar.Headline>

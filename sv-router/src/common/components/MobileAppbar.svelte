@@ -13,7 +13,7 @@
 		<AppBar.Lead>
 			<a href={p('/')} class="flex flex-row items-center" data-preload>
 				<Chessica size={36} color="var(--color-surface-700-300)" />
-				<span class="preset-typo-subtitle inline">AskChessica</span>
+				<span class="typo-title-3 inline">AskChessica</span>
 			</a>
 		</AppBar.Lead>
 		<AppBar.Headline></AppBar.Headline>
@@ -43,7 +43,7 @@
 							]}
 						>
 							<header class="flex justify-between items-center">
-								<Dialog.Title class="preset-typo-subtitle">Search Puzzle</Dialog.Title>
+								<Dialog.Title class="typo-title-2">Search Puzzle</Dialog.Title>
 								<Dialog.CloseTrigger class="btn-icon m-1 -p-1">
 									<TablerX />
 								</Dialog.CloseTrigger>
