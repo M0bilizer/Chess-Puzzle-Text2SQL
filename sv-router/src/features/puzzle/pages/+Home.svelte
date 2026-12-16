@@ -15,7 +15,6 @@
 
 	const queryClient = useQueryClient();
 
-	let query = $state('');
 	let loading = $state(false);
 	let error: string | null = $state(null);
 
@@ -51,7 +50,7 @@
 <SimplePage class="px-4">
 	<section class="mx-auto pt-32 md:w-[900px]">
 		<SearchBanner class="py-2" />
-		<SearchForm bind:query onSubmit={() => handleSearch(query)} {loading} />
+		<SearchForm onSubmit={handleSearch} {loading} />
 		<div class="flex flex-wrap gap-8 px-6 py-2">
 			{#each Object.values(collections.all) as playlist (playlist.name)}
 				<ContinueLink {playlist} />

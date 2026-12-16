@@ -14,7 +14,7 @@ const puzzleValidator = v.object({
 	openingTags: v.nullable(v.string())
 });
 
-const searchQuery = v.object({
+export const searchQuery = v.object({
 	search: v.pipe(v.string(), v.minLength(1)),
 	template: v.optional(v.string()),
 	model: v.optional(v.string())

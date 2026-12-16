@@ -1,7 +1,10 @@
 {
 	"compilerOptions": {
 		"target": "ES2023",
-		"lib": ["ES2023", "dom"],
+		"lib": [
+			"ES2023",
+			"dom"
+		],
 		"module": "preserve",
 		"moduleResolution": "bundler",
 		"esModuleInterop": true,
@@ -10,8 +13,22 @@
 		"verbatimModuleSyntax": true,
 		"skipLibCheck": true,
 		"paths": {
-			"@/*": ["./src/*"]
+			"@/*": [
+				"./src/*"
+			],
+			"$app/state": [
+				"./src/lib/sveltekit/app-state.ts"
+			],
+			"$app/navigation": [
+				"./src/lib/sveltekit/app-navigation.ts"
+			],
+			"$app/forms": [
+				"./src/lib/sveltekit/app-forms.ts"
+			]
 		}
 	},
-	"include": ["src/**/*.ts", "src/**/*.svelte"]
+	"include": [
+		"src/**/*.ts",
+		"src/**/*.svelte"
+	]
 }

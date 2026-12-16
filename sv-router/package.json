@@ -29,6 +29,7 @@
 		"sv-router": "0.19.0",
 		"svelte-sound": "^0.6.0",
 		"svelte5-chessground": "^1.1.1",
+		"sveltekit-superforms": "^3.1.0",
 		"tailwindcss": "^4.3.3",
 		"valibot": "^1.6.0"
 	},
