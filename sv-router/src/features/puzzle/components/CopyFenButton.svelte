@@ -1,5 +1,6 @@
 <script lang="ts">
 import Clipboard from '@/common/components/Clipboard.svelte';
+import { Button } from '@/components/ui/button';
 import TablerCheck from '~icons/tabler/check';
 import TablerClipboard from '~icons/tabler/clipboard';
 
@@ -12,7 +13,7 @@ let { fen, class: className }: Props = $props();
 
 <Clipboard value={fen}>
 	{#snippet children({ copied, copy })}
-		<button onclick={copy} class={`btn gap-2 active:scale-95 ${className}`}>
+		<Button onclick={copy} variant="outline" class={`gap-2 active:scale-95 ${className}`}>
 			{#if copied}
 				<TablerCheck />
 				Fen copied!
@@ -20,6 +21,6 @@ let { fen, class: className }: Props = $props();
 				<TablerClipboard />
 				Copy FEN
 			{/if}
-		</button>
+		</Button>
 	{/snippet}
 </Clipboard>

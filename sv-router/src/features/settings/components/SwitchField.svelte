@@ -1,5 +1,5 @@
 <script lang="ts">
-import { Switch } from '@skeletonlabs/skeleton-svelte';
+import { Switch } from '@/components/ui/switch';
 
 import DefaultButton from './DefaultButton.svelte';
 
@@ -24,10 +24,10 @@ let { title, helptext, name, value = $bindable(), defaultValue }: Props = $props
 	</div>
 
 	<!-- Right column -->
-	<Switch checked={value} onCheckedChange={() => (value = !value)} class="cursor-pointer">
-		<Switch.Control id={name}>
-			<Switch.Thumb />
-		</Switch.Control>
-		<Switch.HiddenInput />
-	</Switch>
+	<Switch
+		id={name}
+		checked={value}
+		onCheckedChange={(v) => (value = v)}
+		class="cursor-pointer"
+	/>
 </div>

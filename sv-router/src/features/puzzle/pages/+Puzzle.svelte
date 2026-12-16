@@ -212,7 +212,7 @@
 
 	<section class="aspect-square md:max-h-[700px]">
 		{#if puzzleError}
-			<div class="aspect-square rounded-lg border-2 border-dotted border-error-100-900"></div>
+			<div class="aspect-square rounded-lg border-2 border-dotted border-destructive/30"></div>
 		{:else if !puzzle}
 			<Chessground fen="8/8/8/8/8/8/8/8" class="animate-pulse" />
 		{:else if puzzle && game && board}
@@ -230,9 +230,9 @@
 
 	<aside class="hidden max-h-[700px] w-full flex-col md:block">
 		{#if puzzleError}
-			<div class="flex flex-1 rounded-lg border-2 border-dotted border-error-100-900"></div>
+			<div class="flex flex-1 rounded-lg border-2 border-dotted border-destructive/30"></div>
 		{:else if !puzzle}
-			<div class="h-full placeholder"></div>
+			<div class="h-full animate-pulse rounded-md bg-muted"></div>
 		{:else if puzzle && game !== null}
 			<MoveTable
 				currentIndex={game.currentIndex}
@@ -267,9 +267,9 @@
 	<aside class="hidden lg:flex"></aside>
 	<section class="hidden md:flex">
 		{#if puzzleError}
-			<div class="flex flex-1 rounded-lg border-2 border-dotted border-error-100-900"></div>
+			<div class="flex flex-1 rounded-lg border-2 border-dotted border-destructive/30"></div>
 		{:else if !puzzle}
-			<div class="h-[77px] placeholder flex-1"></div>
+			<div class="h-[77px] flex-1 animate-pulse rounded-md bg-muted"></div>
 		{:else if puzzle && game}
 			<PuzzleDescription open={openDescription} {puzzle} class="hidden md:block" />
 		{/if}

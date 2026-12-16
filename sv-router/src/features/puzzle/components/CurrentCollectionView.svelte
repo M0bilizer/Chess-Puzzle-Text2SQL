@@ -1,7 +1,7 @@
 <script lang="ts">
+import { Progress } from '@/components/ui/progress';
 import { p } from '@/router';
 import SvelteVirtualList from '@humanspeak/svelte-virtual-list';
-import { Progress } from '@skeletonlabs/skeleton-svelte';
 import { Chessground } from 'svelte5-chessground';
 import TablerCheck from '~icons/tabler/check';
 import TablerPlay from '~icons/tabler/play';
@@ -29,12 +29,12 @@ let solved = $derived(currentCollection.puzzles.filter((p) => p.result).length);
 {#if currentCollection.isActive}
 	<section
 		class={[
-			'flex h-full w-full max-w-md flex-col space-y-2 divide-y divide-surface-200-800 card preset-filled-surface-100-900 py-2',
+			'flex h-full w-full max-w-md flex-col space-y-2 divide-y divide-border rounded-xl border bg-card py-2 shadow-sm',
 			className
 		]}
 	>
 		<header class="flex shrink-0 flex-col px-2 pb-1">
-			<span class="typo-subheadline text-surface-400-600">Current collection:</span>
+			<span class="typo-subheadline text-muted-foreground">Current collection:</span>
 			<h2 class="typo-title-3">
 				{currentCollection.name}
 			</h2>
@@ -51,23 +51,23 @@ let solved = $derived(currentCollection.puzzles.filter((p) => p.result).length);
 					href={p('/puzzle/:id', { params: { id: puzzle.puzzleId } })}
 					data-scroll-to-top="false"
 					class={[
-						'flex cursor-pointer flex-row items-center rounded-none px-0 py-1 group hover:bg-primary-50-950',
-						{ 'bg-success-50-950/75': result === true && !isCurrent },
-						{ 'bg-primary-50-950/75': isCurrent }
+						'flex cursor-pointer flex-row items-center rounded-none px-0 py-1 group hover:bg-primary/10',
+						{ 'bg-success/20': result === true && !isCurrent },
+						{ 'bg-primary/20': isCurrent }
 					]}
 				>
 					<div class="grid min-w-10 grow grid-rows-3 items-start justify-items-center">
 						<span
 							class="typo-body"
 							class:line-through={result === true}
-							class:text-success-950-50={result === true && !isCurrent}
-							class:group-hover:text-primary-950-50={true}
+							class:text-success={result === true && !isCurrent}
+							class:group-hover:text-primary={true}
 						>&nbsp;{index + 1}.&nbsp;</span>
 						<div class="self-center">
 							{#if isCurrent}
-								<TablerPlay class="text-primary-950-50" />
+								<TablerPlay class="text-primary" />
 							{:else if result === true}
-								<TablerCheck class="text-success-950-50 group-hover:text-primary-950-50" />
+								<TablerCheck class="text-success group-hover:text-primary" />
 							{/if}
 						</div>
 						<div></div>
@@ -83,12 +83,10 @@ let solved = $derived(currentCollection.puzzles.filter((p) => p.result).length);
 			{/snippet}
 		</SvelteVirtualList>
 		<footer class="px-2 py-1">
-			<Progress value={solved} class="grid grid-cols-[auto_1fr] items-center gap-4">
-				<Progress.Label>{solved}/{currentCollection.totalPuzzles} Completed</Progress.Label>
-				<Progress.Track>
-					<Progress.Range />
-				</Progress.Track>
-			</Progress>
+			<div class="grid grid-cols-[auto_1fr] items-center gap-4">
+				<span class="typo-caption-2">{solved}/{currentCollection.totalPuzzles} Completed</span>
+				<Progress value={solved} max={currentCollection.totalPuzzles} />
+			</div>
 		</footer>
 	</section>
 {/if}

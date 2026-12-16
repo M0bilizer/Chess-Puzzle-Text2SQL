@@ -5,6 +5,8 @@ import TablerChevronLeftPipe from '~icons/tabler/chevron-left-pipe';
 import TablerChevronRight from '~icons/tabler/chevron-right';
 import TablerChevronRightPipe from '~icons/tabler/chevron-right-pipe';
 
+import { Button } from '@/components/ui/button';
+
 import QuickSettings from './QuickSettings.svelte';
 
 type Props = {
@@ -27,16 +29,21 @@ let {
 }: Props = $props();
 </script>
 
-<section class="btn-group w-full justify-around">
-	<button class="btn-icon" onclick={onReset} disabled={!canGoBack}>
+<section class="flex w-full justify-around">
+	<Button variant="ghost" size="icon" onclick={onReset} disabled={!canGoBack}>
 		<TablerChevronLeftPipe />
-	</button>
-	<button class="btn-icon" onclick={onBack} disabled={!canGoBack}><TablerChevronLeft /></button>
-	<button class="btn-icon" onclick={onForward} disabled={!canGoForward}>
+	</Button>
+	<Button
+		variant="ghost"
+		size="icon"
+		onclick={onBack}
+		disabled={!canGoBack}
+	><TablerChevronLeft /></Button>
+	<Button variant="ghost" size="icon" onclick={onForward} disabled={!canGoForward}>
 		<TablerChevronRight />
-	</button>
-	<button class="btn-icon" onclick={onEnd} disabled={!canGoForward}>
+	</Button>
+	<Button variant="ghost" size="icon" onclick={onEnd} disabled={!canGoForward}>
 		<TablerChevronRightPipe />
-	</button>
+	</Button>
 	<QuickSettings bind:preferences />
 </section>

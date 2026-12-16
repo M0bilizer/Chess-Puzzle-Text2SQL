@@ -1,4 +1,6 @@
 <script lang="ts">
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
 import { fade } from 'svelte/transition';
 import TablerAlertTriangleFilled from 'virtual:icons/tabler/alert-triangle-filled';
 
@@ -26,19 +28,17 @@ function dismiss() {
 </script>
 
 {#if error}
-	<div
-		in:fade={{ duration: 200 }}
-		out:fade={{ duration: 150 }}
-		class={`grid grid-cols-[auto_1fr_auto] items-center gap-4 card border border-error-400-600 preset-tonal-error p-4 ${className}`}
+	<Card
+		class={`grid grid-cols-[auto_1fr_auto] items-center gap-4 border border-destructive p-4 ${className}`}
 		role="alert"
 	>
-		<TablerAlertTriangleFilled class="text-error-500" />
+		<TablerAlertTriangleFilled class="text-destructive" />
 		<div class="flex flex-col gap-1">
 			<strong>{title}</strong>
 			<em class="opacity-60">{error}</em>
 		</div>
 		{#if dismissible}
-			<button onclick={dismiss} class="btn preset-filled-error-500">Dismiss</button>
+			<Button onclick={dismiss} variant="destructive">Dismiss</Button>
 		{/if}
-	</div>
+	</Card>
 {/if}

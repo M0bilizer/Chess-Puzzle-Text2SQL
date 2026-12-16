@@ -1,5 +1,5 @@
 <script lang="ts">
-import { Portal, Tooltip } from '@skeletonlabs/skeleton-svelte';
+import * as Tooltip from '@/components/ui/tooltip';
 import type { Snippet } from 'svelte';
 
 type Props = {
@@ -9,19 +9,9 @@ type Props = {
 const { button, message }: Props = $props();
 </script>
 
-<Tooltip>
-	<Tooltip.Trigger>
-		{@render button()}
-	</Tooltip.Trigger>
-	<Portal>
-		<Tooltip.Positioner>
-			<Tooltip.Content class="card preset-filled-surface-200-800 p-2">{message}
-				<Tooltip.Arrow
-					class="[--arrow-background:var(--color-surface-200-800)] [--arrow-size:--spacing(2)]"
-				>
-					<Tooltip.ArrowTip />
-				</Tooltip.Arrow>
-			</Tooltip.Content>
-		</Tooltip.Positioner>
-	</Portal>
-</Tooltip>
+<Tooltip.Root>
+	<Tooltip.Trigger class="contents">{@render button()}</Tooltip.Trigger>
+	<Tooltip.Content class="rounded-md border bg-popover p-2 text-popover-foreground shadow-md">
+		{message}
+	</Tooltip.Content>
+</Tooltip.Root>

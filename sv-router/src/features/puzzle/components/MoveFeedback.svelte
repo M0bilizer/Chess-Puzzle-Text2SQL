@@ -1,4 +1,5 @@
 <script lang="ts">
+import { Button } from '@/components/ui/button';
 import TablerCheck from '~icons/tabler/check';
 import TablerChessKing from '~icons/tabler/chess-king';
 import TablerChessKingFilled from '~icons/tabler/chess-king-filled';
@@ -26,15 +27,19 @@ let {
 }: Props = $props();
 </script>
 
-<section class="flex h-[140px] w-full flex-col items-center justify-center gap-4 rounded-b-lg preset-filled-surface-100-900">
+<section class="flex h-[140px] w-full flex-col items-center justify-center gap-4 rounded-b-lg bg-card">
 	{#if isComplete}
 		{#if hasNext}
-			<button onclick={onNext} class="btn h-[100px] w-full rounded-none preset-tonal-primary">
+			<Button
+				onclick={onNext}
+				variant="ghost"
+				class="h-[100px] w-full rounded-none hover:bg-primary/10 hover:text-primary"
+			>
 				<TablerPlay class="size-12" /><span class="typo-title-2">Next Puzzle </span>
-			</button>
+			</Button>
 		{:else}
 			<div class="feedback">
-				<TablerTrophy class="size-16 text-success-950-50" />
+				<TablerTrophy class="size-16 text-success" />
 				<div class="instruction">
 					<strong class="typo-title-2">Success</strong>
 					<em class="typo-subheadline mt-1">Puzzle completed</em>
@@ -43,7 +48,7 @@ let {
 		{/if}
 	{:else if moveResult === 'wrong'}
 		<div class="feedback">
-			<TablerX class="size-16 text-error-950-50" />
+			<TablerX class="size-16 text-destructive" />
 			<div class="instruction">
 				<strong class="typo-title-3">That's not the move</strong>
 				<em class="typo-subheadline">Try something else.</em>
@@ -51,7 +56,7 @@ let {
 		</div>
 	{:else if moveResult === 'correct'}
 		<div class="feedback">
-			<TablerCheck class="size-16 text-primary-950-50" />
+			<TablerCheck class="size-16 text-primary" />
 			<div class="instruction">
 				<strong class="typo-title-3">Best move!</strong>
 				<em class="typo-subheadline">Keep going...</em>
@@ -59,7 +64,7 @@ let {
 		</div>
 	{:else}
 		<div class="feedback">
-			<span class="text-surface-950 dark:text-surface-50">
+			<span class="text-foreground dark:text-foreground">
 				{#if playerColor === 'w'}
 					<span class="block dark:hidden"><TablerChessKing class="size-16" /></span>
 					<span class="hidden dark:block"><TablerChessKingFilled class="size-16" /></span>
@@ -76,8 +81,8 @@ let {
 	{/if}
 	{#if !isComplete}
 		<div class="flex w-full justify-around">
-			<button class="btn-small btn" onclick={onHint}>Hint</button>
-			<button class="btn-small btn" onclick={onSolution}>Solution</button>
+			<Button variant="outline" size="sm" onclick={onHint}>Hint</Button>
+			<Button variant="outline" size="sm" onclick={onSolution}>Solution</Button>
 		</div>
 	{/if}
 </section>

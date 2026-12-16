@@ -6,6 +6,6 @@ type Props = {
 let { class: className = '' }: Props = $props();
 </script>
 
-<p class={`text-center text-surface-600-400 typo-footnote ${className}`}>
+<p class={`text-center text-muted-foreground typo-footnote ${className}`}>
 	The search engine for chess puzzles
 </p>

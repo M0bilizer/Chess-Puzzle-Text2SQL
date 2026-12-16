@@ -1,24 +1,25 @@
 <script lang="ts">
 import Chessica from '@/assets/Chessica.svelte';
 import LightSwitch from '@/common/components/LightSwitch.svelte';
+import { Button } from '@/components/ui/button';
+import { Separator } from '@/components/ui/separator';
 import { p } from '@/router';
-import { AppBar } from '@skeletonlabs/skeleton-svelte';
 </script>
 
-<AppBar class="mb-2 hidden h-[77px] content-center md:block">
-	<AppBar.Toolbar class="grid-cols-[auto_1fr_auto] place-items-stretch *:flex *:items-center">
-		<AppBar.Lead>
+<header class="mb-2 hidden h-[77px] content-center md:block">
+	<nav class="grid grid-cols-[auto_1fr_auto] *:flex *:items-center">
+		<div>
 			<a href={p('/')} class="flex flex-row items-center" data-preload>
-				<Chessica size={36} color="var(--color-surface-700-300)" />
+				<Chessica size={36} color="currentColor" />
 				<span class="typo-title-3 inline">AskChessica</span>
 			</a>
-		</AppBar.Lead>
-		<AppBar.Headline></AppBar.Headline>
-		<AppBar.Trail>
-			<a href={p('/about')} class="btn hover:underline"> About </a>
-			<a href={p('/settings')} class="btn hover:underline"> Settings </a>
-			<span class="vr h-8"></span>
+		</div>
+		<div></div>
+		<div class="gap-2">
+			<Button href={p('/about')} variant="ghost" class="hover:underline">About</Button>
+			<Button href={p('/settings')} variant="ghost" class="hover:underline">Settings</Button>
+			<Separator orientation="vertical" class="h-8" />
 			<LightSwitch />
-		</AppBar.Trail>
-	</AppBar.Toolbar>
-</AppBar>
+		</div>
+	</nav>
+</header>

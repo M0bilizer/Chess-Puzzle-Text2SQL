@@ -32,7 +32,7 @@ let { title, helptext, name, value = $bindable(), options, defaultValue }: Props
 			<label class="flex cursor-pointer items-center gap-1">
 				<input
 					type="radio"
-					class="radio cursor-pointer"
+					class="cursor-pointer accent-primary"
 					{name}
 					value={option.value}
 					bind:group={value}

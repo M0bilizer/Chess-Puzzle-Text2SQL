@@ -1,9 +1,11 @@
 <script lang="ts">
 import ContentPage from '@/common/components/ContentPage.svelte';
+import { Separator } from '@/components/ui/separator';
 
 import RadioGroupField from './components/RadioGroupField.svelte';
 import SwitchField from './components/SwitchField.svelte';
 import { preferencesState } from './preferences-state';
+import { DARK_THEMES, LIGHT_THEMES, theme } from './theme.svelte';
 
 const preferences = preferencesState.current;
 let enableSound = $state(!preferences.muted);
@@ -23,8 +25,36 @@ $effect(() => {
 		<h1 class="typo-large-title text-left">Settings</h1>
 		<p class="typo-body">Adjust your preferences</p>
 	</header>
-	<hr class="hr border-surface-200-800" />
+	<Separator />
 	<fieldset class="space-y-12 p-4">
+		<RadioGroupField
+			title="Mode"
+			helptext="Follow system uses your OS appearance setting."
+			name="mode"
+			bind:value={theme.mode}
+			options={[
+				{ value: 'light', label: 'Light' },
+				{ value: 'dark', label: 'Dark' },
+				{ value: 'system', label: 'System' }
+			]}
+			defaultValue="system"
+		/>
+		<RadioGroupField
+			title="Light Theme"
+			helptext="Palette used in light mode."
+			name="lightTheme"
+			bind:value={theme.lightTheme}
+			options={LIGHT_THEMES.map((t) => ({ value: t.id, label: t.label }))}
+			defaultValue="pine-light"
+		/>
+		<RadioGroupField
+			title="Dark Theme"
+			helptext="Palette used in dark mode."
+			name="darkTheme"
+			bind:value={theme.darkTheme}
+			options={DARK_THEMES.map((t) => ({ value: t.id, label: t.label }))}
+			defaultValue="pine-dark"
+		/>
 		<SwitchField
 			title="Flip Orientation"
 			helptext="Switches the board to show the view from the opposite color's side."

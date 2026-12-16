@@ -1,5 +1,6 @@
 <script lang="ts">
-import { Portal, Tooltip } from '@skeletonlabs/skeleton-svelte';
+import { Button } from '@/components/ui/button';
+import * as Tooltip from '@/components/ui/tooltip';
 import ArrowBackUpIcon from '~icons/tabler/arrow-back-up';
 
 type Props = {
@@ -10,21 +11,14 @@ let { onclick, disabled }: Props = $props();
 </script>
 
 {#if !disabled}
-	<Tooltip positioning={{ placement: 'top' }}>
-		<Tooltip.Trigger><button class="btn-icon-sm" type="button" {onclick}>
+	<Tooltip.Root>
+		<Tooltip.Trigger>
+			<Button variant="ghost" size="icon" class="size-8" type="button" {onclick}>
 				<ArrowBackUpIcon />
-			</button></Tooltip.Trigger>
-		<Portal>
-			<Tooltip.Positioner>
-				<Tooltip.Content class="card preset-filled-surface-950-50 p-2">
-					<span>Reset to default</span>
-					<Tooltip.Arrow
-						class="[--arrow-background:var(--color-surface-950-50)] [--arrow-size:--spacing(2)]"
-					>
-						<Tooltip.ArrowTip />
-					</Tooltip.Arrow>
-				</Tooltip.Content>
-			</Tooltip.Positioner>
-		</Portal>
-	</Tooltip>
+			</Button>
+		</Tooltip.Trigger>
+		<Tooltip.Content class="rounded-md border bg-popover p-2 text-popover-foreground shadow-md">
+			<span>Reset to default</span>
+		</Tooltip.Content>
+	</Tooltip.Root>
 {/if}

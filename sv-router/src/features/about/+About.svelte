@@ -1,5 +1,6 @@
 <script lang="ts">
 import ContentPage from '@/common/components/ContentPage.svelte';
+import { Separator } from '@/components/ui/separator';
 import TablerArrowUpRight from '~icons/tabler/arrow-up-right';
 </script>
 
@@ -7,7 +8,7 @@ import TablerArrowUpRight from '~icons/tabler/arrow-up-right';
 	<header class="space-y-4">
 		<h1 class="typo-large-title text-left">About</h1>
 	</header>
-	<hr class="hr border-surface-200-800" />
+	<Separator />
 	<p class="typo-body">
 		Hey! This website lets you find chess puzzles using natural language, powered by Text2SQL. When
 		you search in plain english, the system reads your words and figures out what you&rsquo;re
@@ -22,7 +23,7 @@ import TablerArrowUpRight from '~icons/tabler/arrow-up-right';
 	<p class="typo-body">
 		Check out the development journey:
 		<a
-			class="anchor"
+			class="text-primary underline-offset-4 hover:underline"
 			href="https://github.com/M0bilizer/Chess-Puzzle-Text2SQL"
 		>https://github.com/M0bilizer/Chess-Puzzle-Text2SQL
 			<TablerArrowUpRight class="inline align-baseline" />
@@ -30,7 +31,10 @@ import TablerArrowUpRight from '~icons/tabler/arrow-up-right';
 	</p>
 
 	<p class="typo-body text-right">
-		— <a class="anchor" href="https://github.com/M0bilizer">M0bilizer
+		— <a
+			class="text-primary underline-offset-4 hover:underline"
+			href="https://github.com/M0bilizer"
+		>M0bilizer
 			<TablerArrowUpRight class="inline align-baseline" />
 		</a>
 	</p>

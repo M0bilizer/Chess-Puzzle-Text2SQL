@@ -112,8 +112,8 @@ let moveRows = $derived.by(() => {
 });
 </script>
 
-<section class={[className, 'divide-y-1 divide-surface-200-800']}>
-	<header class="move-row *:typo-body *:bg-surface-100-900 *:text-surface-400-600">
+<section class={[className, 'divide-y-1 divide-border']}>
+	<header class="move-row *:typo-body *:bg-card *:text-muted-foreground">
 		<div class="rounded-tl-lg">Move</div>
 		<div>
 			White {#if playerColor === 'w'}(you){/if}
@@ -125,7 +125,7 @@ let moveRows = $derived.by(() => {
 	<ol class="h-full">
 		{#each moveRows as row, index (index)}
 			<li class="move-row">
-				<span class="border-e bg-surface-100-900">{index}</span>
+				<span class="border-e bg-card">{index}</span>
 				<MoveCell
 					move={row.white?.move}
 					isActive={currentIndex === row.white?.index}
@@ -151,7 +151,7 @@ let moveRows = $derived.by(() => {
 			</li>
 
 			{#if row.attempts && row.attempts.length > 0}
-				<div class="typo-caption-2 flex flex-wrap items-center gap-1 border-y border-surface-200-800 bg-surface-100-900 p-1">
+				<div class="typo-caption-2 flex flex-wrap items-center gap-1 border-y border-border bg-card p-1">
 					{
 						row.attempts
 						.map((it) => `${index}. ${playerColor === 'b' ? '...' : ''}${it.san}`)
@@ -165,7 +165,7 @@ let moveRows = $derived.by(() => {
 
 		{#if moveRows.length === 0}
 			<li class="move-row">
-				<span class="border-e bg-surface-100-900">1</span>
+				<span class="border-e bg-card">1</span>
 				<MoveCell move={null} disabled={true} />
 				<MoveCell move={null} disabled={true} />
 			</li>

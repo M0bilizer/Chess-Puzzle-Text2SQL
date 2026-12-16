@@ -1,7 +1,10 @@
 <script lang="ts">
+import { Button } from '@/components/ui/button';
+import * as Popover from '@/components/ui/popover';
+import { Separator } from '@/components/ui/separator';
+import { Switch } from '@/components/ui/switch';
 import type { Preferences } from '@/features/settings/preferences-state';
 import { p } from '@/router';
-import { Popover, Portal, Switch } from '@skeletonlabs/skeleton-svelte';
 import TablerMenu2 from '~icons/tabler/menu-2';
 
 type Props = {
@@ -10,46 +13,32 @@ type Props = {
 let { preferences = $bindable() }: Props = $props();
 </script>
 
-<Popover positioning={{ placement: 'top-end' }}>
-	<Popover.Trigger class="btn-icon data-[state=open]:bg-surface-200-800">
+<Popover.Root>
+	<Popover.Trigger
+		class="inline-flex size-10 items-center justify-center rounded-md transition-colors hover:bg-accent data-[state=open]:bg-accent"
+		aria-label="Quick settings"
+	>
 		<TablerMenu2 />
 	</Popover.Trigger>
-	<Portal>
-		<Popover.Positioner>
-			<Popover.Content class="flex min-w-[310px] flex-col gap-4 card bg-surface-200-800 p-4">
-				<!-- [TODO]: switch orientation and store in localStorage -->
-				<Switch
-					checked={preferences.flipOrientation}
-					onCheckedChange={() => (preferences.flipOrientation = !preferences.flipOrientation)}
-					class="cursor-pointer"
-				>
-					<Switch.Control class="data-[state=unchecked]:bg-surface-300-700">
-						<Switch.Thumb />
-					</Switch.Control>
-					<Switch.Label>Switch orientation</Switch.Label>
-					<Switch.HiddenInput />
-				</Switch>
-				<Switch
-					checked={!preferences.muted}
-					onCheckedChange={() => (preferences.muted = !preferences.muted)}
-					class="cursor-pointer"
-				>
-					<Switch.Control class="data-[state=unchecked]:bg-surface-300-700">
-						<Switch.Thumb />
-					</Switch.Control>
-					<Switch.Label>Enable sound</Switch.Label>
-					<Switch.HiddenInput />
-				</Switch>
-				<hr class="hr border-surface-800-200" />
-				<a href={p('/settings')} class="btn items-center gap-2 self-start hover:underline">
-					Other settings
-				</a>
-				<Popover.Arrow
-					class="[--arrow-background:var(--color-surface-200-800)] [--arrow-size:--spacing(2)]"
-				>
-					<Popover.ArrowTip />
-				</Popover.Arrow>
-			</Popover.Content>
-		</Popover.Positioner>
-	</Portal>
-</Popover>
+	<Popover.Content class="flex min-w-[310px] flex-col gap-4 p-4">
+		<div class="flex items-center justify-between gap-4">
+			<label class="typo-body" for="qs-orientation">Switch orientation</label>
+			<Switch
+				id="qs-orientation"
+				checked={preferences.flipOrientation}
+				onCheckedChange={(v) => (preferences.flipOrientation = v)}
+			/>
+		</div>
+		<div class="flex items-center justify-between gap-4">
+			<label class="typo-body" for="qs-sound">Enable sound</label>
+			<Switch
+				id="qs-sound"
+				checked={!preferences.muted}
+				onCheckedChange={(v) => (preferences.muted = !v)}
+			/>
+		</div>
+		<Separator />
+		<Button href={p('/settings')} variant="ghost" class="self-start hover:underline"
+		>Other settings</Button>
+	</Popover.Content>
+</Popover.Root>

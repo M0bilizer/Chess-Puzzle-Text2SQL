@@ -36,12 +36,13 @@ const pieceIcons = {
 </script>
 
 <button
-	class={['relative', { 'bg-primary-50-950/75': isActive }]}
-	class:border-secondary-50-950={isLatest}
+	class={['relative', { 'bg-primary/20': isActive }]}
+	class:border-primary={isLatest}
 	class:border-2={isLatest}
 	class:cursor-pointer={!disabled}
 	class:cursor-default={disabled}
-	class:hover:preset-filled-primary-50-950={!disabled && move !== undefined}
+	class:hover:bg-primary={!disabled && move !== undefined}
+	class:hover:text-primary-foreground={!disabled && move !== undefined}
 	onclick={disabled ? undefined : onClick}
 >
 	<div class="flex items-center gap-1">
@@ -49,7 +50,7 @@ const pieceIcons = {
 			{@const Icon = pieceIcons[move.piece as keyof typeof pieceIcons]}
 			{@const isWhite = move.color === 'w'}
 
-			<span class="text-surface-950 dark:text-surface-50">
+			<span class="text-foreground dark:text-foreground">
 				{#if isWhite}
 					<!-- White: outline in light mode, filled in dark mode -->
 					<span class="block dark:hidden"><Icon.outline /></span>
@@ -69,7 +70,7 @@ const pieceIcons = {
 				<TablerX />
 			{/if}
 		{:else if move === null}
-			<span class="text-surface-500">—</span>
+			<span class="text-muted-foreground">—</span>
 		{:else}
 			<!-- undefined -->
 			<span></span>

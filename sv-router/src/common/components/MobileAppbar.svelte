@@ -1,90 +1,75 @@
 <script lang="ts">
 import Chessica from '@/assets/Chessica.svelte';
 import LightSwitch from '@/common/components/LightSwitch.svelte';
+import { Button } from '@/components/ui/button';
+import * as Dialog from '@/components/ui/dialog';
+import { Separator } from '@/components/ui/separator';
 import { p } from '@/router';
-import { AppBar, Dialog, Portal } from '@skeletonlabs/skeleton-svelte';
 import { isActiveLink } from 'sv-router';
 import TablerMenu2 from '~icons/tabler/menu-2';
 import TablerX from '~icons/tabler/x';
 </script>
 
-<AppBar class="mb-2 block h-[57px] content-center p-2 md:hidden">
-	<AppBar.Toolbar class="grid-cols-[auto_1fr_auto] place-items-stretch *:flex *:items-center">
-		<AppBar.Lead>
+<header class="mb-2 block h-[57px] content-center p-2 md:hidden">
+	<nav class="grid grid-cols-[auto_1fr_auto] *:flex *:items-center">
+		<div>
 			<a href={p('/')} class="flex flex-row items-center" data-preload>
-				<Chessica size={36} color="var(--color-surface-700-300)" />
+				<Chessica size={36} color="currentColor" />
 				<span class="typo-title-3 inline">AskChessica</span>
 			</a>
-		</AppBar.Lead>
-		<AppBar.Headline></AppBar.Headline>
-		<AppBar.Trail>
+		</div>
+		<div></div>
+		<div class="gap-2">
 			<LightSwitch />
-			<span class="vr h-8"></span>
-			<Dialog>
-				<Dialog.Trigger class="-p-1 m-1 btn-icon"><TablerMenu2 /></Dialog.Trigger>
-				<Portal>
-					<Dialog.Backdrop
-						class={[
-							'fixed inset-0 z-50 bg-black/80',
-							'transition-all duration-300 ease-in-out',
-							'opacity-0 starting:data-[state=open]:opacity-0 data-[state=open]:opacity-100 data-[state=closed]:opacity-0'
-						]}
-					/>
-					<Dialog.Positioner class="fixed inset-0 z-50 flex justify-end">
-						<Dialog.Content
-							class={[
-								'h-screen card bg-surface-100-900 w-sm p-4 space-y-4 shadow-xl',
-								'transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]',
-								'opacity-0 translate-x-full',
-								'starting:data-[state=open]:opacity-0 starting:data-[state=open]:translate-x-full',
-								'data-[state=open]:opacity-100 data-[state=open]:translate-x-0',
-								'data-[state=closed]:opacity-0 data-[state=closed]:translate-x-full',
-								'origin-right'
-							]}
+			<Separator orientation="vertical" class="h-8" />
+			<Dialog.Root>
+				<Dialog.Trigger
+					class="inline-flex size-10 items-center justify-center rounded-md transition-colors hover:bg-accent"
+					aria-label="Open menu"
+				>
+					<TablerMenu2 />
+				</Dialog.Trigger>
+				<Dialog.Content
+					class="fixed top-0 right-0 h-screen w-sm max-w-full rounded-none border-l bg-background p-4 shadow-xl data-[state=closed]:animate-out data-[state=closed]:slide-out-to-right data-[state=open]:animate-in data-[state=open]:slide-in-from-right"
+				>
+					<header class="flex items-center justify-between">
+						<Dialog.Title class="typo-title-2">Search Puzzle</Dialog.Title>
+						<Dialog.Close
+							class="inline-flex size-10 items-center justify-center rounded-md transition-colors hover:bg-accent"
+							aria-label="Close menu"
 						>
-							<header class="flex items-center justify-between">
-								<Dialog.Title class="typo-title-2">Search Puzzle</Dialog.Title>
-								<Dialog.CloseTrigger class="-p-1 m-1 btn-icon">
-									<TablerX />
-								</Dialog.CloseTrigger>
-							</header>
-							<hr class="hr" />
-							<ul class="space-y-2 p-2">
-								<li>
-									<a
-										href={p('/')}
-										data-preload
-										class="btn flex justify-start px-2 hover:preset-tonal"
-										{@attach isActiveLink({ className: 'preset-tonal' })}
-									>
-										Home
-									</a>
-								</li>
-								<li>
-									<a
-										href={p('/about')}
-										data-preload
-										class="btn flex justify-start px-2 hover:preset-tonal"
-										{@attach isActiveLink({ className: 'preset-tonal' })}
-									>
-										About
-									</a>
-								</li>
-								<li>
-									<a
-										href={p('/settings')}
-										data-preload
-										class="btn flex justify-start px-2 hover:preset-tonal"
-										{@attach isActiveLink({ className: 'preset-tonal' })}
-									>
-										Settings
-									</a>
-								</li>
-							</ul>
-						</Dialog.Content>
-					</Dialog.Positioner>
-				</Portal>
-			</Dialog>
-		</AppBar.Trail>
-	</AppBar.Toolbar>
-</AppBar>
+							<TablerX />
+						</Dialog.Close>
+					</header>
+					<Separator />
+					<ul class="space-y-2 p-2">
+						<li>
+							<a
+								href={p('/')}
+								data-preload
+								class="flex justify-start rounded-md px-2 py-2 hover:bg-accent"
+								{@attach isActiveLink({ className: 'bg-accent' })}
+							>Home</a>
+						</li>
+						<li>
+							<a
+								href={p('/about')}
+								data-preload
+								class="flex justify-start rounded-md px-2 py-2 hover:bg-accent"
+								{@attach isActiveLink({ className: 'bg-accent' })}
+							>About</a>
+						</li>
+						<li>
+							<a
+								href={p('/settings')}
+								data-preload
+								class="flex justify-start rounded-md px-2 py-2 hover:bg-accent"
+								{@attach isActiveLink({ className: 'bg-accent' })}
+							>Settings</a>
+						</li>
+					</ul>
+				</Dialog.Content>
+			</Dialog.Root>
+		</div>
+	</nav>
+</header>

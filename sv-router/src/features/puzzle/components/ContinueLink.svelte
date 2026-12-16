@@ -2,6 +2,7 @@
 import { navigate } from '@/router';
 import ArrowRightIcon from '~icons/tabler/arrow-right';
 
+import { Button } from '@/components/ui/button';
 import { collections } from '../store/collections.svelte';
 import type { Collection } from '../store/current-collection.svelte';
 
@@ -23,10 +24,11 @@ const onClick = (playlist: Collection) => {
 };
 </script>
 
-<button
+<Button
+	variant="link"
 	onclick={() => onClick(playlist)}
-	class="{className} anchor opacity-50 transition-opacity duration-100 hover:opacity-100"
+	class="{className} h-auto p-0 opacity-50 transition-opacity duration-100 hover:opacity-100"
 >
 	Continue '{name}' — {current} / {total}
 	<ArrowRightIcon class="inline" />
-</button>
+</Button>

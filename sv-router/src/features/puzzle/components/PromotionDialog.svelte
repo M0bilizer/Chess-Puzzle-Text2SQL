@@ -66,7 +66,7 @@ function getPieceSquare(piece: (typeof pieces)[0]): string | null {
 							{@const color = rank >= 5 ? 'white' : 'black'}
 							{#if pieceSquare === currentSquare}
 								<button
-									class="absolute inset-0 z-20 flex preset-filled-surface-100-900 hover:brightness-125"
+									class="absolute inset-0 z-20 flex bg-card hover:brightness-125"
 									onclick={() => selectPiece(piece.role)}
 									onkeydown={(e: KeyboardEvent) => {
 										if (e.key === 'Escape') handleBackdropClick(e);

@@ -1,5 +1,5 @@
 <script lang="ts">
-import { Accordion } from '@skeletonlabs/skeleton-svelte';
+import * as Accordion from '@/components/ui/accordion';
 import TablerCaretUpDown from '~icons/tabler/caret-up-down';
 import TablerCaretUpDownFilled from '~icons/tabler/caret-up-down-filled';
 import TablerTextCaption from '~icons/tabler/text-caption';
@@ -18,32 +18,31 @@ type Props = {
 };
 let { open = $bindable(), puzzle, class: className }: Props = $props();
 
-let value = open ? ['1'] : undefined;
+let value = $state(open ? ['1'] : []);
 </script>
 
-<Accordion
-	collapsible
+<Accordion.Root
+	type="multiple"
 	class={className}
-	{value}
-	onValueChange={(value) => (open = value !== undefined)}
+	bind:value
+	onValueChange={(v) => (open = v.length > 0)}
 >
 	<Accordion.Item value="1">
 		<h3>
-			<Accordion.ItemTrigger
-				class="flex items-center justify-between p-1 hover:preset-filled-surface-200-800 data-[state=open]:preset-filled-surface-100-900 data-[state=open]:hover:preset-filled-surface-200-800"
+			<Accordion.Trigger
+				class="flex items-center justify-between rounded-md p-1 hover:bg-accent data-[state=open]:bg-card"
 			>
 				<div class="flex items-center gap-1">
 					<TablerTextCaption />
 					<span>Puzzle Information</span>
 				</div>
-				<Accordion.ItemIndicator class="group">
-					<TablerCaretUpDownFilled class="hidden size-elem-xl group-data-[state=open]:block" />
-					<TablerCaretUpDown class="block size-elem-xl group-data-[state=open]:hidden" />
-				</Accordion.ItemIndicator></Accordion.ItemTrigger>
+				<span class="group">
+					<TablerCaretUpDownFilled class="hidden size-5 group-data-[state=open]:block" />
+					<TablerCaretUpDown class="block size-5 group-data-[state=open]:hidden" />
+				</span>
+			</Accordion.Trigger>
 		</h3>
-		<Accordion.ItemContent
-			class="mb-2 gap-4 divide-y divide-surface-200-800 rounded-lg preset-filled-surface-100-900 p-2"
-		>
+		<Accordion.Content class="mb-2 gap-4 divide-y divide-border rounded-lg bg-card p-2">
 			<section class="space-x-2">
 				<small class="opacity-50">
 					Rating: {puzzle.rating}
@@ -65,6 +64,6 @@ let value = open ? ['1'] : undefined;
 				<OpenInLichess gameUrl={puzzle.gameUrl} />
 				<ShareButton />
 			</nav>
-		</Accordion.ItemContent>
+		</Accordion.Content>
 	</Accordion.Item>
-</Accordion>
+</Accordion.Root>

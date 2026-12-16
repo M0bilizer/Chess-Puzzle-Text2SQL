@@ -1,5 +1,5 @@
 <script lang="ts">
-import { Accordion } from '@skeletonlabs/skeleton-svelte';
+import * as Accordion from '@/components/ui/accordion';
 import TablerChevronDown from '~icons/tabler/chevron-down';
 import TablerChevronUp from '~icons/tabler/chevron-up';
 import TablerTextCaption from '~icons/tabler/text-caption';
@@ -18,30 +18,28 @@ type Props = {
 };
 let { open = $bindable(), puzzle, class: className }: Props = $props();
 
-let value = open ? ['1'] : undefined;
+let value = $state(open ? ['1'] : []);
 </script>
 
-<Accordion
-	collapsible
+<Accordion.Root
+	type="multiple"
 	class={className}
-	{value}
-	onValueChange={(value) => (open = value !== undefined)}
+	bind:value
+	onValueChange={(v) => (open = v.length > 0)}
 >
 	<Accordion.Item value="1" class="gap-1">
-		<Accordion.ItemTrigger
-			class="flex items-center justify-between rounded-lg preset-filled-surface-100-900 px-2 py-1 hover:preset-filled-surface-200-800"
+		<Accordion.Trigger
+			class="flex items-center justify-between rounded-lg bg-card px-2 py-1 hover:bg-accent"
 		>
 			<div class="flex items-center gap-1">
 				<TablerTextCaption />
 				<span>Puzzle Information</span>
 			</div>
-			<Accordion.ItemIndicator class="group">
-				<TablerChevronUp class="hidden group-data-[state=open]:block" />
-				<TablerChevronDown class="block group-data-[state=open]:hidden" />
-			</Accordion.ItemIndicator></Accordion.ItemTrigger>
-		<Accordion.ItemContent
-			class="mb-2 gap-4 divide-y divide-surface-200-800 rounded-lg preset-filled-surface-100-900 p-2"
-		>
+			<span class="group">
+				<TablerChevronUp class="hidden size-5 group-data-[state=open]:block" />
+				<TablerChevronDown class="block size-5 group-data-[state=open]:hidden" />
+			</span></Accordion.Trigger>
+		<Accordion.Content class="mb-2 gap-4 divide-y divide-border rounded-lg bg-card p-2">
 			<section class="space-x-2">
 				<small class="opacity-50">
 					Rating: {puzzle.rating}
@@ -59,10 +57,16 @@ let value = open ? ['1'] : undefined;
 				<ThemesBadges themes={puzzle.themes} />
 			</dl>
 			<nav class="flex items-center gap-4 p-2">
-				<CopyFenButton fen={puzzle.fen} class="btn-xs" />
-				<OpenInLichess gameUrl={puzzle.gameUrl} class="btn-xs" />
-				<ShareButton class="btn-xs" />
+				<CopyFenButton
+					fen={puzzle.fen}
+					class="[&_span]:typo-caption-1 h-7 px-2.5 text-xs [&_svg]:size-3"
+				/>
+				<OpenInLichess
+					gameUrl={puzzle.gameUrl}
+					class="[&_span]:typo-caption-1 h-7 px-2.5 text-xs [&_svg]:size-3"
+				/>
+				<ShareButton class="[&_span]:typo-caption-1 h-7 px-2.5 text-xs [&_svg]:size-3" />
 			</nav>
-		</Accordion.ItemContent>
+		</Accordion.Content>
 	</Accordion.Item>
-</Accordion>
+</Accordion.Root>

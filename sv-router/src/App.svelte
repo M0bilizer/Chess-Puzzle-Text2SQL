@@ -1,12 +1,14 @@
 <script lang="ts">
+	import * as Tooltip from '@/components/ui/tooltip';
 	import '@/router';
+	import { theme } from '@/features/settings/theme.svelte';
 	import { QueryClient, QueryClientProvider } from '@tanstack/svelte-query';
 	import { Router } from 'sv-router';
 
 	const queryClient = new QueryClient();
 
-	const mode = localStorage.getItem('mode');
-	document.documentElement.setAttribute('data-mode', mode === 'dark' || !mode ? 'dark' : 'light');
+	// apply persisted mode/theme immediately to avoid a flash of wrong theme
+	void theme;
 </script>
 
 <svelte:head>
@@ -14,5 +16,7 @@
 </svelte:head>
 
 <QueryClientProvider client={queryClient}>
-	<Router />
+	<Tooltip.Provider>
+		<Router />
+	</Tooltip.Provider>
 </QueryClientProvider>

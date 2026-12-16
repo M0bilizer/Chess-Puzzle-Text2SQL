@@ -1,5 +1,6 @@
 <script lang="ts">
 import Clipboard from '@/common/components/Clipboard.svelte';
+import { Button } from '@/components/ui/button';
 import TablerCheck from '~icons/tabler/check';
 import TablerShare from '~icons/tabler/share';
 
@@ -24,15 +25,15 @@ async function handleShare() {
 
 {#if navigator.canShare && navigator.canShare({ title, text, url })}
 	<!-- Use native share on mobile -->
-	<button onclick={handleShare} class={`btn gap-2 active:scale-95 ${className}`}>
+	<Button onclick={handleShare} variant="outline" class={`gap-2 active:scale-95 ${className}`}>
 		<TablerShare />
 		Share
-	</button>
+	</Button>
 {:else}
 	<!-- Fallback to clipboard on desktop -->
 	<Clipboard value={url}>
 		{#snippet children({ copied, copy })}
-			<button onclick={copy} class={`btn gap-2 active:scale-95 ${className}`}>
+			<Button onclick={copy} variant="outline" class={`gap-2 active:scale-95 ${className}`}>
 				{#if copied}
 					<TablerCheck />
 					Link copied!
@@ -40,7 +41,7 @@ async function handleShare() {
 					<TablerShare />
 					Share
 				{/if}
-			</button>
+			</Button>
 		{/snippet}
 	</Clipboard>
 {/if}
