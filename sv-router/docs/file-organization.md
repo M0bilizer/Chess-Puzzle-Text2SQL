@@ -1,8 +1,8 @@
 # File Organization
 
-## Naming convention: kebab-case
+## Naming: kebab-case everywhere
 
-All files on disk use **kebab-case** — lowercase words separated by hyphens.
+All files and folders use **kebab-case** — lowercase words separated by hyphens. This includes Svelte components.
 
 ```
 search-form.svelte
@@ -11,52 +11,82 @@ current-collection.svelte.ts
 board-store.svelte.ts
 ```
 
-### Exception: sv-router route files
-
-Files prefixed with `+` are sv-router route components. The `+` prefix is required by the router, but the name after `+` still follows kebab-case:
-
-```
-+home.svelte        (not +Home.svelte)
-+puzzle.svelte      (not +Puzzle.svelte)
-+settings.svelte    (not +Settings.svelte)
-+about.svelte       (not +About.svelte)
-+not-found.svelte   (not +NotFound.svelte)
-```
-
-### Imports use PascalCase
-
-Svelte components are imported with PascalCase regardless of the kebab-case filename:
+Imports use PascalCase for Svelte components (language convention), but the file on disk is kebab-case:
 
 ```ts
 import SearchForm from '@/features/puzzle/components/search-form.svelte';
-import PuzzleLayout from '@/features/puzzle/puzzle-layout.svelte';
 ```
 
-## Directory layout
+### sv-router pages use the `+` prefix
+
+Route page components are prefixed with `+`. The name after `+` is also kebab-case:
+
+```
++home.svelte
++puzzle.svelte
++settings.svelte
++about.svelte
++not-found.svelte
+```
+
+## Feature-based organization
+
+Code lives under `src/features/<feature>/`. Within a feature:
+
+```
+features/puzzle/
+├── +home.svelte              # page (sv-router + prefix, at feature root)
+├── +puzzle.svelte            # page
+├── puzzle.api.ts             # API calls — suffix .api.ts
+├── use-search-puzzles.ts     # data queries — prefix use-, suffix .ts
+├── use-puzzle.ts              # composables / hooks
+├── puzzle-layout.svelte      # layout component
+├── routes.ts                 # sv-router route definitions
+├── components/               # feature-specific components (own folder)
+│   ├── chessboard.svelte
+│   └── search-form.svelte
+├── core/                     # store/logic for complex features
+│   ├── board.ts
+│   ├── puzzle-game.ts
+│   └── types.ts
+└── puzzle.schema.ts          # valibot schemas
+```
+
+Rules:
+
+1. **Pages** (`+xxx.svelte`) sit at the **feature root** — not in a `pages/` subfolder.
+2. **API files** use the `.api.ts` suffix: `puzzle.api.ts`.
+3. **Query/composable files** use the `use-` prefix: `use-search-puzzles.ts`, `use-puzzle.ts`.
+4. **Components** go in `components/` — one component per file, kebab-case.
+5. **Complex features** get a `core/` folder for store and domain logic. Simple features can keep stores at the root or in `core/`.
+6. **Layouts** (`xxx-layout.svelte`) sit at the feature root.
+
+## Shared code goes to `common/`
+
+```
+src/common/
+├── components/     # generic UI: appbar, header, spinner, error-alert, ...
+├── api/            # shared API client
+├── types/          # shared types
+└── utils.ts
+```
+
+## Top-level `src/`
 
 ```
 src/
-├── components/ui/       # shadcn-svelte generated components (do not hand-edit)
-├── common/              # shared across features
-│   ├── components/      # generic UI components (appbar, header, spinner, ...)
-│   ├── api/             # shared API client
-│   └── types/           # shared types
-├── features/            # feature-based modules
-│   └── <feature>/
-│       ├── components/    # feature-specific components
-│       ├── pages/       # route page components (+home.svelte, +puzzle.svelte)
-│       ├── store/       # runed/svelte stores (*.svelte.ts)
-│       ├── routes.ts    # sv-router route definitions
-│       └── <feature>-layout.svelte
-├── lib/                 # utilities (cn, utils.ts)
-├── router.ts            # root router (imports all feature routes)
-└── main.ts              # app entry point
+├── components/ui/    # shadcn-svelte generated components (do not hand-edit)
+├── common/           # shared across features
+├── features/         # feature modules
+├── lib/              # utilities (cn, utils.ts)
+├── router.ts         # root router — imports all feature routes
+└── main.ts           # entry point
 ```
 
-## Rules
+## Renaming checklist
 
-1. **New files must be kebab-case.** If you create a file with uppercase letters, rename it before committing.
-2. **Route files keep the `+` prefix** — do not rename `+home.svelte` to `home.svelte`; the router requires it.
-3. **Component directories:** one component per file, colocated in `components/` under the feature (or `common/components/` for shared ones).
-4. **Stores** use the `.svelte.ts` suffix when they contain runes, named kebab-case: `current-collection.svelte.ts`.
-5. When renaming a file, update all imports that reference the old path.
+When renaming a file to kebab-case:
+
+1. `git mv old-name.svelte new-name.svelte`
+2. Update all imports referencing the old path.
+3. Run `npm run check` and `npm run lint` to catch missed references.
