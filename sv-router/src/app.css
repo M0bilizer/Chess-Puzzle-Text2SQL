@@ -223,54 +223,54 @@ html {
 @layer utilities {
 	:root {
 		/* iPhone / iPadOS */
-		--large-title-size: 31px;
-		--large-title-leading: 38px;
-		--title-1-size: 25px;
-		--title-1-leading: 31px;
-		--title-2-size: 19px;
-		--title-2-leading: 24px;
-		--title-3-size: 17px;
-		--title-3-leading: 22px;
-		--headline-size: 14px;
-		--headline-leading: 19px;
-		--body-size: 14px;
-		--body-leading: 19px;
-		--callout-size: 13px;
-		--callout-leading: 18px;
-		--subheadline-size: 13px;
-		--subheadline-leading: 18px;
-		--footnote-size: 12px;
-		--footnote-leading: 16px;
-		--caption-1-size: 11px;
-		--caption-1-leading: 13px;
-		--caption-2-size: 11px;
-		--caption-2-leading: 13px;
+		--large-title-size: 30px;
+		--large-title-leading: 36px;
+		--title-1-size: 24px;
+		--title-1-leading: 30px;
+		--title-2-size: 20px;
+		--title-2-leading: 26px;
+		--title-3-size: 18px;
+		--title-3-leading: 24px;
+		--headline-size: 16px;
+		--headline-leading: 22px;
+		--body-size: 16px;
+		--body-leading: 22px;
+		--callout-size: 14px;
+		--callout-leading: 20px;
+		--subheadline-size: 14px;
+		--subheadline-leading: 20px;
+		--footnote-size: 13px;
+		--footnote-leading: 18px;
+		--caption-1-size: 12px;
+		--caption-1-leading: 16px;
+		--caption-2-size: 12px;
+		--caption-2-leading: 16px;
 	}
 	@media (min-width: 1024px) {
 		:root {
-			/* macOS */
-			--large-title-size: 26px;
-			--large-title-leading: 32px;
-			--title-1-size: 22px;
-			--title-1-leading: 26px;
-			--title-2-size: 17px;
-			--title-2-leading: 22px;
-			--title-3-size: 15px;
-			--title-3-leading: 20px;
-			--headline-size: 13px;
-			--headline-leading: 16px;
-			--body-size: 13px;
-			--body-leading: 16px;
-			--callout-size: 12px;
-			--callout-leading: 15px;
-			--subheadline-size: 12px;
-			--subheadline-leading: 15px;
-			--footnote-size: 11px;
-			--footnote-leading: 14px;
-			--caption-1-size: 10px;
-			--caption-1-leading: 13px;
-			--caption-2-size: 10px;
-			--caption-2-leading: 13px;
+			/* macOS / desktop */
+			--large-title-size: 34px;
+			--large-title-leading: 40px;
+			--title-1-size: 28px;
+			--title-1-leading: 34px;
+			--title-2-size: 22px;
+			--title-2-leading: 28px;
+			--title-3-size: 18px;
+			--title-3-leading: 24px;
+			--headline-size: 16px;
+			--headline-leading: 22px;
+			--body-size: 16px;
+			--body-leading: 22px;
+			--callout-size: 14px;
+			--callout-leading: 20px;
+			--subheadline-size: 14px;
+			--subheadline-leading: 20px;
+			--footnote-size: 13px;
+			--footnote-leading: 18px;
+			--caption-1-size: 12px;
+			--caption-1-leading: 16px;
+			--caption-2-size: 12px;
+			--caption-2-leading: 16px;
 		}
 	}
 	@media (min-width: 1920px) {
