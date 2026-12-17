@@ -26,6 +26,8 @@
 	--color-primary-foreground: var(--primary-foreground);
 	--color-secondary: var(--secondary);
 	--color-secondary-foreground: var(--secondary-foreground);
+	--color-tertiary: var(--tertiary);
+	--color-tertiary-foreground: var(--tertiary-foreground);
 	--color-muted: var(--muted);
 	--color-muted-foreground: var(--muted-foreground);
 	--color-accent: var(--accent);
@@ -51,49 +53,53 @@
 
 /* Pine (default) */
 [data-theme="pine-light"] {
-	--background: #f7f9f7;
+	--background: #d8dbd4;
 	--foreground: #1a241d;
-	--card: #ffffff;
+	--card: #eef0e9;
 	--card-foreground: #1a241d;
-	--popover: #ffffff;
+	--popover: #eef0e9;
 	--popover-foreground: #1a241d;
 	--primary: #2e7d4f;
 	--primary-foreground: #ffffff;
 	--secondary: #e9f0ea;
 	--secondary-foreground: #1a241d;
-	--muted: #edf2ee;
+	--tertiary: #878678;
+	--tertiary-foreground: #ffffff;
+	--muted: #c3c8ba;
 	--muted-foreground: #5f7264;
-	--accent: #dfe9e1;
+	--accent: #c3c8ba;
 	--accent-foreground: #1a241d;
 	--destructive: #d33d3d;
 	--destructive-foreground: #ffffff;
 	--success: #2e7d4f;
 	--success-foreground: #ffffff;
-	--border: #dde5de;
-	--input: #dde5de;
+	--border: #acb6a1;
+	--input: #acb6a1;
 	--ring: #2e7d4f;
 }
 [data-theme="pine-dark"] {
-	--background: #0f1411;
+	--background: #1d2218;
 	--foreground: #e7efe9;
-	--card: #161d18;
+	--card: #2c3424;
 	--card-foreground: #e7efe9;
-	--popover: #161d18;
+	--popover: #2c3424;
 	--popover-foreground: #e7efe9;
 	--primary: #5cb87f;
 	--primary-foreground: #0f1411;
 	--secondary: #1f2a23;
 	--secondary-foreground: #e7efe9;
-	--muted: #1c241f;
+	--tertiary: #9b9b8d;
+	--tertiary-foreground: #0f1411;
+	--muted: #2c3424;
 	--muted-foreground: #9db3a4;
-	--accent: #243128;
+	--accent: #2c3424;
 	--accent-foreground: #e7efe9;
 	--destructive: #e06666;
 	--destructive-foreground: #1a0c0c;
 	--success: #5cb87f;
 	--success-foreground: #0f1411;
-	--border: #263129;
-	--input: #263129;
+	--border: #3a4530;
+	--input: #3a4530;
 	--ring: #5cb87f;
 }
 
@@ -109,6 +115,8 @@
 	--primary-foreground: #eff1f5;
 	--secondary: #ccd0da;
 	--secondary-foreground: #4c4f69;
+	--tertiary: #fe640b;
+	--tertiary-foreground: #eff1f5;
 	--muted: #ccd0da;
 	--muted-foreground: #6c6f85;
 	--accent: #bcc0cc;
@@ -132,6 +140,8 @@
 	--primary-foreground: #303446;
 	--secondary: #414559;
 	--secondary-foreground: #c6d0f5;
+	--tertiary: #ef9f76;
+	--tertiary-foreground: #303446;
 	--muted: #414559;
 	--muted-foreground: #a5adce;
 	--accent: #51576d;
@@ -155,6 +165,8 @@
 	--primary-foreground: #24273a;
 	--secondary: #363a4f;
 	--secondary-foreground: #cad3f5;
+	--tertiary: #f5a97f;
+	--tertiary-foreground: #24273a;
 	--muted: #363a4f;
 	--muted-foreground: #a5adcb;
 	--accent: #494d64;
@@ -178,6 +190,8 @@
 	--primary-foreground: #1e1e2e;
 	--secondary: #313244;
 	--secondary-foreground: #cdd6f4;
+	--tertiary: #fab387;
+	--tertiary-foreground: #1e1e2e;
 	--muted: #313244;
 	--muted-foreground: #a6adc8;
 	--accent: #45475a;
@@ -306,30 +320,40 @@ html {
 		font-size: var(--large-title-size);
 		line-height: var(--large-title-leading);
 		font-weight: 700;
+		font-family: var(--font-sans);
+		color: var(--primary);
 	}
 	/* Section Heading — title for major sections or grouped content */
 	.typo-title-1 {
 		font-size: var(--title-1-size);
 		line-height: var(--title-1-leading);
 		font-weight: 700;
+		font-family: var(--font-sans);
+		color: var(--primary);
 	}
 	/* Sub-section heading — card titles, dialog titles, secondary page headers */
 	.typo-title-2 {
 		font-size: var(--title-2-size);
 		line-height: var(--title-2-leading);
 		font-weight: 700;
+		font-family: var(--font-sans);
+		color: var(--primary);
 	}
 	/* Small heading — list group headers, form section labels */
 	.typo-title-3 {
 		font-size: var(--title-3-size);
 		line-height: var(--title-3-leading);
 		font-weight: 600;
+		font-family: var(--font-sans);
+		color: var(--primary);
 	}
 	/* Bold body — emphasized text, inline headers */
 	.typo-headline {
 		font-size: var(--headline-size);
 		line-height: var(--headline-leading);
 		font-weight: 600;
+		font-family: var(--font-sans);
+		color: var(--primary);
 	}
 	/* Primary reading text — paragraph, descriptions, default content */
 	.typo-body {

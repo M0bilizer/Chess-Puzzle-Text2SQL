@@ -53,7 +53,7 @@ let solved = $derived(currentCollection.puzzles.filter((p) => p.result).length);
 					class={[
 						'flex cursor-pointer flex-row items-center rounded-none px-0 py-1 group hover:bg-primary/10',
 						{ 'bg-success/20': result === true && !isCurrent },
-						{ 'bg-primary/20': isCurrent }
+						{ 'bg-tertiary/20': isCurrent }
 					]}
 				>
 					<div class="grid min-w-10 grow grid-rows-3 items-start justify-items-center">
@@ -65,7 +65,7 @@ let solved = $derived(currentCollection.puzzles.filter((p) => p.result).length);
 						>&nbsp;{index + 1}.&nbsp;</span>
 						<div class="self-center">
 							{#if isCurrent}
-								<TablerPlay class="text-primary" />
+								<TablerPlay class="text-tertiary" />
 							{:else if result === true}
 								<TablerCheck class="text-success group-hover:text-primary" />
 							{/if}
