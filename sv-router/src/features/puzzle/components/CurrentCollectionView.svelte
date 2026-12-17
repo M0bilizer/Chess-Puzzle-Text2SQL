@@ -34,7 +34,7 @@ let solved = $derived(currentCollection.puzzles.filter((p) => p.result).length);
 		]}
 	>
 		<header class="flex shrink-0 flex-col px-2 pb-1">
-			<span class="typo-subheadline text-muted-foreground">Current collection:</span>
+			<span class="typo-footnote text-muted-foreground">Current collection:</span>
 			<h2 class="typo-title-3">
 				{currentCollection.name}
 			</h2>

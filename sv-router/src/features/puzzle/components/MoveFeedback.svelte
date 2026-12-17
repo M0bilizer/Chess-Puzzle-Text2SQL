@@ -42,7 +42,7 @@ let {
 				<TablerTrophy class="size-16 text-success" />
 				<div class="instruction">
 					<strong class="typo-title-2">Success</strong>
-					<em class="typo-subheadline mt-1">Puzzle completed</em>
+					<em class="typo-footnote mt-1">Puzzle completed</em>
 				</div>
 			</div>
 		{/if}
@@ -51,7 +51,7 @@ let {
 			<TablerX class="size-16 text-destructive" />
 			<div class="instruction">
 				<strong class="typo-title-3">That's not the move</strong>
-				<em class="typo-subheadline">Try something else.</em>
+				<em class="typo-footnote">Try something else.</em>
 			</div>
 		</div>
 	{:else if moveResult === 'correct'}
@@ -59,7 +59,7 @@ let {
 			<TablerCheck class="size-16 text-primary" />
 			<div class="instruction">
 				<strong class="typo-title-3">Best move!</strong>
-				<em class="typo-subheadline">Keep going...</em>
+				<em class="typo-footnote">Keep going...</em>
 			</div>
 		</div>
 	{:else}
@@ -75,7 +75,7 @@ let {
 			</span>
 			<div class="instruction">
 				<strong class="typo-title-3">You&rsquo;re {playerColor === 'w' ? 'white' : 'black'}</strong>
-				<em class="typo-subheadline">It&rsquo;s your turn!</em>
+				<em class="typo-footnote">It&rsquo;s your turn!</em>
 			</div>
 		</div>
 	{/if}

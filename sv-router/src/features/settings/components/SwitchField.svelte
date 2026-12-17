@@ -17,10 +17,10 @@ let { title, helptext, name, value = $bindable(), defaultValue }: Props = $props
 	<!-- Left column -->
 	<div class="flex flex-col gap-1">
 		<div class="flex items-center">
-			<label for={name} class="typo-subheadline">{title}</label>
+			<label for={name} class="typo-headline">{title}</label>
 			<DefaultButton onclick={() => (value = defaultValue)} disabled={value === defaultValue} />
 		</div>
-		<p class="typo-footnote">{helptext}</p>
+		<p class="typo-body">{helptext}</p>
 	</div>
 
 	<!-- Right column -->
