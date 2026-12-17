@@ -5,14 +5,15 @@ Client-side SPA built with Svelte 5 and sv-router.
 ## Libraries
 
 - **Svelte 5** — UI framework (runes mode)
-- **sv-router** — code-based router (alternative to SvelteKit routing)
-- **formisch + valibot** — schema-first form handling and validation
+- **sv-router** — router alternative to Sveltekit, using code-based organization
+- **formisch + valibot** — form handling and validation
 - **shadcn-svelte / bits-ui** — UI component library
 - **@better-fetch/fetch** — typed API client with schema validation
 - **@tanstack/svelte-query** — server state / data fetching
 - **tailwindcss 4** — styling
 - **chess.js** — chess logic
 - **runed** — Svelte utilities (PersistedState, ...)
+- **svelte5-chessground** — Chessboard rendering
 
 ## Tooling
 
