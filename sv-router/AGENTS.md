@@ -1,16 +1,9 @@
-# AGENTS — sv-router
+# AGENTS - sv-router
 
-Client-side SPA built with **Svelte 5** and **sv-router**. Forms use **formisch + valibot** (never superforms). UI components are **shadcn-svelte**.
+This is a client-side SPA built with Svelte 5 and sv-router. sv-router is a niche alternative router to Sveltekit. The app is using code-based file organization. The project is quite literally called "sv-router" or frontend.
 
-Read [docs/file-organization.md](docs/file-organization.md) for all file and folder conventions.
+Read docs/file-organization for file and folder conventions
 
-## Tooling
+# Git
 
-- **Format/Lint:** `npm run format` (dprint) and `npm run lint` (oxlint + dprint check + class sorter)
-- **Typecheck:** `npm run check` (svelte-check)
-- **Tests:** `npm run test:unit` (vitest), `npm run test:e2e` (playwright)
-
-## Git
-
-- Branches: `feat/...`, `fix/...`, `refactor/...`
-- Conventional commit messages: `feat:`, `fix:`, `refactor:`, `chore:`, `docs:`
+Prefer semantic branch and semantic commits: `feat/...`, `feat(settings):...`, `fix(home):...`.
