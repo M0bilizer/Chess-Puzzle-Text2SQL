@@ -105,7 +105,7 @@ let next = $derived(currentCollection.next(currentId)?.puzzleId);
 								'flex flex-col gap-2 cursor-pointer items-center py-2 px-1 m-2 group rounded-lg hover:bg-primary/10',
 								{ 'border border-border': result === false && !isCurrent },
 								{ 'bg-success/20': result === true && !isCurrent },
-								{ 'bg-primary/20': isCurrent }
+								{ 'bg-tertiary/20': isCurrent }
 							]}
 						>
 							<div
@@ -124,7 +124,7 @@ let next = $derived(currentCollection.next(currentId)?.puzzleId);
 									class:group-hover:text-primary={true}
 								>&nbsp;{Number(index) + 1}.&nbsp;</span>
 								{#if isCurrent}
-									<TablerPlay class="text-primary" />
+									<TablerPlay class="text-tertiary" />
 								{:else if result === true}
 									<TablerCheck class="text-success group-hover:text-primary" />
 								{/if}

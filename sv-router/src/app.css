@@ -53,11 +53,11 @@
 
 /* Pine (default) */
 [data-theme="pine-light"] {
-	--background: #f7f9f7;
+	--background: #d8dbd4;
 	--foreground: #1a241d;
-	--card: #ffffff;
+	--card: #eef0e9;
 	--card-foreground: #1a241d;
-	--popover: #ffffff;
+	--popover: #eef0e9;
 	--popover-foreground: #1a241d;
 	--primary: #2e7d4f;
 	--primary-foreground: #ffffff;
@@ -65,24 +65,24 @@
 	--secondary-foreground: #1a241d;
 	--tertiary: #878678;
 	--tertiary-foreground: #ffffff;
-	--muted: #edf2ee;
+	--muted: #c3c8ba;
 	--muted-foreground: #5f7264;
-	--accent: #dfe9e1;
+	--accent: #c3c8ba;
 	--accent-foreground: #1a241d;
 	--destructive: #d33d3d;
 	--destructive-foreground: #ffffff;
 	--success: #2e7d4f;
 	--success-foreground: #ffffff;
-	--border: #dde5de;
-	--input: #dde5de;
+	--border: #acb6a1;
+	--input: #acb6a1;
 	--ring: #2e7d4f;
 }
 [data-theme="pine-dark"] {
-	--background: #0f1411;
+	--background: #1d2218;
 	--foreground: #e7efe9;
-	--card: #161d18;
+	--card: #2c3424;
 	--card-foreground: #e7efe9;
-	--popover: #161d18;
+	--popover: #2c3424;
 	--popover-foreground: #e7efe9;
 	--primary: #5cb87f;
 	--primary-foreground: #0f1411;
@@ -90,16 +90,16 @@
 	--secondary-foreground: #e7efe9;
 	--tertiary: #9b9b8d;
 	--tertiary-foreground: #0f1411;
-	--muted: #1c241f;
+	--muted: #2c3424;
 	--muted-foreground: #9db3a4;
-	--accent: #243128;
+	--accent: #2c3424;
 	--accent-foreground: #e7efe9;
 	--destructive: #e06666;
 	--destructive-foreground: #1a0c0c;
 	--success: #5cb87f;
 	--success-foreground: #0f1411;
-	--border: #263129;
-	--input: #263129;
+	--border: #3a4530;
+	--input: #3a4530;
 	--ring: #5cb87f;
 }
 
@@ -320,30 +320,40 @@ html {
 		font-size: var(--large-title-size);
 		line-height: var(--large-title-leading);
 		font-weight: 700;
+		font-family: var(--font-sans);
+		color: var(--primary);
 	}
 	/* Section Heading — title for major sections or grouped content */
 	.typo-title-1 {
 		font-size: var(--title-1-size);
 		line-height: var(--title-1-leading);
 		font-weight: 700;
+		font-family: var(--font-sans);
+		color: var(--primary);
 	}
 	/* Sub-section heading — card titles, dialog titles, secondary page headers */
 	.typo-title-2 {
 		font-size: var(--title-2-size);
 		line-height: var(--title-2-leading);
 		font-weight: 700;
+		font-family: var(--font-sans);
+		color: var(--primary);
 	}
 	/* Small heading — list group headers, form section labels */
 	.typo-title-3 {
 		font-size: var(--title-3-size);
 		line-height: var(--title-3-leading);
 		font-weight: 600;
+		font-family: var(--font-sans);
+		color: var(--primary);
 	}
 	/* Bold body — emphasized text, inline headers */
 	.typo-headline {
 		font-size: var(--headline-size);
 		line-height: var(--headline-leading);
 		font-weight: 600;
+		font-family: var(--font-sans);
+		color: var(--primary);
 	}
 	/* Primary reading text — paragraph, descriptions, default content */
 	.typo-body {
