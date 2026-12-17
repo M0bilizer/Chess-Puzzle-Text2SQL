@@ -55,8 +55,8 @@ features/puzzle/
 Rules:
 
 1. **Pages** (`+xxx.svelte`) sit at the **feature root** — not in a `pages/` subfolder.
-2. **API files** use the `.api.ts` suffix: `puzzle.api.ts`.
-3. **Query/composable files** use the `use-` prefix: `use-search-puzzles.ts`, `use-puzzle.ts`.
+2. **API files** use the `.api.ts` suffix: `puzzle.api.ts`. They define the request, response, and better-fetch schema for an endpoint. The shared client (`common/api/client.ts`) imports these to make typed API calls.
+3. **Query files** use the `use-` prefix: `use-search-puzzles.ts`, `use-puzzle.ts`. They define TanStack Query options (query keys, fetchers) and are imported by components to read server state.
 4. **Components** go in `components/` — one component per file, kebab-case.
 5. **Complex features** get a `core/` folder for store and domain logic. Simple features can keep stores at the root or in `core/`.
 6. **Layouts** (`xxx-layout.svelte`) sit at the feature root.
