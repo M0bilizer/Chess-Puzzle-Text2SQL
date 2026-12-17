@@ -113,12 +113,12 @@ let moveRows = $derived.by(() => {
 </script>
 
 <section class={[className, 'divide-y-1 divide-border']}>
-	<header class="move-row *:typo-subheadline *:bg-card *:text-muted-foreground">
-		<div class="rounded-tl-lg">Move</div>
-		<div>
+	<header class="move-row *:bg-card *:text-muted-foreground">
+		<div class="typo-subheadline rounded-tl-lg">Move</div>
+		<div class="typo-subheadline">
 			White {#if playerColor === 'w'}(you){/if}
 		</div>
-		<div class="rounded-tr-lg">
+		<div class="typo-subheadline rounded-tr-lg">
 			Black {#if playerColor === 'b'}(you){/if}
 		</div>
 	</header>
