@@ -1,8 +1,7 @@
 <script lang="ts">
 import ContentPage from '@/common/components/ContentPage.svelte';
 import { Separator } from '@/components/ui/separator';
-import { valibot } from 'sveltekit-superforms/adapters/valibot';
-import { numberProxy, superForm } from 'sveltekit-superforms/client';
+import { createForm, getInput, setInput } from '@formisch/svelte';
 import * as v from 'valibot';
 
 import RadioGroupField from './components/RadioGroupField.svelte';
@@ -20,29 +19,26 @@ const preferencesSchema = v.object({
 	animationSpeed: v.number()
 });
 
-const { form } = superForm(
-	{
+const settingsForm = createForm({
+	schema: preferencesSchema,
+	initialInput: {
 		flipOrientation: preferences.flipOrientation,
 		enableSound: !preferences.muted,
 		computerMoveDelay: preferences.computerMoveDelay,
 		interruptAnimation: !preferences.waitForAnimation,
 		animationSpeed: preferences.animationSpeed
-	},
-	{
-		SPA: true,
-		validators: valibot(preferencesSchema)
 	}
-);
-
-const computerMoveDelay = numberProxy(form, 'computerMoveDelay');
-const animationSpeed = numberProxy(form, 'animationSpeed');
+});
 
 $effect(() => {
-	preferences.flipOrientation = $form.flipOrientation;
-	preferences.muted = !$form.enableSound;
-	preferences.computerMoveDelay = $form.computerMoveDelay;
-	preferences.waitForAnimation = !$form.interruptAnimation;
-	preferences.animationSpeed = $form.animationSpeed;
+	preferences.flipOrientation = getInput(settingsForm, { path: ['flipOrientation'] as const })
+		?? false;
+	preferences.muted = !(getInput(settingsForm, { path: ['enableSound'] as const }) ?? true);
+	preferences.computerMoveDelay = getInput(settingsForm, { path: ['computerMoveDelay'] as const })
+		?? 0;
+	preferences.waitForAnimation =
+		!(getInput(settingsForm, { path: ['interruptAnimation'] as const }) ?? false);
+	preferences.animationSpeed = getInput(settingsForm, { path: ['animationSpeed'] as const }) ?? 200;
 });
 </script>
 
@@ -85,21 +81,24 @@ $effect(() => {
 			title="Flip Orientation"
 			helptext="Switches the board to show the view from the opposite color's side."
 			name="flipOrientation"
-			bind:value={$form.flipOrientation}
+			bind:value={() => getInput(settingsForm, { path: ['flipOrientation'] as const }) ?? false,
+			(v) => setInput(settingsForm, { path: ['flipOrientation'] as const, input: v })}
 			defaultValue={false}
 		/>
 		<SwitchField
 			title="Enable Sound"
 			helptext="Plays sound effects for piece movement and captures."
 			name="enableSound"
-			bind:value={$form.enableSound}
+			bind:value={() => getInput(settingsForm, { path: ['enableSound'] as const }) ?? true,
+			(v) => setInput(settingsForm, { path: ['enableSound'] as const, input: v })}
 			defaultValue={true}
 		/>
 		<RadioGroupField
 			title="Next Move Delay"
 			helptext="Pause before the next move appears. Recommended: 64ms or higher."
 			name="computerMoveDelay"
-			bind:value={$computerMoveDelay}
+			bind:value={() => String(getInput(settingsForm, { path: ['computerMoveDelay'] as const }) ?? 0),
+			(v) => setInput(settingsForm, { path: ['computerMoveDelay'] as const, input: Number(v) })}
 			options={[
 				{ value: '0', label: 'Immediate' },
 				{ value: '64', label: '64ms' },
@@ -112,14 +111,16 @@ $effect(() => {
 			title="Skip On-Going Animations On New Moves"
 			helptext="When you make a move during an ongoing animation, the current animation cancels and your new move plays instantly."
 			name="interruptAnimation"
-			bind:value={$form.interruptAnimation}
+			bind:value={() => getInput(settingsForm, { path: ['interruptAnimation'] as const }) ?? false,
+			(v) => setInput(settingsForm, { path: ['interruptAnimation'] as const, input: v })}
 			defaultValue={false}
 		/>
 		<RadioGroupField
 			title="Animation Speed"
 			helptext="How fast pieces move on the board."
 			name="animationSpeed"
-			bind:value={$animationSpeed}
+			bind:value={() => String(getInput(settingsForm, { path: ['animationSpeed'] as const }) ?? 200),
+			(v) => setInput(settingsForm, { path: ['animationSpeed'] as const, input: Number(v) })}
 			options={[
 				{ value: '0', label: 'Instant' },
 				{ value: '100', label: 'Quick' },

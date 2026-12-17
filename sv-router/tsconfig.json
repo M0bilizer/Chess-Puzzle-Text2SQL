@@ -15,15 +15,6 @@
 		"paths": {
 			"@/*": [
 				"./src/*"
-			],
-			"$app/state": [
-				"./src/lib/sveltekit/app-state.ts"
-			],
-			"$app/navigation": [
-				"./src/lib/sveltekit/app-navigation.ts"
-			],
-			"$app/forms": [
-				"./src/lib/sveltekit/app-forms.ts"
 			]
 		}
 	},
