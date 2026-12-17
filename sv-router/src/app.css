@@ -320,7 +320,7 @@ html {
 		font-size: var(--large-title-size);
 		line-height: var(--large-title-leading);
 		font-weight: 700;
-		font-family: var(--font-sans);
+		font-family: var(--font-serif);
 		color: var(--primary);
 	}
 	/* Section Heading — title for major sections or grouped content */
@@ -328,7 +328,7 @@ html {
 		font-size: var(--title-1-size);
 		line-height: var(--title-1-leading);
 		font-weight: 700;
-		font-family: var(--font-sans);
+		font-family: var(--font-serif);
 		color: var(--primary);
 	}
 	/* Sub-section heading — card titles, dialog titles, secondary page headers */
@@ -336,7 +336,7 @@ html {
 		font-size: var(--title-2-size);
 		line-height: var(--title-2-leading);
 		font-weight: 700;
-		font-family: var(--font-sans);
+		font-family: var(--font-serif);
 		color: var(--primary);
 	}
 	/* Small heading — list group headers, form section labels */
@@ -344,7 +344,7 @@ html {
 		font-size: var(--title-3-size);
 		line-height: var(--title-3-leading);
 		font-weight: 600;
-		font-family: var(--font-sans);
+		font-family: var(--font-serif);
 		color: var(--primary);
 	}
 	/* Bold body — emphasized text, inline headers */
@@ -352,7 +352,7 @@ html {
 		font-size: var(--headline-size);
 		line-height: var(--headline-leading);
 		font-weight: 600;
-		font-family: var(--font-sans);
+		font-family: var(--font-serif);
 		color: var(--primary);
 	}
 	/* Primary reading text — paragraph, descriptions, default content */
@@ -372,6 +372,8 @@ html {
 		font-size: var(--subheadline-size);
 		line-height: var(--subheadline-leading);
 		font-weight: 400;
+		font-family: var(--font-serif);
+		color: var(--primary);
 	}
 	/* Secondary text — metadata, timestamps, hints next to primary content */
 	.typo-footnote {
