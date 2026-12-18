@@ -23,7 +23,7 @@ let { preferences = $bindable() }: Props = $props();
 	</Popover.Trigger>
 	<Popover.Content align="end" class="flex min-w-[310px] flex-col gap-4 p-4">
 		<div class="flex items-center justify-between gap-4">
-			<label class="typo-body" for="qs-orientation">Switch orientation</label>
+			<label class="typo-headline" for="qs-orientation">Switch orientation</label>
 			<Switch
 				id="qs-orientation"
 				checked={preferences.flipOrientation}
@@ -31,7 +31,7 @@ let { preferences = $bindable() }: Props = $props();
 			/>
 		</div>
 		<div class="flex items-center justify-between gap-4">
-			<label class="typo-body" for="qs-sound">Enable sound</label>
+			<label class="typo-headline" for="qs-sound">Enable sound</label>
 			<Switch
 				id="qs-sound"
 				checked={!preferences.muted}
