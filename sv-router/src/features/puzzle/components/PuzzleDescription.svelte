@@ -32,25 +32,25 @@ let value = $state(open ? ['1'] : []);
 			>
 				<div class="flex items-center gap-1">
 					<TablerTextCaption />
-					<span>Puzzle Information</span>
+					<span class="typo-title-3">Puzzle Information</span>
 				</div>
 			</Accordion.Trigger>
 		</h3>
 		<Accordion.Content class="mt-2 mb-2 gap-4 divide-y divide-border rounded-lg bg-card p-2">
 			<section class="space-x-2">
-				<small class="opacity-50">
+				<small class="typo-footnote text-muted-foreground">
 					Rating: {puzzle.rating}
 				</small>
-				<small class="opacity-50">
+				<small class="typo-footnote text-muted-foreground">
 					Played {puzzle.nbPlays} times
 				</small>
 			</section>
 			<dl class="flex flex-col gap-1 p-2">
-				<dt class="font-semibold">Openings</dt>
+				<dt class="typo-headline">Openings</dt>
 				<OpeningBadges openings={puzzle.openingTags} />
 			</dl>
 			<dl class="flex flex-col gap-1 p-2">
-				<dt class="font-semibold">Themes</dt>
+				<dt class="typo-headline">Themes</dt>
 				<ThemesBadges themes={puzzle.themes} />
 			</dl>
 			<nav class="flex items-center gap-4 p-2">
