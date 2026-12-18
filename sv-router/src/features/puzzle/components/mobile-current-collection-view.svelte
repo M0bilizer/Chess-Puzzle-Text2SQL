@@ -1,6 +1,6 @@
 <script lang="ts">
-import Link from '@/common/components/Link.svelte';
-import TooltipButton from '@/common/components/TooltipButton.svelte';
+import Link from '@/common/components/link.svelte';
+import TooltipButton from '@/common/components/tooltip-button.svelte';
 import { ordinalSuffix } from '@/common/utils';
 import * as Accordion from '@/components/ui/accordion';
 import { Progress } from '@/components/ui/progress';
@@ -14,7 +14,7 @@ import ChevronLeft from '~icons/tabler/chevron-left';
 import ChevronRight from '~icons/tabler/chevron-right';
 import TablerPlay from '~icons/tabler/play';
 
-import { currentCollection } from '../store/current-collection.svelte';
+import { currentCollection } from '../core/current-collection.svelte';
 
 type Props = {
 	currentId: string;

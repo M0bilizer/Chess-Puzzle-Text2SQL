@@ -1,5 +1,5 @@
 <script lang="ts">
-import ContentPage from '@/common/components/ContentPage.svelte';
+import ContentPage from '@/common/components/content-page.svelte';
 import { Separator } from '@/components/ui/separator';
 import TablerArrowUpRight from '~icons/tabler/arrow-up-right';
 </script>

@@ -1,24 +1,24 @@
 <script lang="ts">
-import SimplePage from '@/common/components/SimplePage.svelte';
+import SimplePage from '@/common/components/simple-page.svelte';
 import { preferencesState } from '@/features/settings/preferences-state';
 import { navigate, route } from '@/router';
 import { watch } from 'runed';
 import { Chessground } from 'svelte5-chessground';
 
-import Chessboard from '../components/Chessboard.svelte';
-import CurrentCollectionView from '../components/CurrentCollectionView.svelte';
-import JumpRow from '../components/JumpRow.svelte';
-import MobileCurrentCollectionView from '../components/MobileCurrentCollectionView.svelte';
-import MobilePuzzleDescription from '../components/MobilePuzzleDescription.svelte';
-import MoveFeedback from '../components/MoveFeedback.svelte';
-import MoveTable from '../components/MoveTable.svelte';
-import PuzzleDescription from '../components/PuzzleDescription.svelte';
-import type { MoveInput } from '../core/puzzle-game';
-import { BoardStore } from '../store/board-store.svelte';
-import { currentCollection } from '../store/current-collection.svelte';
-import { GameStore } from '../store/game-store.svelte';
-import { usePuzzle } from '../use-puzzle';
-import { playSound } from '../utils';
+import Chessboard from './components/chessboard.svelte';
+import CurrentCollectionView from './components/current-collection-view.svelte';
+import JumpRow from './components/jump-row.svelte';
+import MobileCurrentCollectionView from './components/mobile-current-collection-view.svelte';
+import MobilePuzzleDescription from './components/mobile-puzzle-description.svelte';
+import MoveFeedback from './components/move-feedback.svelte';
+import MoveTable from './components/move-table.svelte';
+import PuzzleDescription from './components/puzzle-description.svelte';
+import { BoardStore } from './core/board-store.svelte';
+import { currentCollection } from './core/current-collection.svelte';
+import { GameStore } from './core/game-store.svelte';
+import type { MoveInput } from './core/puzzle-game';
+import { usePuzzle } from './use-puzzle';
+import { playSound } from './utils';
 
 let currentCollectionViewEl: CurrentCollectionView | undefined = $state();
 let mobileCollectionViewEl: MobileCurrentCollectionView | undefined = $state();

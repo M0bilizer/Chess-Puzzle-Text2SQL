@@ -1,5 +1,5 @@
 <script lang="ts">
-import Link from '@/common/components/Link.svelte';
+import Link from '@/common/components/link.svelte';
 import { buttonVariants } from '@/components/ui/button';
 import TablerExternalLink from '~icons/tabler/external-link';
 

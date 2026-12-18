@@ -1,5 +1,5 @@
 <script lang="ts">
-import Link from '@/common/components/Link.svelte';
+import Link from '@/common/components/link.svelte';
 import { buttonVariants } from '@/components/ui/button';
 import * as Popover from '@/components/ui/popover';
 import { Separator } from '@/components/ui/separator';

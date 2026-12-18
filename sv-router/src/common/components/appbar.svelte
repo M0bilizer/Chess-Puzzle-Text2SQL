@@ -1,7 +1,7 @@
 <script lang="ts">
-import Chessica from '@/assets/Chessica.svelte';
-import LightSwitch from '@/common/components/LightSwitch.svelte';
-import Link from '@/common/components/Link.svelte';
+import Chessica from '@/assets/chessica.svelte';
+import LightSwitch from '@/common/components/light-switch.svelte';
+import Link from '@/common/components/link.svelte';
 import { buttonVariants } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { p } from '@/router';

@@ -1,6 +1,6 @@
-import About from '@/features/about/+About.svelte';
+import About from '@/features/about/+about.svelte';
 
-import AboutLayout from './AboutLayout.svelte';
+import AboutLayout from './about-layout.svelte';
 
 export const aboutRoutes = {
 	'/about': {

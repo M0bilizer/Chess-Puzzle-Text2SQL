@@ -1,5 +1,5 @@
 <script lang="ts" generics="T">
-import DefaultButton from './DefaultButton.svelte';
+import DefaultButton from './default-button.svelte';
 
 type Props<T> = {
 	title: string;

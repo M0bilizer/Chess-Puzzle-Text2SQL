@@ -6,7 +6,7 @@ import { Chessground } from 'svelte5-chessground';
 import TablerCheck from '~icons/tabler/check';
 import TablerPlay from '~icons/tabler/play';
 
-import { currentCollection } from '../store/current-collection.svelte';
+import { currentCollection } from '../core/current-collection.svelte';
 
 type Props = {
 	currentId: string;

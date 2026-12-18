@@ -1,6 +1,6 @@
-import SETTINGS from '@/features/settings/+Settings.svelte';
+import SETTINGS from '@/features/settings/+settings.svelte';
 
-import SettingLayout from './SettingLayout.svelte';
+import SettingLayout from './setting-layout.svelte';
 
 export const settingsRoutes = {
 	'/settings': {

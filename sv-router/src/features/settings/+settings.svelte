@@ -1,11 +1,11 @@
 <script lang="ts">
-import ContentPage from '@/common/components/ContentPage.svelte';
+import ContentPage from '@/common/components/content-page.svelte';
 import { Separator } from '@/components/ui/separator';
 import { createForm, getInput, setInput } from '@formisch/svelte';
 import * as v from 'valibot';
 
-import RadioGroupField from './components/RadioGroupField.svelte';
-import SwitchField from './components/SwitchField.svelte';
+import RadioGroupField from './components/radio-group-field.svelte';
+import SwitchField from './components/switch-field.svelte';
 import { preferencesState } from './preferences-state';
 import { DARK_THEMES, LIGHT_THEMES, theme } from './theme.svelte';
 

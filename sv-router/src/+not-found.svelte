@@ -1,5 +1,5 @@
 <script lang="ts">
-import ContentPage from './common/components/ContentPage.svelte';
+import ContentPage from './common/components/content-page.svelte';
 </script>
 
 <ContentPage>
