@@ -1,5 +1,5 @@
-import capture_mp3 from '@/features/puzzle/assets/Capture.mp3';
-import move_mp3 from '@/features/puzzle/assets/Move.mp3';
+import capture_mp3 from '@/features/puzzle/assets/capture.mp3';
+import move_mp3 from '@/features/puzzle/assets/move.mp3';
 import { Sound } from 'svelte-sound';
 
 const captured = new Sound(capture_mp3);

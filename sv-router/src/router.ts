@@ -1,4 +1,4 @@
-import NotFound from '@/+NotFound.svelte';
+import NotFound from '@/+not-found.svelte';
 import { env } from '@/env';
 import { puzzleRoutes } from '@/features/puzzle/routes';
 import { createRouter } from 'sv-router';

@@ -36,13 +36,13 @@ const pieceIcons = {
 </script>
 
 <button
-	class={['relative', { 'bg-primary/20': isActive }]}
-	class:border-primary={isLatest}
+	class={['relative', { 'bg-primary': isActive }]}
+	class:border-tertiary={isLatest}
 	class:border-2={isLatest}
 	class:cursor-pointer={!disabled}
 	class:cursor-default={disabled}
-	class:hover:bg-primary={!disabled && move !== undefined}
-	class:hover:text-primary-foreground={!disabled && move !== undefined}
+	class:hover:bg-accent={!disabled && move !== undefined}
+	class:hover:text-accent-foreground={!disabled && move !== undefined}
 	onclick={disabled ? undefined : onClick}
 >
 	<div class="flex items-center gap-1">

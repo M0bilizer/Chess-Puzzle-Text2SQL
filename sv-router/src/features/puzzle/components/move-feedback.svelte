@@ -33,7 +33,7 @@ let {
 			<Button
 				onclick={onNext}
 				variant="ghost"
-				class="h-[100px] w-full rounded-none hover:bg-primary/10 hover:text-primary"
+				class="h-[100px] w-full rounded-none hover:bg-accent hover:text-primary"
 			>
 				<TablerPlay class="size-12" /><span class="typo-title-2">Next Puzzle </span>
 			</Button>

@@ -7,7 +7,7 @@ import TablerChevronRightPipe from '~icons/tabler/chevron-right-pipe';
 
 import { Button } from '@/components/ui/button';
 
-import QuickSettings from './QuickSettings.svelte';
+import QuickSettings from './quick-settings.svelte';
 
 type Props = {
 	onReset: () => void;

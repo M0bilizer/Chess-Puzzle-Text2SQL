@@ -1,17 +1,17 @@
 <script lang="ts">
-import ErrorAlert from '@/common/components/ErrorAlert.svelte';
-import SimplePage from '@/common/components/SimplePage.svelte';
-import SearchBanner from '@/features/puzzle/components/SearchBanner.svelte';
-import SearchForm from '@/features/puzzle/components/SearchForm.svelte';
+import ErrorAlert from '@/common/components/error-alert.svelte';
+import SimplePage from '@/common/components/simple-page.svelte';
+import SearchBanner from '@/features/puzzle/components/search-banner.svelte';
+import SearchForm from '@/features/puzzle/components/search-form.svelte';
 import { navigate } from '@/router';
 import { useQueryClient } from '@tanstack/svelte-query';
 
-import { searchCache } from '../cache';
-import ContinueLink from '../components/ContinueLink.svelte';
-import SearchTagline from '../components/SearchTagline.svelte';
-import { searchPuzzlesOptions } from '../search-puzzles.query';
-import { collections } from '../store/collections.svelte';
-import { currentCollection } from '../store/current-collection.svelte';
+import { searchCache } from './cache';
+import ContinueLink from './components/continue-link.svelte';
+import SearchTagline from './components/search-tagline.svelte';
+import { collections } from './core/collections.svelte';
+import { currentCollection } from './core/current-collection.svelte';
+import { searchPuzzlesOptions } from './use-search-puzzles';
 
 const queryClient = useQueryClient();
 

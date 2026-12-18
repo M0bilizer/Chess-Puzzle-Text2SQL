@@ -1,7 +1,7 @@
 <script lang="ts">
 import { Switch } from '@/components/ui/switch';
 
-import DefaultButton from './DefaultButton.svelte';
+import DefaultButton from './default-button.svelte';
 
 type Props = {
 	title: string;

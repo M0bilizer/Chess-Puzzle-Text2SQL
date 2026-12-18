@@ -1,6 +1,6 @@
 <script lang="ts">
-import Link from '@/common/components/Link.svelte';
-import TooltipButton from '@/common/components/TooltipButton.svelte';
+import Link from '@/common/components/link.svelte';
+import TooltipButton from '@/common/components/tooltip-button.svelte';
 import { ordinalSuffix } from '@/common/utils';
 import * as Accordion from '@/components/ui/accordion';
 import { Progress } from '@/components/ui/progress';
@@ -14,7 +14,7 @@ import ChevronLeft from '~icons/tabler/chevron-left';
 import ChevronRight from '~icons/tabler/chevron-right';
 import TablerPlay from '~icons/tabler/play';
 
-import { currentCollection } from '../store/current-collection.svelte';
+import { currentCollection } from '../core/current-collection.svelte';
 
 type Props = {
 	currentId: string;
@@ -61,7 +61,7 @@ let next = $derived(currentCollection.next(currentId)?.puzzleId);
 						{#snippet button()}
 							<Link
 								href={prev ? p('/puzzle/:id', { params: { id: prev } }) : undefined}
-								class="inline-flex size-12 items-center justify-center rounded-md transition-colors hover:bg-muted"
+								class="inline-flex size-12 items-center justify-center rounded-md transition-colors hover:bg-accent"
 							>
 								<ChevronLeft />
 							</Link>
@@ -72,7 +72,7 @@ let next = $derived(currentCollection.next(currentId)?.puzzleId);
 							<Link
 								href={next ? p('/puzzle/:id', { params: { id: next } }) : undefined}
 								data-scroll-to-top="false"
-								class="inline-flex size-12 items-center justify-center rounded-md transition-colors hover:bg-muted"
+								class="inline-flex size-12 items-center justify-center rounded-md transition-colors hover:bg-accent"
 							>
 								<ChevronRight />
 							</Link>
@@ -80,7 +80,7 @@ let next = $derived(currentCollection.next(currentId)?.puzzleId);
 					</TooltipButton>
 
 					<Accordion.Trigger
-						class="group inline-flex size-12 items-center justify-center rounded-md transition-colors hover:bg-muted [&_[data-slot=accordion-trigger-icon]]:hidden!"
+						class="group inline-flex size-12 items-center justify-center rounded-md transition-colors hover:bg-accent [&_[data-slot=accordion-trigger-icon]]:hidden!"
 						aria-label="Toggle puzzle list"
 					>
 						<ArrowBarToUp class="hidden size-6 group-data-[state=open]:block" />
@@ -102,10 +102,10 @@ let next = $derived(currentCollection.next(currentId)?.puzzleId);
 							href={p('/puzzle/:id', { params: { id: puzzle.puzzleId } })}
 							data-scroll-to-top="false"
 							class={[
-								'flex flex-col gap-2 cursor-pointer items-center py-2 px-1 m-2 group rounded-lg hover:bg-primary/10',
+								'flex flex-col gap-2 cursor-pointer items-center py-2 px-1 m-2 group rounded-lg hover:bg-accent',
 								{ 'border border-border': result === false && !isCurrent },
-								{ 'bg-success/20': result === true && !isCurrent },
-								{ 'bg-tertiary/20': isCurrent }
+								{ 'bg-tertiary/20': result === true && !isCurrent },
+								{ 'bg-primary': isCurrent }
 							]}
 						>
 							<div
@@ -120,13 +120,13 @@ let next = $derived(currentCollection.next(currentId)?.puzzleId);
 								<span
 									class="typo-body"
 									class:line-through={result === true}
-									class:text-success={result === true && !isCurrent}
+									class:text-tertiary={result === true && !isCurrent}
 									class:group-hover:text-primary={true}
 								>&nbsp;{Number(index) + 1}.&nbsp;</span>
 								{#if isCurrent}
-									<TablerPlay class="text-tertiary" />
+									<TablerPlay class="text-primary" />
 								{:else if result === true}
-									<TablerCheck class="text-success group-hover:text-primary" />
+									<TablerCheck class="text-tertiary group-hover:text-primary" />
 								{/if}
 							</div>
 						</a>

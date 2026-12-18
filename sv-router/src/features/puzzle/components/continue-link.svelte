@@ -3,8 +3,8 @@ import { navigate } from '@/router';
 import ArrowRightIcon from '~icons/tabler/arrow-right';
 
 import { Button } from '@/components/ui/button';
-import { collections } from '../store/collections.svelte';
-import type { Collection } from '../store/current-collection.svelte';
+import { collections } from '../core/collections.svelte';
+import type { Collection } from '../core/current-collection.svelte';
 
 type Props = {
 	class?: string;

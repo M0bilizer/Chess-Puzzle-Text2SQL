@@ -1,6 +1,6 @@
 <script lang="ts">
-import Chessica from '@/assets/Chessica.svelte';
-import LightSwitch from '@/common/components/LightSwitch.svelte';
+import Chessica from '@/assets/chessica.svelte';
+import LightSwitch from '@/common/components/light-switch.svelte';
 import { Button } from '@/components/ui/button';
 import * as Dialog from '@/components/ui/dialog';
 import { Separator } from '@/components/ui/separator';
@@ -13,7 +13,7 @@ import TablerX from '~icons/tabler/x';
 <header class="mb-2 block h-[57px] content-center bg-card p-2 md:hidden">
 	<nav class="grid grid-cols-[auto_1fr_auto] *:flex *:items-center">
 		<div>
-			<a href={p('/')} class="flex flex-row items-center" data-preload>
+			<a href={p('/')} class="flex flex-row items-center text-primary" data-preload>
 				<Chessica size={36} color="currentColor" />
 				<span class="typo-title-3 inline">AskChessica</span>
 			</a>

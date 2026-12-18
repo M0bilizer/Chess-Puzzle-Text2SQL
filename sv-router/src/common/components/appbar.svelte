@@ -1,7 +1,7 @@
 <script lang="ts">
-import Chessica from '@/assets/Chessica.svelte';
-import LightSwitch from '@/common/components/LightSwitch.svelte';
-import Link from '@/common/components/Link.svelte';
+import Chessica from '@/assets/chessica.svelte';
+import LightSwitch from '@/common/components/light-switch.svelte';
+import Link from '@/common/components/link.svelte';
 import { buttonVariants } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { p } from '@/router';
@@ -10,7 +10,7 @@ import { p } from '@/router';
 <header class="mb-2 hidden h-[77px] content-center bg-card px-4 md:block md:px-8">
 	<nav class="grid grid-cols-[auto_1fr_auto] *:flex *:items-center">
 		<div>
-			<a href={p('/')} class="flex flex-row items-center" data-preload>
+			<a href={p('/')} class="flex flex-row items-center text-primary" data-preload>
 				<Chessica size={36} color="currentColor" />
 				<span class="typo-title-3 inline">AskChessica</span>
 			</a>

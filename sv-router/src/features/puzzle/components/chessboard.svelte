@@ -3,9 +3,9 @@ import { onMount } from 'svelte';
 import { type Api, Chessground, type Key } from 'svelte5-chessground';
 import 'svelte5-chessground/style.css';
 
+import type { BoardStore } from '../core/board-store.svelte';
 import type { MoveInput } from '../core/puzzle-game';
-import type { BoardStore } from '../store/board-store.svelte';
-import PromotionDialog from './PromotionDialog.svelte';
+import PromotionDialog from './promotion-dialog.svelte';
 
 type Props = {
 	board: BoardStore;

@@ -3,11 +3,11 @@ import * as Accordion from '@/components/ui/accordion';
 import TablerTextCaption from '~icons/tabler/text-caption';
 
 import type { Puzzle } from '../core/types';
-import CopyFenButton from './CopyFenButton.svelte';
-import OpeningBadges from './OpeningBadges.svelte';
-import OpenInLichess from './OpenInLichess.svelte';
-import ShareButton from './ShareButton.svelte';
-import ThemesBadges from './ThemesBadges.svelte';
+import CopyFenButton from './copy-fen-button.svelte';
+import OpenInLichess from './open-in-lichess.svelte';
+import OpeningBadges from './opening-badges.svelte';
+import ShareButton from './share-button.svelte';
+import ThemesBadges from './themes-badges.svelte';
 
 type Props = {
 	open: boolean;

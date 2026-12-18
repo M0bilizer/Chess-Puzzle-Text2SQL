@@ -6,7 +6,7 @@ import { Chessground } from 'svelte5-chessground';
 import TablerCheck from '~icons/tabler/check';
 import TablerPlay from '~icons/tabler/play';
 
-import { currentCollection } from '../store/current-collection.svelte';
+import { currentCollection } from '../core/current-collection.svelte';
 
 type Props = {
 	currentId: string;
@@ -51,23 +51,23 @@ let solved = $derived(currentCollection.puzzles.filter((p) => p.result).length);
 					href={p('/puzzle/:id', { params: { id: puzzle.puzzleId } })}
 					data-scroll-to-top="false"
 					class={[
-						'flex cursor-pointer flex-row items-center rounded-none px-0 py-1 group hover:bg-primary/10',
-						{ 'bg-success/20': result === true && !isCurrent },
-						{ 'bg-tertiary/20': isCurrent }
+						'flex cursor-pointer flex-row items-center rounded-none px-0 py-1 group hover:bg-accent',
+						{ 'bg-tertiary/20': result === true && !isCurrent },
+						{ 'bg-primary': isCurrent }
 					]}
 				>
 					<div class="grid min-w-10 grow grid-rows-3 items-start justify-items-center">
 						<span
 							class="typo-body"
 							class:line-through={result === true}
-							class:text-success={result === true && !isCurrent}
+							class:text-tertiary={result === true && !isCurrent}
 							class:group-hover:text-primary={true}
 						>&nbsp;{index + 1}.&nbsp;</span>
 						<div class="self-center">
 							{#if isCurrent}
-								<TablerPlay class="text-tertiary" />
+								<TablerPlay class="text-primary" />
 							{:else if result === true}
-								<TablerCheck class="text-success group-hover:text-primary" />
+								<TablerCheck class="text-tertiary group-hover:text-primary" />
 							{/if}
 						</div>
 						<div></div>

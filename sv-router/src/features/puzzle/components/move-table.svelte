@@ -3,7 +3,7 @@ import { Move } from 'chess.js';
 import { SvelteMap } from 'svelte/reactivity';
 import TablerX from '~icons/tabler/x';
 
-import MoveCell from './MoveCell.svelte';
+import MoveCell from './move-cell.svelte';
 
 let {
 	movesPlayed,

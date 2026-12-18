@@ -1,5 +1,5 @@
 <script lang="ts">
-import Clipboard from '@/common/components/Clipboard.svelte';
+import Clipboard from '@/common/components/clipboard.svelte';
 import { Button } from '@/components/ui/button';
 import TablerCheck from '~icons/tabler/check';
 import TablerClipboard from '~icons/tabler/clipboard';

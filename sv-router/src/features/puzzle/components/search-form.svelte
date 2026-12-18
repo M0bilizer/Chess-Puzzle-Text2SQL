@@ -1,5 +1,5 @@
 <script lang="ts">
-import Spinner from '@/common/components/Spinner.svelte';
+import Spinner from '@/common/components/spinner.svelte';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { createForm, Field, Form, type SubmitHandler } from '@formisch/svelte';
