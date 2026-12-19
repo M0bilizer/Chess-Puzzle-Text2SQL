@@ -55,9 +55,9 @@
 [data-theme="pine-light"] {
 	--background: #d8dbd4;
 	--foreground: #1a241d;
-	--card: #eef0e9;
+	--card: #c3c8ba;
 	--card-foreground: #1a241d;
-	--popover: #eef0e9;
+	--popover: #c3c8ba;
 	--popover-foreground: #1a241d;
 	--primary: #2e7d4f;
 	--primary-foreground: #ffffff;
@@ -67,7 +67,7 @@
 	--tertiary-foreground: #ffffff;
 	--muted: #c3c8ba;
 	--muted-foreground: #5f7264;
-	--accent: #c3c8ba;
+	--accent: #acb6a1;
 	--accent-foreground: #1a241d;
 	--destructive: #d33d3d;
 	--destructive-foreground: #ffffff;
@@ -92,14 +92,14 @@
 	--tertiary-foreground: #0f1411;
 	--muted: #2c3424;
 	--muted-foreground: #9db3a4;
-	--accent: #2c3424;
+	--accent: #3d4635;
 	--accent-foreground: #e7efe9;
 	--destructive: #e06666;
 	--destructive-foreground: #1a0c0c;
 	--success: #5cb87f;
 	--success-foreground: #0f1411;
-	--border: #3a4530;
-	--input: #3a4530;
+	--border: #3d4635;
+	--input: #3d4635;
 	--ring: #5cb87f;
 }
 
