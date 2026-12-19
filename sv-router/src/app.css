@@ -59,7 +59,7 @@
 	--card-foreground: #1a241d;
 	--popover: #c3c8ba;
 	--popover-foreground: #1a241d;
-	--primary: #2e7d4f;
+	--primary: #a0814d;
 	--primary-foreground: #ffffff;
 	--secondary: #e9f0ea;
 	--secondary-foreground: #1a241d;
@@ -75,7 +75,7 @@
 	--success-foreground: #ffffff;
 	--border: #acb6a1;
 	--input: #acb6a1;
-	--ring: #2e7d4f;
+	--ring: #a0814d;
 }
 [data-theme="pine-dark"] {
 	--background: #1d2218;
@@ -84,8 +84,8 @@
 	--card-foreground: #e7efe9;
 	--popover: #2c3424;
 	--popover-foreground: #e7efe9;
-	--primary: #5cb87f;
-	--primary-foreground: #0f1411;
+	--primary: #a0814d;
+	--primary-foreground: #ffffff;
 	--secondary: #1f2a23;
 	--secondary-foreground: #e7efe9;
 	--tertiary: #9b9b8d;
@@ -100,7 +100,7 @@
 	--success-foreground: #0f1411;
 	--border: #3d4635;
 	--input: #3d4635;
-	--ring: #5cb87f;
+	--ring: #a0814d;
 }
 
 /* Catppuccin — https://catppuccin.com/palette */
