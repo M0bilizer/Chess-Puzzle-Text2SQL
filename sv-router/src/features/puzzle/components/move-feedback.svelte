@@ -41,7 +41,7 @@ let {
 			<div class="feedback">
 				<TablerTrophy class="size-16 text-success" />
 				<div class="instruction">
-					<strong class="typo-title-2">Success</strong>
+					<strong class="typo-title-2 text-card-foreground">Success</strong>
 					<em class="typo-footnote mt-1">Puzzle completed</em>
 				</div>
 			</div>
@@ -50,7 +50,7 @@ let {
 		<div class="feedback">
 			<TablerX class="size-16 text-destructive" />
 			<div class="instruction">
-				<strong class="typo-title-3">That's not the move</strong>
+				<strong class="typo-title-3 text-card-foreground">That's not the move</strong>
 				<em class="typo-footnote">Try something else.</em>
 			</div>
 		</div>
@@ -58,7 +58,7 @@ let {
 		<div class="feedback">
 			<TablerCheck class="size-16 text-primary" />
 			<div class="instruction">
-				<strong class="typo-title-3">Best move!</strong>
+				<strong class="typo-title-3 text-card-foreground">Best move!</strong>
 				<em class="typo-footnote">Keep going...</em>
 			</div>
 		</div>
@@ -74,7 +74,7 @@ let {
 				{/if}
 			</span>
 			<div class="instruction">
-				<strong class="typo-title-3">You&rsquo;re {playerColor === 'w' ? 'white' : 'black'}</strong>
+				<strong class="typo-title-3 text-card-foreground">You&rsquo;re {playerColor === 'w' ? 'white' : 'black'}</strong>
 				<em class="typo-footnote">It&rsquo;s your turn!</em>
 			</div>
 		</div>
