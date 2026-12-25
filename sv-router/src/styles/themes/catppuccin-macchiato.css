@@ -1,0 +1,30 @@
+/* Catppuccin Macchiato — https://catppuccin.com/palette */
+[data-theme="catppuccin-macchiato"] {
+  --background: #24273a;
+  --foreground: #cad3f5;
+  --card: #1e2030;
+  --card-foreground: #cad3f5;
+  --popover: #24273a;
+  --popover-foreground: #cad3f5;
+  --primary: #c6a0f6;
+  --primary-foreground: #24273a;
+  --secondary: #f5bde6;
+  --secondary-foreground: #24273a;
+  --tertiary: #f5a97f;
+  --tertiary-foreground: #24273a;
+  --muted: #363a4f;
+  --muted-foreground: #a5adcb;
+  --accent: #494d64;
+  --accent-foreground: #cad3f5;
+  --destructive: #ed8796;
+  --destructive-foreground: #24273a;
+  --success: #a6da95;
+  --success-foreground: #24273a;
+  --warning: #eed49f;
+  --warning-foreground: #24273a;
+  --info: #89b4fa;
+  --info-foreground: #24273a;
+  --border: #494d64;
+  --input: #494d64;
+  --ring: #8aadf4;
+}

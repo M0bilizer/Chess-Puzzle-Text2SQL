@@ -1,0 +1,30 @@
+/* Pine — dark mode. Skeleton v5 pine palette. */
+[data-theme="pine-dark"] {
+  --background: #1d2218;
+  --foreground: #d8dbd4;
+  --card: #2c3424;
+  --card-foreground: #97a489;
+  --popover: #2c3424;
+  --popover-foreground: #d8dbd4;
+  --primary: #a0814d;
+  --primary-foreground: #4a3f1f;
+  --secondary: #421430;
+  --secondary-foreground: #e78dc6;
+  --tertiary: #878678;
+  --tertiary-foreground: #36352f;
+  --muted: #3d4635;
+  --muted-foreground: #9db3a4;
+  --accent: #5c4e27;
+  --accent-foreground: #ffffff;
+  --destructive: #de715e;
+  --destructive-foreground: #462620;
+  --success: #005f54;
+  --success-foreground: #1d3536;
+  --warning: #f3b149;
+  --warning-foreground: #463c2c;
+  --info: #38bdf8;
+  --info-foreground: #082f49;
+  --border: #3d4635;
+  --input: #3d4635;
+  --ring: #a0814d;
+}
