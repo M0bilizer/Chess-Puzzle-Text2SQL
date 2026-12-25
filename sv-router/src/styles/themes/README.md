@@ -1,43 +1,50 @@
 # Themes
 
 One file per theme. Each file defines a single `[data-theme="<name>"]` block with the
-shadcn-style semantic tokens; `app.css` imports all of them. The active palette is
-picked via `data-theme` on `<html>`, light/dark via `data-mode`.
+semantic CSS custom properties below; `app.css` imports all of them. The active theme
+is picked via `data-theme` on `<html>`, light/dark via `data-mode`.
 
-| File | Theme | Source palette |
-|---|---|---|
-| `pine-light.css` | Pine light (default) | Skeleton v5 `pine` theme |
-| `pine-dark.css` | Pine dark | Skeleton v5 `pine` theme |
-| `catppuccin-latte.css` | Catppuccin Latte | https://catppuccin.com/palette |
-| `catppuccin-frappe.css` | Catppuccin Frappé | https://catppuccin.com/palette |
-| `catppuccin-macchiato.css` | Catppuccin Macchiato | https://catppuccin.com/palette |
-| `catppuccin-mocha.css` | Catppuccin Mocha | https://catppuccin.com/palette |
+| File                       | Theme                 |
+| -------------------------- | --------------------- |
+| `pine-light.css`           | Pine (light, default) |
+| `pine-dark.css`            | Pine (dark)           |
+| `catppuccin-latte.css`     | Catppuccin Latte      |
+| `catppuccin-frappe.css`    | Catppuccin Frappé     |
+| `catppuccin-macchiato.css` | Catppuccin Macchiato  |
+| `catppuccin-mocha.css`     | Catppuccin Mocha      |
 
-## Token meanings
+## How to implement a new theme
 
-| Token | Purpose | Skeleton mapping |
-|---|---|---|
-| `background` / `foreground` | page bg / base text | surface-50/950 (light/dark inverted) |
-| `card`, `popover` (+ `-foreground`) | panels, dialogs | surface-100 (light) / surface-900 (dark) |
-| `primary` (+ `-foreground`) | main actions, headings, current item | primary-500; fg = primary-50 (light) / primary-950 (dark) |
-| `secondary` (+ `-foreground`) | accent, latest-move border | secondary-500; fg = secondary-50/950 |
-| `tertiary` (+ `-foreground`) | finished states | tertiary-500; fg = tertiary-50/950 |
-| `muted` (+ `-foreground`) | subdued bg / secondary text | surface-100 (light) / surface-800 (dark) |
-| `accent` (+ `-foreground`) | hover highlight | primary +5pp lightness (light) / primary-950+5pp (dark); pine: surface-200/800 |
-| `border`, `input` | outlines, field borders | surface-200 (light) / surface-800 (dark) |
-| `destructive` (+ `-foreground`) | errors | error-500; fg = error-50/950 |
-| `success` (+ `-foreground`) | solved/correct states | success-500; fg = success-50/950 |
-| `warning` (+ `-foreground`) | warnings | warning-500; fg = warning-50/950 (pine), catppuccin yellow |
-| `info` (+ `-foreground`) | informational | sky blue (pine), catppuccin blue |
-| `ring` | focus ring | primary (pine), blue (catppuccin) |
+Create `<name>.css` with a `[data-theme="<name>"]` block, fill in every token below,
+add an `@import` in `app.css`, and register the theme name in the theme picker.
+Light themes pair with `data-mode="light"`, dark themes with `data-mode="dark"`.
 
-## Per-theme color values
+## Token reference
 
-### Pine light (`pine-light.css`) — skeleton pine scale
-background `#d8dbd4` · foreground `#1d2218` · card `#c3c8ba` · primary `#a0814d` · secondary `#e78dc6` · tertiary `#878678` · accent `#ffeeda` · destructive `#de715e` · success `#005f54` · warning `#f3b149` · info `#0284c7` · border/input `#acb6a1`
+Each token has a base value and usually a `-foreground` (text/icon color used on top
+of it). Foregrounds should be the lightest shade of the same hue in light themes and
+the darkest shade in dark themes.
 
-### Pine dark (`pine-dark.css`) — skeleton pine scale
-background `#1d2218` · foreground `#d8dbd4` · card `#2c3424` · primary `#a0814d` · secondary `#421430` · tertiary `#878678` · accent `#5c4e27` · destructive `#de715e` · success `#005f54` · warning `#f3b149` · info `#38bdf8` · border/input `#3d4635`
+- **background** — page background
+- **foreground** — default text color
+- **card** — panel/card background; **card-foreground** — text on cards
+- **popover** — dropdown/dialog background; **popover-foreground** — text on popovers
+- **primary** — main color: buttons, links, headings, current/selected item; **primary-foreground** — text on primary
+- **secondary** — secondary accent; **secondary-foreground** — text on secondary. Secondary is a contrasting color to primary.
+- **tertiary** — tertiary accent; **tertiary-foreground** — text on tertiary. Tertiary is a neutral-warm/neutral tone between primary and secondary. Usually used for "finished/done" state (i.e., the tertiary state)
+- **muted** — subdued background; **muted-foreground** — secondary/subdued text
+- **accent** — hover highlight; **accent-foreground** — text on hover. Used as hover state
+- **border** — outlines, dividers
+- **input** — form field borders
+- **ring** — focus ring; usually same hue as primary
+- **destructive** — errors/danger; **destructive-foreground** — text on destructive. Should read as red
+- **success** — positive states. **success-foreground** — text on success. Should read as green
+- **warning** — caution states. **warning-foreground** — text on warning. Should read as yellow/amber
+- **info** — informational states. **info-foreground** — text on info. Should read as blue
 
-### Catppuccin
-primary = mauve, secondary = pink, tertiary = peach, destructive = red, success = green, warning = yellow, info/ring = blue; surfaces = base/surface0/surface1/overlay per variant. See each file for exact hex.
+## Conventions
+
+- Light themes: backgrounds are light, foreground dark
+- Dark themes: backgrounds are dark, foreground light
+- Keep hue families consistent within a theme so states read correctly
+  (red = danger, green = success, yellow = warning, blue = info).
