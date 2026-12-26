@@ -4,6 +4,16 @@
 @plugin "@tailwindcss/forms";
 @import "tw-animate-css";
 @import "shadcn-svelte/tailwind.css";
+@import "./styles/themes/pine-light.css";
+@import "./styles/themes/pine-dark.css";
+@import "./styles/themes/catppuccin-latte.css";
+@import "./styles/themes/catppuccin-frappe.css";
+@import "./styles/themes/catppuccin-macchiato.css";
+@import "./styles/themes/catppuccin-mocha.css";
+
+:root {
+  --radius: 0.625rem;
+}
 
 @custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
 
@@ -50,13 +60,8 @@
   --radius-2xl: calc(var(--radius) * 1.8);
 }
 
-/* ---- Themes: mode resolved to data-mode, palette to data-theme ---- */
-@import "./styles/themes/pine-light.css";
-@import "./styles/themes/pine-dark.css";
-@import "./styles/themes/catppuccin-latte.css";
-@import "./styles/themes/catppuccin-frappe.css";
-@import "./styles/themes/catppuccin-macchiato.css";
-@import "./styles/themes/catppuccin-mocha.css";
+
+/* Catppuccin — https://catppuccin.com/palette */
 
 
 /* Catppuccin — https://catppuccin.com/palette */
