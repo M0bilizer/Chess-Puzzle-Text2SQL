@@ -33,7 +33,7 @@
 {#if currentCollection.isActive}
   <section
     class={[
-      "flex h-full w-full max-w-md flex-col space-y-2 divide-y divide-border rounded-xl border bg-card py-2 shadow-sm",
+      "flex h-full w-full max-w-md flex-col space-y-2 divide-y divide-border rounded-xl bg-card py-2 shadow-sm",
       className,
     ]}
   >
