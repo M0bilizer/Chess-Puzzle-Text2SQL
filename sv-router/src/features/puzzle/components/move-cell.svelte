@@ -37,7 +37,7 @@
 </script>
 
 <button
-  class={["relative", { "bg-secondary text-secondary-foreground": isActive }]}
+  class={["relative", { "bg-tertiary text-tertiary-foreground": isActive }]}
   class:border-secondary={isLatest}
   class:border-2={isLatest}
   class:cursor-pointer={!disabled}
