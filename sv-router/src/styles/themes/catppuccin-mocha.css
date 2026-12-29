@@ -8,8 +8,8 @@
   --popover-foreground: #cdd6f4;
   --primary: #cba6f7;
   --primary-foreground: #1c0538;
-  --secondary: #eba0ac;
-  --secondary-foreground: #330b11;
+  --secondary: #face87;
+  --secondary-foreground: #3b2502;
   --tertiary: #fab387;
   --tertiary-foreground: #3b1802;
   --muted: #313244;
@@ -22,8 +22,8 @@
   --success-foreground: #112f0e;
   --warning: #f9e2af;
   --warning-foreground: #392904;
-  --info: #face87;
-  --info-foreground: #3b2502;
+  --info: #89b4fa;
+  --info-foreground: #02183b;
   --border: #45475a;
   --input: #45475a;
   --ring: #89b4fa;

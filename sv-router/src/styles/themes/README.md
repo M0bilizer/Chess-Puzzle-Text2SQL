@@ -40,7 +40,7 @@ the darkest shade in dark themes.
 - **destructive** — errors/danger; **destructive-foreground** — text on destructive. Should read as red
 - **success** — positive states. **success-foreground** — text on success. Should read as green
 - **warning** — caution states. **warning-foreground** — text on warning. Should read as yellow/amber
-- **info** — informational states. **info-foreground** — text on info. Should read as a warm color (orange), distinct from destructive red
+- **info** — informational states. **info-foreground** — text on info. Should read as blue
 
 ## Conventions
 
