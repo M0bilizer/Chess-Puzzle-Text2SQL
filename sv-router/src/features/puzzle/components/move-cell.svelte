@@ -37,7 +37,7 @@
 </script>
 
 <button
-  class={["relative", { "bg-primary-foreground": isActive }]}
+  class={["relative", { "bg-primary text-primary-foreground": isActive }]}
   class:border-secondary={isLatest}
   class:border-2={isLatest}
   class:cursor-pointer={!disabled}
@@ -51,7 +51,7 @@
       {@const Icon = pieceIcons[move.piece as keyof typeof pieceIcons]}
       {@const isWhite = move.color === "w"}
 
-      <span class="text-foreground dark:text-foreground">
+      <span>
         {#if isWhite}
           <!-- White: outline in light mode, filled in dark mode -->
           <span class="block dark:hidden"><Icon.outline /></span>
