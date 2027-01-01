@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { cn } from "@/lib/utils.js";
   import type { Move } from "chess.js";
   import TablerCheck from "~icons/tabler/check";
   import TablerChess from "~icons/tabler/chess";
@@ -26,18 +27,6 @@
   const { move, isActive, isLatest, onClick, feedback, disabled }: Props =
     $props();
 
-  const cellClass = $derived(
-    [
-      "relative",
-      isActive && "bg-tertiary text-tertiary-foreground",
-      isLatest && "border-2 border-secondary",
-      disabled ? "cursor-default" : "cursor-pointer",
-      !disabled && move !== undefined && "hover:bg-card-hover hover:text-foreground",
-    ]
-      .filter(Boolean)
-      .join(" "),
-  );
-
   const pieceIcons = {
     p: { outline: TablerChess, filled: TablerChessFilled },
     b: { outline: TablerChessBishop, filled: TablerChessBishopFilled },
@@ -49,7 +38,13 @@
 </script>
 
 <button
-  class={cellClass}
+  class={cn(
+    "relative",
+    isActive && "bg-tertiary text-tertiary-foreground",
+    isLatest && "border-2 border-secondary",
+    disabled ? "cursor-default" : "cursor-pointer",
+    !disabled && move !== undefined && "hover:bg-card-hover hover:text-foreground",
+  )}
   onclick={disabled ? undefined : onClick}
 >
   <div class="flex items-center gap-1">
