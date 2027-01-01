@@ -8,7 +8,6 @@ import { Chessground } from 'svelte5-chessground';
 import Chessboard from './components/chessboard.svelte';
 import CurrentCollectionView from './components/current-collection-view.svelte';
 import JumpRow from './components/jump-row.svelte';
-import MobileCurrentCollectionView from './components/mobile-current-collection-view.svelte';
 import MobilePuzzleDescription from './components/mobile-puzzle-description.svelte';
 import MoveFeedback from './components/move-feedback.svelte';
 import MoveTable from './components/move-table.svelte';
@@ -21,7 +20,6 @@ import { usePuzzle } from './use-puzzle';
 import { playSound } from './utils';
 
 let currentCollectionViewEl: CurrentCollectionView | undefined = $state();
-let mobileCollectionViewEl: MobileCurrentCollectionView | undefined = $state();
 let openDescription = $state(false);
 let openMobileCollectionView = $state(false);
 
@@ -52,7 +50,6 @@ watch(
 	() => id,
 	(prevId, newId) => {
 		if (prevId !== newId) {
-			mobileCollectionViewEl?.scrollToCurrent();
 			currentCollectionViewEl?.scrollToCurrent();
 		}
 	}
@@ -194,21 +191,11 @@ const hasNext = $derived(currentCollection.next(id) !== undefined);
 	class="mx-auto grid max-w-[1400px] auto-rows-auto grid-cols-1 content-start md:grid-cols-[1fr_330px] md:space-y-0 md:gap-x-8 md:gap-y-2 md:px-8 lg:grid-cols-[auto_1fr_330px]"
 >
 	<!-- First row  -->
-	<aside class="hidden max-h-[700px] shrink-0 space-y-1 lg:flex">
-		<CurrentCollectionView
-			bind:this={currentCollectionViewEl}
-			currentId={id}
-			class="hidden md:flex"
-		/>
-	</aside>
-	<aside class="w-full md:col-span-2 lg:col-span-1 lg:hidden">
-		<MobileCurrentCollectionView
-			bind:this={mobileCollectionViewEl}
-			currentId={id}
-			bind:open={openMobileCollectionView}
-			class="block lg:hidden"
-		/>
-	</aside>
+	<CurrentCollectionView
+		bind:this={currentCollectionViewEl}
+		currentId={id}
+		bind:open={openMobileCollectionView}
+	/>
 
 	<section class="aspect-square md:max-h-[700px]">
 		{#if puzzleError}
