@@ -17,7 +17,7 @@ The active theme is picked via `data-theme` on `<html>`, light/dark via `data-mo
 
 ### Surfaces (neutral axis)
 - `background` — page background
-- `card` (+ `card-foreground`) — raised surfaces; `popover` reuses card values
+- `card` (+ `card-foreground`, `-hover`, `-muted`) — raised surfaces; `popover` reuses card values
 - `foreground` — base text color
 - `border`, `input` — outlines, field borders
 - `ring` — focus ring

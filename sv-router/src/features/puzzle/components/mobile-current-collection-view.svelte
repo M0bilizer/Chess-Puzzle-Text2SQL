@@ -72,7 +72,7 @@
                 href={prev
                   ? p("/puzzle/:id", { params: { id: prev } })
                   : undefined}
-                class="inline-flex size-12 items-center justify-center rounded-md transition-colors hover:bg-primary-hover"
+                class="inline-flex size-12 items-center justify-center rounded-md transition-colors hover:bg-card-hover"
               >
                 <ChevronLeft />
               </Link>
@@ -85,7 +85,7 @@
                   ? p("/puzzle/:id", { params: { id: next } })
                   : undefined}
                 data-scroll-to-top="false"
-                class="inline-flex size-12 items-center justify-center rounded-md transition-colors hover:bg-primary-hover"
+                class="inline-flex size-12 items-center justify-center rounded-md transition-colors hover:bg-card-hover"
               >
                 <ChevronRight />
               </Link>
@@ -93,7 +93,7 @@
           </TooltipButton>
 
           <Accordion.Trigger
-            class="group inline-flex size-12 items-center justify-center rounded-md transition-colors hover:bg-primary-hover [&_[data-slot=accordion-trigger-icon]]:hidden!"
+            class="group inline-flex size-12 items-center justify-center rounded-md transition-colors hover:bg-card-hover [&_[data-slot=accordion-trigger-icon]]:hidden!"
             aria-label="Toggle puzzle list"
           >
             <ArrowBarToUp class="hidden size-6 group-data-[state=open]:block" />
@@ -115,7 +115,7 @@
               href={p("/puzzle/:id", { params: { id: puzzle.puzzleId } })}
               data-scroll-to-top="false"
               class={[
-                "flex flex-col gap-2 cursor-pointer items-center py-2 px-1 m-2 group rounded-lg hover:bg-primary-hover",
+                "flex flex-col gap-2 cursor-pointer items-center py-2 px-1 m-2 group rounded-lg hover:bg-card-hover",
                 { "border border-border": result === false && !isCurrent },
                 { "bg-success-foreground": result === true && !isCurrent },
                 { "bg-primary-foreground": isCurrent },

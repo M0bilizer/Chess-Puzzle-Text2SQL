@@ -42,8 +42,8 @@
   class:border-2={isLatest}
   class:cursor-pointer={!disabled}
   class:cursor-default={disabled}
-  class:hover:bg-tertiary-hover={!disabled && move !== undefined}
-  class:hover:text-tertiary-foreground={!disabled && move !== undefined}
+  class:hover:bg-card-hover={!disabled && move !== undefined}
+  class:hover:text-foreground={!disabled && move !== undefined}
   onclick={disabled ? undefined : onClick}
 >
   <div class="flex items-center gap-1">

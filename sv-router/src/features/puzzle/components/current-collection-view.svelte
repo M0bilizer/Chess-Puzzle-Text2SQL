@@ -57,7 +57,7 @@
           href={p("/puzzle/:id", { params: { id: puzzle.puzzleId } })}
           data-scroll-to-top="false"
           class={[
-            "flex cursor-pointer flex-row items-center rounded-none px-0 py-1 group hover:bg-primary-hover",
+            "flex cursor-pointer flex-row items-center rounded-none px-0 py-1 group hover:bg-card-hover",
             {
               "bg-success-foreground text-success":
                 result === true && !isCurrent,
@@ -72,7 +72,7 @@
               class="typo-body"
               class:line-through={result === true}
               class:text-success={result === true && !isCurrent}
-              class:group-hover:text-primary-foreground={true}
+              class:group-hover:text-foreground={true}
             >
               &nbsp;{index + 1}.&nbsp;
             </span>
@@ -80,7 +80,7 @@
               {#if isCurrent}
                 <TablerPlay />
               {:else if result === true}
-                <TablerCheck class="group-hover:text-primary-foreground" />
+                <TablerCheck class="group-hover:text-foreground" />
               {/if}
             </div>
             <div></div>
