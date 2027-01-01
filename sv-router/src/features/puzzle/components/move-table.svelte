@@ -1,5 +1,6 @@
 <script lang="ts">
 import { Move } from 'chess.js';
+  import { cn } from "@/lib/utils.js";
 import { SvelteMap } from 'svelte/reactivity';
 import TablerX from '~icons/tabler/x';
 
@@ -112,7 +113,7 @@ let moveRows = $derived.by(() => {
 });
 </script>
 
-<section class={[className, 'divide-y-1 divide-border']}>
+<section class={cn(className, 'divide-y-1 divide-border')}>
 	<header class="move-row *:bg-card *:text-muted-foreground">
 		<div class="typo-footnote rounded-tl-lg">Move</div>
 		<div class="typo-footnote">

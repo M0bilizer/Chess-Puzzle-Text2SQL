@@ -1,5 +1,6 @@
 <script lang="ts">
   import Link from "@/common/components/link.svelte";
+  import { cn } from "@/lib/utils.js";
   import TooltipButton from "@/common/components/tooltip-button.svelte";
   import { ordinalSuffix } from "@/common/utils";
   import * as Accordion from "@/components/ui/accordion";
@@ -56,7 +57,7 @@
   <a
     href={p("/puzzle/:id", { params: { id: puzzle.puzzleId } })}
     data-scroll-to-top="false"
-    class={[
+    class={cn(
       "group cursor-pointer hover:bg-card-hover",
       layout === "desktop"
         ? "flex flex-row items-center rounded-none px-0 py-1"
@@ -64,9 +65,10 @@
       {
         "bg-success text-success-foreground": result === true && !isCurrent,
         "bg-primary text-primary-foreground": isCurrent,
-        "border border-border": result === false && !isCurrent && layout === "mobile",
+        "border border-border":
+          result === false && !isCurrent && layout === "mobile",
       },
-    ]}
+    )}
   >
     {#if layout === "desktop"}
       <div
@@ -119,10 +121,10 @@
 
 {#snippet progressFooter(cls: string)}
   <div
-    class={[
+    class={cn(
       "grid grid-cols-[auto_1fr] items-center gap-4 bg-card px-1 py-2",
       cls,
-    ]}
+    )}
   >
     <span class="typo-caption-2">
       {solved}/{currentCollection.totalPuzzles} Completed
