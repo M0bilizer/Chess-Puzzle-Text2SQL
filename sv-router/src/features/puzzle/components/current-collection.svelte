@@ -137,10 +137,10 @@
   <!-- Desktop -->
   <aside class="hidden max-h-[700px] shrink-0 space-y-1 lg:flex">
     <section
-      class={[
+      class={cn(
         "flex h-full w-full max-w-md flex-col space-y-2 divide-y divide-border rounded-xl bg-card py-2 shadow-sm",
         className,
-      ]}
+      )}
     >
       <header class="flex shrink-0 flex-col px-2 pb-1">
         <span class="typo-footnote text-muted-foreground">
