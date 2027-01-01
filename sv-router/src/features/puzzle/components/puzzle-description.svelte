@@ -28,7 +28,7 @@
   <Accordion.Item value="1">
     <h3>
       <Accordion.Trigger
-        class="flex items-center justify-between rounded-md bg-card p-1 hover:bg-accent"
+        class="flex items-center justify-between rounded-md bg-card p-1 hover:bg-card-hover"
       >
         <div class="flex items-center gap-1">
           <TablerTextCaption />
