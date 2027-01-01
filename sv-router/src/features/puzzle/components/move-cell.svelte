@@ -26,6 +26,18 @@
   const { move, isActive, isLatest, onClick, feedback, disabled }: Props =
     $props();
 
+  const cellClass = $derived(
+    [
+      "relative",
+      isActive && "bg-tertiary text-tertiary-foreground",
+      isLatest && "border-2 border-secondary",
+      disabled ? "cursor-default" : "cursor-pointer",
+      !disabled && move !== undefined && "hover:bg-card-hover hover:text-foreground",
+    ]
+      .filter(Boolean)
+      .join(" "),
+  );
+
   const pieceIcons = {
     p: { outline: TablerChess, filled: TablerChessFilled },
     b: { outline: TablerChessBishop, filled: TablerChessBishopFilled },
@@ -37,13 +49,7 @@
 </script>
 
 <button
-  class={["relative", { "bg-tertiary text-tertiary-foreground": isActive }]}
-  class:border-secondary={isLatest}
-  class:border-2={isLatest}
-  class:cursor-pointer={!disabled}
-  class:cursor-default={disabled}
-  class:hover:bg-card-hover={!disabled && move !== undefined}
-  class:hover:text-foreground={!disabled && move !== undefined}
+  class={cellClass}
   onclick={disabled ? undefined : onClick}
 >
   <div class="flex items-center gap-1">
