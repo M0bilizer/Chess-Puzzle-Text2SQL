@@ -27,7 +27,7 @@
       <Separator orientation="vertical" class="h-8" />
       <Dialog.Root>
         <Dialog.Trigger
-          class="inline-flex size-10 items-center justify-center rounded-md transition-colors hover:bg-accent"
+          class="inline-flex size-10 items-center justify-center rounded-md transition-colors hover:bg-card-hover"
           aria-label="Open menu"
         >
           <TablerMenu2 />
@@ -38,7 +38,7 @@
           <header class="flex items-center justify-between">
             <Dialog.Title class="typo-title-2">Search Puzzle</Dialog.Title>
             <Dialog.Close
-              class="inline-flex size-10 items-center justify-center rounded-md transition-colors hover:bg-accent"
+              class="inline-flex size-10 items-center justify-center rounded-md transition-colors hover:bg-card-hover"
               aria-label="Close menu"
             >
               <TablerX />
@@ -50,8 +50,8 @@
               <a
                 href={p("/")}
                 data-preload
-                class="flex justify-start rounded-md px-2 py-2 hover:bg-accent"
-                {@attach isActiveLink({ className: "bg-accent" })}
+                class="flex justify-start rounded-md px-2 py-2 hover:bg-card-hover"
+                {@attach isActiveLink({ className: "bg-card-hover" })}
               >
                 Home
               </a>
@@ -60,8 +60,8 @@
               <a
                 href={p("/about")}
                 data-preload
-                class="flex justify-start rounded-md px-2 py-2 hover:bg-accent"
-                {@attach isActiveLink({ className: "bg-accent" })}
+                class="flex justify-start rounded-md px-2 py-2 hover:bg-card-hover"
+                {@attach isActiveLink({ className: "bg-card-hover" })}
               >
                 About
               </a>
@@ -70,8 +70,8 @@
               <a
                 href={p("/settings")}
                 data-preload
-                class="flex justify-start rounded-md px-2 py-2 hover:bg-accent"
-                {@attach isActiveLink({ className: "bg-accent" })}
+                class="flex justify-start rounded-md px-2 py-2 hover:bg-card-hover"
+                {@attach isActiveLink({ className: "bg-card-hover" })}
               >
                 Settings
               </a>

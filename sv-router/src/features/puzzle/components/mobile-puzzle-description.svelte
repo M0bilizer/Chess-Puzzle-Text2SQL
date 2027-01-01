@@ -27,7 +27,7 @@ let value = $state(open ? ['1'] : []);
 >
 	<Accordion.Item value="1" class="gap-1">
 		<Accordion.Trigger
-			class="flex items-center justify-between rounded-lg bg-card px-2 py-1 hover:bg-accent"
+			class="flex items-center justify-between rounded-lg bg-card px-2 py-1 hover:bg-card-hover"
 		>
 			<div class="flex items-center gap-1">
 				<TablerTextCaption />
