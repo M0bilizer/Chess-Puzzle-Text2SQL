@@ -27,7 +27,7 @@
       <Separator orientation="vertical" class="h-8" />
       <Dialog.Root>
         <Dialog.Trigger
-          class="inline-flex size-10 items-center justify-center rounded-md transition-colors hover:bg-card-hover"
+          class="inline-flex size-10 items-center justify-center rounded-md hover:bg-card-hover"
           aria-label="Open menu"
         >
           <TablerMenu2 />
@@ -38,7 +38,7 @@
           <header class="flex items-center justify-between">
             <Dialog.Title class="typo-title-2">Search Puzzle</Dialog.Title>
             <Dialog.Close
-              class="inline-flex size-10 items-center justify-center rounded-md transition-colors hover:bg-card-hover"
+              class="inline-flex size-10 items-center justify-center rounded-md hover:bg-card-hover"
               aria-label="Close menu"
             >
               <TablerX />

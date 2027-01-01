@@ -4,6 +4,7 @@ This is a client-side SPA built with Svelte 5 and sv-router. sv-router is a nich
 
 Read docs/file-organization for file and folder conventions
 Read docs/style for color tokens and hover/state class rules
+Read docs/shadcn for deviations from shadcn defaults
 
 # Git
 

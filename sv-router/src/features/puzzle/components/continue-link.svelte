@@ -27,7 +27,7 @@ const onClick = (playlist: Collection) => {
 <Link
 	href={"/puzzle/" + id}
 	onclick={() => onClick(playlist)}
-	class="{className} h-auto p-0 opacity-50 transition-opacity duration-100 hover:opacity-100"
+	class="{className} h-auto p-0 opacity-50 hover:opacity-100"
 >
 	Continue '{name}' — {current} / {total}
 	<ArrowRightIcon class="inline" />

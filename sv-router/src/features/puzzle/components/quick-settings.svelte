@@ -16,7 +16,7 @@ let { preferences = $bindable() }: Props = $props();
 
 <Popover.Root>
 	<Popover.Trigger
-		class="inline-flex size-8 items-center justify-center rounded-md transition-all hover:brightness-90 data-[state=open]:bg-muted"
+		class="inline-flex size-8 items-center justify-center rounded-md hover:brightness-90 data-[state=open]:bg-muted"
 		aria-label="Quick settings"
 	>
 		<TablerMenu2 />
