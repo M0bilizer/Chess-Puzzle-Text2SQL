@@ -2,7 +2,7 @@
 import { navigate } from '@/router';
 import ArrowRightIcon from '~icons/tabler/arrow-right';
 
-import { Link } from '@/common/components/link.svelte';
+import Link from '@/common/components/link.svelte';
 import { collections } from '../core/collections.svelte';
 import type { Collection } from '../core/current-collection.svelte';
 
