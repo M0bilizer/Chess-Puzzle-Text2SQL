@@ -6,14 +6,14 @@ import { watch } from 'runed';
 import { Chessground } from 'svelte5-chessground';
 
 import Chessboard from './components/chessboard.svelte';
-import CurrentCollectionView from './components/current-collection-view.svelte';
+import CurrentCollectionView from './components/current-collection.svelte';
 import JumpRow from './components/jump-row.svelte';
 import MobilePuzzleDescription from './components/mobile-puzzle-description.svelte';
 import MoveFeedback from './components/move-feedback.svelte';
 import MoveTable from './components/move-table.svelte';
 import PuzzleDescription from './components/puzzle-description.svelte';
 import { BoardStore } from './core/board-store.svelte';
-import { currentCollection } from './core/current-collection.svelte';
+import { currentCollection } from './core/current-collection-store.svelte';
 import { GameStore } from './core/game-store.svelte';
 import type { MoveInput } from './core/puzzle-game';
 import { usePuzzle } from './use-puzzle';

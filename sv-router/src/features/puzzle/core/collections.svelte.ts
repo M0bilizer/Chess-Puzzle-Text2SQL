@@ -1,6 +1,6 @@
 import { PersistedState } from 'runed';
 
-import type { Collection } from './current-collection.svelte';
+import type { Collection } from './current-collection-store.svelte';
 
 type Collections = {
 	collections: Record<string, Collection>;

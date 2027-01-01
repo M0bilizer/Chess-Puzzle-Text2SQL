@@ -14,7 +14,7 @@
   import ChevronRight from "~icons/tabler/chevron-right";
   import TablerPlay from "~icons/tabler/play";
 
-  import { currentCollection } from "../core/current-collection.svelte";
+  import { currentCollection } from "../core/current-collection-store.svelte";
 
   type PlaylistPuzzle = (typeof currentCollection.puzzles)[number];
 

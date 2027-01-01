@@ -4,7 +4,7 @@ import ArrowRightIcon from '~icons/tabler/arrow-right';
 
 import Link from '@/common/components/link.svelte';
 import { collections } from '../core/collections.svelte';
-import type { Collection } from '../core/current-collection.svelte';
+import type { Collection } from '../core/current-collection-store.svelte';
 
 type Props = {
 	class?: string;

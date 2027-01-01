@@ -10,7 +10,7 @@ import { searchCache } from './cache';
 import ContinueLink from './components/continue-link.svelte';
 import SearchTagline from './components/search-tagline.svelte';
 import { collections } from './core/collections.svelte';
-import { currentCollection } from './core/current-collection.svelte';
+import { currentCollection } from './core/current-collection-store.svelte';
 import { searchPuzzlesOptions } from './use-search-puzzles';
 
 const queryClient = useQueryClient();
