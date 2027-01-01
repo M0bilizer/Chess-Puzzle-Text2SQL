@@ -14,7 +14,10 @@ type Props = {
 const { class: className, playlist = $bindable() }: Props = $props();
 
 const name = $derived(playlist.name);
-const id = $derived(playlist.puzzles.find((it) => it.result === undefined)!.puzzleId);
+const id = $derived(
+	(playlist.puzzles.find((it) => it.result === undefined) ?? playlist.puzzles[0])
+		?.puzzleId ?? '',
+);
 const current = $derived(playlist.puzzles.filter((it) => it.result !== undefined).length);
 const total = $derived(playlist.puzzles.length);
 
