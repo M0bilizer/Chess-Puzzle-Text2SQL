@@ -27,4 +27,19 @@
   --border: #acb6a1;
   --input: #acb6a1;
   --ring: #a0814d;
+  --primary-hover: #8b7043;
+  --primary-muted: #544b3d;
+  --secondary-hover: #2b0d1f;
+  --secondary-muted: #000000;
+  --tertiary-hover: #77766a;
+  --tertiary-muted: #54534f;
+  --info-hover: #0270a9;
+  --info-muted: #1f3e4f;
+  --success-hover: #004039;
+  --success-muted: #010202;
+  --warning-hover: #f1a52c;
+  --warning-muted: #9c7a44;
+  --destructive-hover: #d95b45;
+  --destructive-muted: #91594f;
+  --link: #7c3aed;
 }

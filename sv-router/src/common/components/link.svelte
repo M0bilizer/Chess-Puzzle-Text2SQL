@@ -21,7 +21,7 @@
     class: cn(
       href
         ? isExternal
-          ? "text-secondary underline-offset-4 hover:underline"
+          ? "text-link underline-offset-4 hover:underline"
           : "underline-offset-4 hover:underline"
         : undefined,
       className,

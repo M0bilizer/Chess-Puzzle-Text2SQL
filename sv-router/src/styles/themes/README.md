@@ -1,50 +1,55 @@
 # Themes
 
-One file per theme. Each file defines a single `[data-theme="<name>"]` block with the
-semantic CSS custom properties below; `app.css` imports all of them. The active theme
-is picked via `data-theme` on `<html>`, light/dark via `data-mode`.
+One file per theme. Each file defines a single `[data-theme="<name>"]` block; `app.css`
+imports all of them and maps every `--*` token to a Tailwind color via `@theme`.
+The active theme is picked via `data-theme` on `<html>`, light/dark via `data-mode`.
 
-| File                       | Theme                 |
-| -------------------------- | --------------------- |
-| `pine-light.css`           | Pine (light, default) |
-| `pine-dark.css`            | Pine (dark)           |
-| `catppuccin-latte.css`     | Catppuccin Latte      |
-| `catppuccin-frappe.css`    | Catppuccin Frappé     |
-| `catppuccin-macchiato.css` | Catppuccin Macchiato  |
-| `catppuccin-mocha.css`     | Catppuccin Mocha      |
-
-## How to implement a new theme
-
-Create `<name>.css` with a `[data-theme="<name>"]` block, fill in every token below,
-add an `@import` in `app.css`, and register the theme name in the theme picker.
-Light themes pair with `data-mode="light"`, dark themes with `data-mode="dark"`.
+| File | Theme |
+|---|---|
+| `pine-light.css` | Pine (light, default) |
+| `pine-dark.css` | Pine (dark) |
+| `catppuccin-latte.css` | Catppuccin Latte |
+| `catppuccin-frappe.css` | Catppuccin Frappé |
+| `catppuccin-macchiato.css` | Catppuccin Macchiato |
+| `catppuccin-mocha.css` | Catppuccin Mocha |
 
 ## Token reference
 
-Each token has a base value and usually a `-foreground` (text/icon color used on top
-of it). Foregrounds should be the lightest shade of the same hue in light themes and
-the darkest shade in dark themes.
+### Surfaces (neutral axis)
+- `background` — page background
+- `card` (+ `card-foreground`) — raised surfaces; `popover` reuses card values
+- `foreground` — base text color
+- `border`, `input` — outlines, field borders
+- `ring` — focus ring
 
-- **background** — page background
-- **foreground** — default text color
-- **card** — panel/card background; **card-foreground** — text on cards
-- **popover** — dropdown/dialog background; **popover-foreground** — text on popovers
-- **primary** — main color: buttons, links, headings, current/selected item; **primary-foreground** — text on primary
-- **secondary** — secondary accent; **secondary-foreground** — text on secondary. Secondary is a contrasting color to primary.
-- **tertiary** — tertiary accent; **tertiary-foreground** — text on tertiary. Tertiary is a neutral-warm/neutral tone between primary and secondary. Usually used for "finished/done" state (i.e., the tertiary state)
-- **muted** — subdued background; **muted-foreground** — secondary/subdued text
-- **accent** — hover highlight; **accent-foreground** — text on hover. Used as hover state
-- **border** — outlines, dividers
-- **input** — form field borders
-- **ring** — focus ring; usually same hue as primary
-- **destructive** — errors/danger; **destructive-foreground** — text on destructive. Should read as red
-- **success** — positive states. **success-foreground** — text on success. Should read as green
-- **warning** — caution states. **warning-foreground** — text on warning. Should read as yellow/amber
-- **info** — informational states. **info-foreground** — text on info. Should read as blue
+Muted/subdued **text** is `foreground` at reduced opacity (`text-foreground/60`) — no separate token.
 
-## Conventions
+### Link
+- `link` — link text color. Fixed blue/purple family across all themes. Used as text on
+  page/card backgrounds, so no `-foreground` variant.
 
-- Light themes: backgrounds are light, foreground dark
-- Dark themes: backgrounds are dark, foreground light
-- Keep hue families consistent within a theme so states read correctly
-  (red = danger, green = success, yellow = warning, blue = info).
+### Accents — each with 4 variants
+For `primary`, `secondary`, `tertiary`:
+- `<t>` — base fill / accent color
+- `<t>-hover` — hover tint (derived: lightness ±6%)
+- `<t>-muted` — subdued tint (desaturated ~55%, shifted toward bg) for disabled/low-emphasis fills
+- `<t>-foreground` — text/icon on a filled `<t>` (extreme tint of same hue: light in light themes, dark in dark themes)
+
+### State colors — same 4-variant pattern
+`info` (blue), `success` (green), `warning` (yellow/amber), `destructive` (red),
+each with `-hover`, `-muted`, `-foreground`.
+
+## How to pick colors for a new feature
+
+1. Start from the layer: page `background` → `card` → hover. Never use accents for layers.
+2. Ask what the element *is*: action → `primary`, link → `link`, state → `info`/`success`/`warning`/`destructive`, done/tertiary → `tertiary`.
+3. Filled accent? content on it uses `<t>-foreground`. On page/card bg? use the base token as text/icon.
+4. Hover = `<t>-hover`; disabled = `<t>-muted` + `<t>-foreground/60`.
+5. New role and no token fits? Add a token — don't overload an existing one.
+
+## Conventions for theme authors
+
+- Light themes: light surfaces, dark foreground; accent foregrounds = light tint of the hue.
+- Dark themes: dark surfaces, light foreground; accent foregrounds = dark shade of the hue.
+- Derive `-hover`/`-muted` from the base by lightness/saturation shift; hand-tune when a pure shift looks muddy.
+- Keep state hues consistent across themes: red = destructive, green = success, amber = warning, blue = info, blue/purple = link.
