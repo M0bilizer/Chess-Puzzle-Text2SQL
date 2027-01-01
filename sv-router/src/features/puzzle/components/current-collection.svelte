@@ -1,10 +1,10 @@
 <script lang="ts">
   import Link from "@/common/components/link.svelte";
-  import { cn } from "@/lib/utils.js";
   import TooltipButton from "@/common/components/tooltip-button.svelte";
   import { ordinalSuffix } from "@/common/utils";
   import * as Accordion from "@/components/ui/accordion";
   import { Progress } from "@/components/ui/progress";
+  import { cn } from "@/lib/utils.js";
   import { p } from "@/router";
   import SvelteVirtualList from "@humanspeak/svelte-virtual-list";
   import { Chessground } from "svelte5-chessground";
@@ -51,7 +51,11 @@
   let next = $derived(currentCollection.next(currentId)?.puzzleId);
 </script>
 
-{#snippet puzzleRow(puzzle: PlaylistPuzzle, index: number, layout: "desktop" | "mobile")}
+{#snippet puzzleRow(
+  puzzle: PlaylistPuzzle,
+  index: number,
+  layout: "desktop" | "mobile",
+)}
   {@const result = puzzle.result}
   {@const isCurrent = puzzle.puzzleId == currentId}
   <a
@@ -63,8 +67,9 @@
         ? "flex flex-row items-center rounded-none px-0 py-1"
         : "m-2 flex flex-col items-center gap-2 rounded-lg py-2 px-1",
       {
-        "bg-success text-success-foreground": result === true && !isCurrent,
-        "bg-primary text-primary-foreground": isCurrent,
+        "bg-success text-success-foreground hover:bg-success-hover":
+          result === true && !isCurrent,
+        "bg-primary text-primary-foreground hover:bg-primary-hover": isCurrent,
         "border border-border":
           result === false && !isCurrent && layout === "mobile",
       },

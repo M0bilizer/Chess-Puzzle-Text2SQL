@@ -40,10 +40,11 @@
 <button
   class={cn(
     "relative",
-    isActive && "bg-tertiary text-tertiary-foreground",
-    isLatest && "border-2 border-secondary",
     disabled ? "cursor-default" : "cursor-pointer",
-    !disabled && move !== undefined && "hover:bg-card-hover hover:text-foreground",
+    !disabled && move !== undefined && "hover:bg-card-hover",
+    isActive &&
+      "bg-secondary text-tertiary-foreground hover:bg-secondary-hover",
+    isLatest && "border-2 border-tertiary",
   )}
   onclick={disabled ? undefined : onClick}
 >
