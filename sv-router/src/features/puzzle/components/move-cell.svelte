@@ -43,7 +43,8 @@
     disabled ? "cursor-default" : "cursor-pointer",
     !disabled && move !== undefined && "hover:bg-card-hover",
     isActive &&
-      "bg-secondary text-tertiary-foreground hover:bg-secondary-hover",
+      // active button shouldn't be clickable so there's no hover
+      "bg-secondary text-tertiary-foreground hover:bg-secondary cursor-default",
     isLatest && "border-2 border-tertiary",
   )}
   onclick={disabled ? undefined : onClick}

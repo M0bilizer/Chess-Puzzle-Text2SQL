@@ -69,7 +69,8 @@
       {
         "bg-success text-success-foreground hover:bg-success-hover":
           result === true && !isCurrent,
-        "bg-primary text-primary-foreground hover:bg-primary-hover": isCurrent,
+        "bg-secondary text-secondary-foreground hover:bg-secondary-hover":
+          isCurrent,
         "border border-border":
           result === false && !isCurrent && layout === "mobile",
       },
